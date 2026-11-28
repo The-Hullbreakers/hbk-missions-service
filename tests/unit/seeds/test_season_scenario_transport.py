@@ -68,3 +68,52 @@ class ScenarioTransportTest(unittest.TestCase):
         self.assertTrue(all(action["Put"]["ConditionExpression"] ==
                             "attribute_not_exists(PK) AND attribute_not_exists(SK)"
                             for _, call in aws.calls for action in call["TransactItems"]))
+
+    def test_update_mid_season_calendar_sets_fields_conditionally(self):
+        # Arrange
+        from season_scenario_local import update_mid_season_calendar
+        from seed_values import av
+        aws = LocalAWSFake([{}])
+        calendar = {"StartsAt": av("2026-11-18T00:00:00Z"), "ScheduleActiveDays": av(21),
+                    "ScheduleOffDays": av(7), "ScheduleSeriesPrefix": av("preview-mid-season"),
+                    "ScheduleSeriesIteration": av(0)}
+        # Act
+        update_mid_season_calendar(aws, calendar)
+        # Assert
+        operation, payload = aws.calls[0]
+        self.assertEqual(operation, "update-item")
+        self.assertEqual(payload["TableName"], "hbk-missions-preview-mid-season")
+        self.assertEqual(payload["Key"], {"PK": {"S": "SEASON"}, "SK": {"S": "preview-mid-season"}})
+        names = payload["ExpressionAttributeNames"]
+        self.assertEqual(names["#state"], "State")
+        fields = ("StartsAt", "ScheduleActiveDays", "ScheduleOffDays",
+                  "ScheduleSeriesPrefix", "ScheduleSeriesIteration",
+                  "ScheduleActiveWeeks", "ScheduleOffWeeks")
+        condition = payload["ConditionExpression"]
+        self.assertIn("attribute_exists(PK)", condition)
+        self.assertIn("#state = :active", condition)
+        self.assertIn("Official = :unofficial", condition)
+        for index, field in enumerate(fields):
+            self.assertEqual(names[f"#field{index}"], field)
+            self.assertIn(f"attribute_not_exists(#field{index})", condition)
+        values = payload["ExpressionAttributeValues"]
+        self.assertEqual(values[":active"], {"S": "ACTIVE"})
+        self.assertEqual(values[":unofficial"], {"BOOL": False})
+        for index, field in enumerate(calendar):
+            self.assertEqual(values[f":value{index}"], calendar[field])
+            self.assertIn(f"#field{index} = :value{index}", payload["UpdateExpression"])
+        self.assertNotIn("#field5 =", payload["UpdateExpression"])
+
+    def test_update_mid_season_calendar_rejects_other_tables(self):
+        # Arrange
+        from season_scenario_local import update_mid_season_calendar
+        from seed_values import av
+        aws = LocalAWSFake([{}])
+        aws.table = "hbk-missions-local"
+        calendar = {"StartsAt": av("2026-11-18T00:00:00Z"), "ScheduleActiveDays": av(21),
+                    "ScheduleOffDays": av(7), "ScheduleSeriesPrefix": av("preview-mid-season"),
+                    "ScheduleSeriesIteration": av(0)}
+        # Act / Assert
+        with self.assertRaises(ValueError):
+            update_mid_season_calendar(aws, calendar)
+        self.assertFalse(aws.calls)

@@ -2,7 +2,8 @@
 
 import time
 
-from seed_values import av
+from seed_values import av, key
+from season_scenario_calendar import CALENDAR_DURATIONS, CALENDAR_FIELDS, MID_SEASON_ID, MID_SEASON_TABLE
 
 KEYS = [{"AttributeName": "PK", "KeyType": "HASH"},
         {"AttributeName": "SK", "KeyType": "RANGE"}]
@@ -79,6 +80,26 @@ def create_preview_table(aws):
             return
         time.sleep(0.2)
     raise RuntimeError("Preview table did not become active")
+
+
+def update_mid_season_calendar(aws, calendar):
+    if (aws.table != MID_SEASON_TABLE
+            or calendar.keys() != {'StartsAt', *CALENDAR_DURATIONS}
+            or any(calendar[field] != value for field, value in CALENDAR_DURATIONS.items())):
+        raise ValueError('Only the fixed mid-season calendar can be set')
+    names = {f'#field{index}': name for index, name in enumerate(CALENDAR_FIELDS)}
+    fields = {alias: calendar[name] for alias, name in names.items() if name in calendar}
+    values = {f':value{index}': value for index, value in enumerate(fields.values())}
+    assignments = ', '.join(f'{alias} = {value}' for alias, value in zip(fields, values))
+    absent = ' AND '.join(f'attribute_not_exists({alias})' for alias in names)
+    aws.call('update-item', {
+        'TableName': aws.table,
+        'Key': key('SEASON', MID_SEASON_ID),
+        'UpdateExpression': 'SET ' + assignments,
+        'ConditionExpression': f'attribute_exists(PK) AND #state = :active AND Official = :unofficial AND {absent}',
+        'ExpressionAttributeNames': {'#state': 'State', **names},
+        'ExpressionAttributeValues': {':active': av('ACTIVE'), ':unofficial': {'BOOL': False}, **values},
+    })
 
 
 def insert_missing(aws, rows):
