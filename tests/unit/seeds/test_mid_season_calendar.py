@@ -39,12 +39,11 @@ class MidSeasonCalendarTest(unittest.TestCase):
         # Assert
         season = self._season(planned)
         self.assertEqual(season["StartsAt"], av(START))
-        self.assertEqual(season["ScheduleActiveDays"], av(21))
-        self.assertEqual(season["ScheduleOffDays"], av(7))
-        self.assertEqual(season["ScheduleSeriesPrefix"], av("preview-mid-season"))
-        self.assertEqual(season["ScheduleSeriesIteration"], av(0))
-        self.assertEqual(pending, planned)
-        self.assertIsNone(upgrade)
+        self.assertEqual(season, {**BASE, "StartsAt": av(START),
+                                 "PreviewEndsAt": av("2026-12-09T00:00:00Z")})
+        self.assertEqual(pending, self.desired)
+        self.assertEqual(upgrade.before, BASE)
+        self.assertEqual(upgrade.after, season)
         self.assertEqual(self.desired[1], BASE)
 
     def test_legacy_unscheduled_row_gains_calendar_upgrade(self):
@@ -55,14 +54,12 @@ class MidSeasonCalendarTest(unittest.TestCase):
         planned, pending, upgrade = plan_mid_season_load(existing, self.desired, NOW)
         # Assert
         self.assertEqual(pending, [])
-        self.assertEqual(upgrade, {"StartsAt": av(START), "ScheduleActiveDays": av(21),
-                                 "ScheduleOffDays": av(7),
-                                 "ScheduleSeriesPrefix": av("preview-mid-season"),
-                                 "ScheduleSeriesIteration": av(0)})
+        self.assertEqual(upgrade.before, BASE)
+        self.assertEqual(upgrade.after, self._season(planned))
         self.assertEqual(self._season(planned)["StartsAt"], av(START))
         self.assertEqual(self.desired[1], BASE)
 
-    def test_scheduled_preview_keeps_its_stored_start(self):
+    def test_legacy_schedule_converts_and_keeps_its_start_past_the_break(self):
         # Arrange
         saved = {**BASE, "StartsAt": av("2026-11-03T00:00:00Z"), "ScheduleActiveDays": av(21),
                  "ScheduleOffDays": av(7), "ScheduleSeriesPrefix": av("preview-mid-season"),
@@ -74,8 +71,10 @@ class MidSeasonCalendarTest(unittest.TestCase):
         planned, pending, upgrade = plan_mid_season_load(existing, self.desired, later)
         # Assert
         self.assertEqual(pending, [])
-        self.assertIsNone(upgrade)
-        self.assertEqual(self._season(planned)["StartsAt"], av("2026-11-03T00:00:00Z"))
+        self.assertEqual(upgrade.before, saved)
+        self.assertEqual(upgrade.after, {**BASE, "StartsAt": av("2026-11-03T00:00:00Z"),
+                                        "PreviewEndsAt": av("2026-11-24T00:00:00Z")})
+        self.assertEqual(plan_mid_season_load(planned, self.desired, later), (planned, [], None))
 
     def test_divergent_or_unexpected_existing_data_fails_closed(self):
         # Arrange

@@ -31,4 +31,11 @@ El servicio exige autenticacion OIDC configurada para navegar desde el navegador
 
 La carga repetida es idempotente cuando el catalogo y los usuarios activos no han cambiado; un conflicto falla sin sobrescribir. La vista previa muestra recuentos, no nombres, correos ni identificadores de usuario. Solo `--apply` escribe. Estas tablas son para desarrollo local y no representan resultados oficiales ni prueban autenticacion OIDC real.
 
-El escenario `mid-season` fija ademas el calendario de la temporada: `StartsAt` queda anclado cerca del punto medio de la ventana activa de 21 dias (con descanso de 7) en la carga inicial y se conserva en recargas posteriores, aunque puede envejecer. Solo una fila heredada identica a la generada y sin calendario puede recibir esos campos con `--apply`; datos conflictivos nunca se sobrescriben. La inspeccion sin escritura sigue siendo de solo lectura y reporta `calendar_pending`; las demas fases no cambian y este calendario no sirve para programaciones reales.
+El escenario `mid-season` fija `StartsAt` cerca del punto medio de una ventana
+activa de 21 dias, seguida de un descanso simulado de 7. La API devuelve
+`preview_ends_at` sin una serie recurrente: el contador termina, pero el
+scheduler no reemplaza la temporada de prueba. Las recargas conservan la
+fecha y el ID de la temporada, incluso al convertir el calendario sintetico
+anterior. `--apply` completa las inserciones antes de guardar el calendario;
+no sobrescribe datos conflictivos. La inspeccion sigue siendo de solo lectura
+y reporta `calendar_pending`. Las demas fases no cambian.

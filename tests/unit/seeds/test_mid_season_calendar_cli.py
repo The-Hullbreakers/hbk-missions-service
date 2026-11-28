@@ -18,9 +18,8 @@ from seed_values import av, item, key
 
 BASE = {**key("SEASON", "preview-mid-season"), "State": av("ACTIVE"), "Official": {"BOOL": False}}
 FIXED = datetime(2026, 11, 28, 20, tzinfo=timezone.utc)
-SCHEDULED = {**BASE, "StartsAt": av("2026-11-18T00:00:00Z"), "ScheduleActiveDays": av(21),
-             "ScheduleOffDays": av(7), "ScheduleSeriesPrefix": av("preview-mid-season"),
-             "ScheduleSeriesIteration": av(0)}
+SCHEDULED = {**BASE, "StartsAt": av("2026-11-18T00:00:00Z"),
+             "PreviewEndsAt": av("2026-12-09T00:00:00Z")}
 
 
 class FakeAWS:
@@ -95,6 +94,13 @@ class MidSeasonCalendarCliTest(unittest.TestCase):
         self.assertFalse(report["calendar_pending"])
         self.assertEqual(report["pending"], 0)
         self.assertFalse(destination.calls)
+
+    def test_failed_insert_does_not_anchor_calendar(self):
+        self.insert_missing.side_effect = RuntimeError("insert failed")
+        with self.assertRaisesRegex(RuntimeError, "insert failed"):
+            self._run([[dict(BASE)]], apply=True)
+        for aws in FakeAWS.instances:
+            self.assertFalse(aws.calls)
 
     def test_unexpected_existing_row_aborts_before_writes(self):
         # Arrange

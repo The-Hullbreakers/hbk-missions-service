@@ -3,7 +3,7 @@
 import time
 
 from seed_values import av, key
-from season_scenario_calendar import CALENDAR_DURATIONS, CALENDAR_FIELDS, MID_SEASON_ID, MID_SEASON_TABLE
+from season_scenario_calendar import CALENDAR_FIELDS, LEGACY_SCHEDULE, MID_SEASON_ID, MID_SEASON_TABLE, preview_calendar
 
 KEYS = [{"AttributeName": "PK", "KeyType": "HASH"},
         {"AttributeName": "SK", "KeyType": "RANGE"}]
@@ -82,23 +82,45 @@ def create_preview_table(aws):
     raise RuntimeError("Preview table did not become active")
 
 
-def update_mid_season_calendar(aws, calendar):
-    if (aws.table != MID_SEASON_TABLE
-            or calendar.keys() != {'StartsAt', *CALENDAR_DURATIONS}
-            or any(calendar[field] != value for field, value in CALENDAR_DURATIONS.items())):
+def update_mid_season_calendar(aws, update):
+    if aws.table != MID_SEASON_TABLE:
         raise ValueError('Only the fixed mid-season calendar can be set')
-    names = {f'#field{index}': name for index, name in enumerate(CALENDAR_FIELDS)}
-    fields = {alias: calendar[name] for alias, name in names.items() if name in calendar}
-    values = {f':value{index}': value for index, value in enumerate(fields.values())}
-    assignments = ', '.join(f'{alias} = {value}' for alias, value in zip(fields, values))
-    absent = ' AND '.join(f'attribute_not_exists({alias})' for alias in names)
+    season_key = key('SEASON', MID_SEASON_ID)
+    base = {**season_key, 'State': av('ACTIVE'), 'Official': {'BOOL': False}}
+    calendar = preview_calendar(update.after.get('StartsAt', {}).get('S', ''))
+    legacy = {**base, 'StartsAt': calendar['StartsAt'], **LEGACY_SCHEDULE}
+    if update.before not in (base, legacy) or update.after != {**base, **calendar}:
+        raise ValueError('Only the fixed mid-season calendar can be set')
+
+    names = {'#state': 'State'}
+    values = {':active': base['State'], ':unofficial': base['Official']}
+    guards = ['attribute_exists(PK)', '#state = :active', 'Official = :unofficial']
+    assignments, removals = [], []
+    for index, name in enumerate(CALENDAR_FIELDS):
+        alias = f'#field{index}'
+        names[alias] = name
+        if name in update.before:
+            prior = f':prior{index}'
+            values[prior] = update.before[name]
+            guards.append(f'{alias} = {prior}')
+        else:
+            guards.append(f'attribute_not_exists({alias})')
+        if name in calendar:
+            value = f':value{index}'
+            values[value] = calendar[name]
+            assignments.append(f'{alias} = {value}')
+        elif name in update.before:
+            removals.append(alias)
+    expression = 'SET ' + ', '.join(assignments)
+    if removals:
+        expression += ' REMOVE ' + ', '.join(removals)
     aws.call('update-item', {
         'TableName': aws.table,
-        'Key': key('SEASON', MID_SEASON_ID),
-        'UpdateExpression': 'SET ' + assignments,
-        'ConditionExpression': f'attribute_exists(PK) AND #state = :active AND Official = :unofficial AND {absent}',
-        'ExpressionAttributeNames': {'#state': 'State', **names},
-        'ExpressionAttributeValues': {':active': av('ACTIVE'), ':unofficial': {'BOOL': False}, **values},
+        'Key': season_key,
+        'UpdateExpression': expression,
+        'ConditionExpression': ' AND '.join(guards),
+        'ExpressionAttributeNames': names,
+        'ExpressionAttributeValues': values,
     })
 
 

@@ -1,6 +1,8 @@
 package dynamodb
 
 import (
+	"time"
+
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
 
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
@@ -14,7 +16,32 @@ func seasonFromItem(item map[string]types.AttributeValue) domain.Season {
 	season := domain.NewSeasonWithOfficial(getString(item, "SK"), domain.SeasonState(getString(item, "State")), official)
 	season.StartsAt = getTime(item, "StartsAt")
 	season.Schedule = scheduleFromItem(item)
+	applyPreviewWindow(&season, item)
 	return season
+}
+
+func applyPreviewWindow(season *domain.Season, item map[string]types.AttributeValue) {
+	const previewID = "preview-mid-season"
+	if season.Official || season.SeasonID != previewID || season.StartsAt.IsZero() {
+		return
+	}
+	end := season.StartsAt.Add(21 * 24 * time.Hour)
+	if item["PreviewEndsAt"] != nil {
+		if season.Schedule == nil && getTime(item, "PreviewEndsAt").Equal(end) {
+			season.PreviewEndsAt = &end
+		}
+		return
+	}
+	schedule := season.Schedule
+	iteration, ok := item["ScheduleSeriesIteration"].(*types.AttributeValueMemberN)
+	// The old preview used a synthetic series with a different derived ID.
+	if schedule == nil || !ok || iteration.Value != "0" ||
+		item["ScheduleActiveWeeks"] != nil || item["ScheduleOffWeeks"] != nil ||
+		schedule.Series.Prefix != previewID || schedule.ActiveDays != 21 || schedule.OffDays != 7 {
+		return
+	}
+	season.PreviewEndsAt = &end
+	season.Schedule = nil
 }
 
 func scheduleFromItem(item map[string]types.AttributeValue) *domain.SeasonSchedule {

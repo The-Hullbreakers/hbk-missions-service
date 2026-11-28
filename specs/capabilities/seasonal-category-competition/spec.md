@@ -2,7 +2,7 @@
 capability_id: CAP-SEASONAL-CATEGORY-COMPETITION
 title: Seasonal Category Competition
 status: current
-last_consolidated_change: CHG-0065-mid-season-preview-calendar
+last_consolidated_change: BUG-0066-preview-calendar-isolation
 updated: 2026-11-28
 ---
 
@@ -373,7 +373,7 @@ Given a staged fact row exists whose digest differs from the freshly derived fac
 
 Local-only preview datasets model off-season (no active season or credits), fresh-start (one active unofficial season without credits), and mid-season (one active unofficial season with category-scoped individual merit credits for active local members). Each preview occupies a separate fixed local missions dataset; the original missions dataset and identity records are never changed. Loading defaults to a read-only preview, requires explicit apply for writes, rejects non-loopback destinations or unexpected/conflicting rows, and repeats unchanged data without duplicating credits. No preview merits become official results.
 
-The local mid-season preview starts near the midpoint of a 21-day competition window followed by a 7-day break. Reapplying the fixture preserves its start date. Explicit apply can add the calendar to an otherwise-matching legacy mid-season fixture only if no calendar fields are set.
+The fixed local mid-season preview starts near the midpoint of a 21-day competition window with a simulated 7-day break. It keeps its existing season ID and associated records, exposes the start and a display-only competition end without a recurring schedule, and does not roll over. Reapplying preserves the start date. Explicit apply inserts any missing fixture rows before setting the calendar, including when converting the exact former synthetic series.
 
 #### SCN-SCC-LOCAL-PHASES — Compare seasonal standings without replacing local history
 

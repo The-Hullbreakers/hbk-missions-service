@@ -59,9 +59,9 @@ def main(argv=None):
         # An identity change during a load must fail before the first write.
         if args.scenario == "mid-season" and user_ids != active_users(AWS("hbk-users", "us-east-1", args.endpoint_url)):
             raise ValueError("Active members changed during preview generation")
+        insert_missing(destination, pending)
         if calendar is not None:
             update_mid_season_calendar(destination, calendar)
-        insert_missing(destination, pending)
         if missing_items(scan_rows(destination), desired) != []:
             raise RuntimeError("Preview verification failed")
     counts = dict(sorted(Counter(row["PK"]["S"] for row in desired).items()))
