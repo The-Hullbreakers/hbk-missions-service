@@ -28,15 +28,47 @@ updated: 2026-11-29
       `Test Python seed unit suite` in the `unit-tests` job; contract passes;
       exact CI command passes 45/45 tests locally including
       `TeamMissionCatalogTest`.
+- [x] Follow-up Gate 3-BOUNDARY — the new assertion only reads the named
+      `unit-tests` step; the workflow command and permissions remain unchanged.
+      The contract requires the exact `run:` command and rejects `if:`/`uses:`
+      so the step cannot be disabled or redirected.
+- [x] Follow-up RED/GREEN — temporarily changed the named step to `run: true`;
+      contract failed with `unit-tests does not run the Python seed unit
+      suite`. Then injected `if: false`; contract failed with
+      `the Python seed unit suite must execute unconditionally`. Restored the
+      workflow command; `bash tools/test-workflow-contract.sh` passes.
 - [x] LAYER-GATE-APPLICATION — not applicable: application is not_affected;
       recorded here for outer-layer routing completeness.
 - [x] RED — development_layer: infrastructure —
       `go test ./tests/unit/missions/infrastructure/dynamodb -run TestLocalBackfillManifestsRejectNonRegularAllowlistedFile -count=1`
       failed: the loader blocked on the named pipe (300 ms bound), proving the
       blocking defect before the fix.
-- [x] GREEN — development_layer: infrastructure — the loader now `Lstat`s
-      every allowlisted path and rejects non-regular files before opening;
-      focused tests pass, full dynamodb unit package passes.
+- [x] Original GREEN — development_layer: infrastructure — the loader was
+      changed to `Lstat` every allowlisted path and reject non-regular files
+      before opening; focused tests passed. Gate 3 was not recorded before
+      this original GREEN. This history is preserved; the follow-up Gate 3
+      assessment and revalidation below do not claim otherwise.
+- [x] Follow-up Gate 3-INFRASTRUCTURE (2026-11-29, before revalidation):
+      reviewed `LoadLocalBackfillTranslationManifests`, the fixed nine-name
+      allowlist, `readReviewedManifest`, and the named-pipe unit test. The
+      loader is local-only and its caller enforces a plain HTTP loopback
+      endpoint; it reads local reviewed files and does not create a cloud
+      client in this loader. `Lstat` rejects a pre-existing FIFO before
+      `os.Open`, and the isolated temp-dir test bounds the observation. The
+      scoped check passes for the reported static non-regular-file failure.
+      Residual: a concurrent same-user filesystem replacement between `Lstat`
+      and `Open` is outside this local-tool threat model. This is a
+      follow-up assessment, not a retroactive claim about the original
+      sequence.
+- [x] Revalidation RED — after the scoped Gate 3 assessment, temporarily
+      removed the regular-file check and ran
+      `go test ./tests/unit/missions/infrastructure/dynamodb -run TestLocalBackfillManifestsRejectNonRegularAllowlistedFile -count=1`.
+      The test failed at its 300 ms bound because the loader blocked on the
+      named pipe.
+- [x] Revalidation GREEN — restored the `Lstat` guard and reran the same
+      focused command; the named-pipe test passed immediately with the
+      validation error. No workflow or manifest contents were changed by this
+      revalidation.
 - [x] BLUE — extracted the shared nine-file legacy fixture helper in the
       backfill test (92 lines, behavior-preserving); no production refactor
       needed — the validation mirrors the sibling loader's existing rule.
