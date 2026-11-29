@@ -1,0 +1,94 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "team-live-tsg-nyx", "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "TSG: Rescate en Nyx",
+        "Description": "Completa Tactical Strike Group Needed de InterSec en Nyx con al menos cuatro miembros confirmados del equipo.",
+        "Rules": ["Solo en el universo persistente PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.", "Solo cuentan resultados obtenidos después de aceptar la misión HBK y durante la temporada activa.", "El video debe mostrar la versión LIVE, identificar a los miembros confirmados que participaron y demostrar su participación real.", "Cada resultado acredita una sola misión HBK y no se puede reutilizar en otra entrega; revisión manual.", "La TSG cuenta desde cuatro jugadores confirmados y con participación verificada; se recomienda una flota de siete naves.", "Méritos del equipo: 1.100 con 4 jugadores, 1.200 con 5, 1.300 con 6 y 1.400 con 7 o más.", "El bonus no se acredita sin el objetivo de contrato completado validado. Si el contrato no se completó o no se acredita el mínimo de cuatro participantes, el moderador debe rechazar toda la entrega."],
+        "Objectives": [{"ObjectiveID": "contrato-completado", "Name": "Contrato completado", "Description": "Muestra en video el rescate y el contrato completado en mobiGlas; deben participar al menos cuatro miembros confirmados del equipo."}, {"ObjectiveID": "participantes-adicionales", "Name": "Participantes adicionales", "Description": "Registra una unidad por cada miembro confirmado y distinto que participó a partir del quinto, hasta tres unidades; usa un ID de unidad distinto por jugador adicional."}]
+      },
+      "English": {
+        "Title": "TSG: Rescue in Nyx",
+        "Description": "Complete InterSec's Tactical Strike Group Needed in Nyx with at least four confirmed team members.",
+        "Rules": ["Persistent Universe PU/LIVE only; PTU, EPTU and Arena Commander do not count.", "Only results earned after accepting the HBK mission and during the active season count.", "The video must show the LIVE build, identify the confirmed members who took part, and demonstrate their actual participation.", "Each result credits only one HBK mission and cannot be reused in another submission; manually reviewed.", "TSG counts from four confirmed players with verified participation; a seven-ship fleet is recommended.", "Team merits: 1,100 with 4 players, 1,200 with 5, 1,300 with 6, and 1,400 with 7 or more.", "No bonus is credited without the validated contract completion objective. If the contract was not completed or at least four participants cannot be verified, the moderator must reject the entire submission."],
+        "Objectives": [{"ObjectiveID": "contrato-completado", "Name": "Contract completed", "Description": "Show the rescue and the completed contract in mobiGlas on video; at least four confirmed team members must take part."}, {"ObjectiveID": "participantes-adicionales", "Name": "Additional participants", "Description": "Record one unit per distinct confirmed member who took part beyond the first four, up to three units; use a distinct unit ID for each additional player."}]
+      }
+    },
+    {
+      "DefinitionCode": "team-live-bounty-hrt", "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Orden de captura: HRT",
+        "Description": "Completa en equipo un Group Warrant HRT PvE de Northrock Service Group en Stanton.",
+        "Rules": ["Solo en el universo persistente PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.", "Solo cuentan resultados obtenidos después de aceptar la misión HBK y durante la temporada activa.", "El video debe mostrar la versión LIVE, identificar a los miembros confirmados que participaron y demostrar su participación real.", "Cada resultado acredita una sola misión HBK y no se puede reutilizar en otra entrega; revisión manual.", "Se recomiendan 2–4 jugadores."],
+        "Objectives": [{"ObjectiveID": "orden-completada", "Name": "Orden completada", "Description": "Muestra el Group Warrant HRT y su cierre exitoso en mobiGlas; los derribos individuales no cuentan."}]
+      },
+      "English": {
+        "Title": "Group Warrant: HRT",
+        "Description": "Complete a Northrock Service Group PvE HRT Group Warrant in Stanton as a team.",
+        "Rules": ["Persistent Universe PU/LIVE only; PTU, EPTU and Arena Commander do not count.", "Only results earned after accepting the HBK mission and during the active season count.", "The video must show the LIVE build, identify the confirmed members who took part, and demonstrate their actual participation.", "Each result credits only one HBK mission and cannot be reused in another submission; manually reviewed.", "2–4 players recommended."],
+        "Objectives": [{"ObjectiveID": "orden-completada", "Name": "Warrant completed", "Description": "Show the HRT Group Warrant and its successful completion in mobiGlas; individual kills do not count."}]
+      }
+    },
+    {
+      "DefinitionCode": "team-live-bounty-vhrt-ert", "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Orden de captura: VHRT/ERT",
+        "Description": "Completa en equipo un Group Warrant PvE de Northrock Service Group de nivel VHRT o ERT.",
+        "Rules": ["Solo en el universo persistente PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.", "Solo cuentan resultados obtenidos después de aceptar la misión HBK y durante la temporada activa.", "El video debe mostrar la versión LIVE, identificar a los miembros confirmados que participaron y demostrar su participación real.", "Cada resultado acredita una sola misión HBK y no se puede reutilizar en otra entrega; revisión manual.", "Se recomiendan 3–5 jugadores."],
+        "Objectives": [{"ObjectiveID": "orden-completada", "Name": "Orden completada", "Description": "Muestra el Group Warrant VHRT o ERT y su cierre exitoso en mobiGlas; los derribos individuales no cuentan."}]
+      },
+      "English": {
+        "Title": "Group Warrant: VHRT/ERT",
+        "Description": "Complete a Northrock Service Group PvE VHRT or ERT Group Warrant as a team.",
+        "Rules": ["Persistent Universe PU/LIVE only; PTU, EPTU and Arena Commander do not count.", "Only results earned after accepting the HBK mission and during the active season count.", "The video must show the LIVE build, identify the confirmed members who took part, and demonstrate their actual participation.", "Each result credits only one HBK mission and cannot be reused in another submission; manually reviewed.", "3–5 players recommended."],
+        "Objectives": [{"ObjectiveID": "orden-completada", "Name": "Warrant completed", "Description": "Show the VHRT or ERT Group Warrant and its successful completion in mobiGlas; individual kills do not count."}]
+      }
+    },
+    {
+      "DefinitionCode": "team-live-mining", "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Veta compartida",
+        "Description": "Extrae mineral de tres depósitos distintos en una salida con tripulación.",
+        "Rules": ["Solo en el universo persistente PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.", "Solo cuentan resultados obtenidos después de aceptar la misión HBK y durante la temporada activa.", "El video debe mostrar la versión LIVE, identificar a los miembros confirmados que participaron y demostrar su participación real.", "Cada resultado acredita una sola misión HBK y no se puede reutilizar en otra entrega; revisión manual.", "Se recomiendan 2–4 jugadores."],
+        "Objectives": [{"ObjectiveID": "depositos-verificados", "Name": "Depósitos verificados", "Description": "Cada unidad requiere un clip que muestre el escaneo y la extracción del mismo depósito."}]
+      },
+      "English": {
+        "Title": "Shared Vein",
+        "Description": "Extract ore from three distinct deposits on one crewed outing.",
+        "Rules": ["Persistent Universe PU/LIVE only; PTU, EPTU and Arena Commander do not count.", "Only results earned after accepting the HBK mission and during the active season count.", "The video must show the LIVE build, identify the confirmed members who took part, and demonstrate their actual participation.", "Each result credits only one HBK mission and cannot be reused in another submission; manually reviewed.", "2–4 players recommended."],
+        "Objectives": [{"ObjectiveID": "depositos-verificados", "Name": "Verified deposits", "Description": "Each unit requires a clip showing the scan and extraction of the same deposit."}]
+      }
+    },
+    {
+      "DefinitionCode": "team-live-salvage", "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Casco a casco: Tripulación",
+        "Description": "Recupera material de dos pecios distintos en una sola salida en equipo.",
+        "Rules": ["Solo en el universo persistente PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.", "Solo cuentan resultados obtenidos después de aceptar la misión HBK y durante la temporada activa.", "El video debe mostrar la versión LIVE, identificar a los miembros confirmados que participaron y demostrar su participación real.", "Cada resultado acredita una sola misión HBK y no se puede reutilizar en otra entrega; revisión manual.", "Se recomiendan 2–4 jugadores."],
+        "Objectives": [{"ObjectiveID": "pecios-verificados", "Name": "Pecios verificados", "Description": "Cada unidad requiere evidencia de recuperación de material y su carga desde un pecio distinto."}]
+      },
+      "English": {
+        "Title": "Hull to Hull: Crew",
+        "Description": "Recover material from two distinct wrecks on one team outing.",
+        "Rules": ["Persistent Universe PU/LIVE only; PTU, EPTU and Arena Commander do not count.", "Only results earned after accepting the HBK mission and during the active season count.", "The video must show the LIVE build, identify the confirmed members who took part, and demonstrate their actual participation.", "Each result credits only one HBK mission and cannot be reused in another submission; manually reviewed.", "2–4 players recommended."],
+        "Objectives": [{"ObjectiveID": "pecios-verificados", "Name": "Verified wrecks", "Description": "Each unit requires evidence of material recovery and loading from a distinct wreck."}]
+      }
+    },
+    {
+      "DefinitionCode": "team-live-hauling", "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Ruta de servicio: Convoy",
+        "Description": "Completa dos contratos de carga distintos en convoy, con escolta o equipo de carga.",
+        "Rules": ["Solo en el universo persistente PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.", "Solo cuentan resultados obtenidos después de aceptar la misión HBK y durante la temporada activa.", "El video debe mostrar la versión LIVE, identificar a los miembros confirmados que participaron y demostrar su participación real.", "Cada resultado acredita una sola misión HBK y no se puede reutilizar en otra entrega; revisión manual.", "Se recomiendan 2–4 jugadores."],
+        "Objectives": [{"ObjectiveID": "entregas-validadas", "Name": "Entregas validadas", "Description": "Cada unidad requiere evidencia de una entrega distinta que figure como completada en mobiGlas."}]
+      },
+      "English": {
+        "Title": "Service Route: Convoy",
+        "Description": "Complete two distinct hauling contracts as a convoy, with an escort or a loading crew.",
+        "Rules": ["Persistent Universe PU/LIVE only; PTU, EPTU and Arena Commander do not count.", "Only results earned after accepting the HBK mission and during the active season count.", "The video must show the LIVE build, identify the confirmed members who took part, and demonstrate their actual participation.", "Each result credits only one HBK mission and cannot be reused in another submission; manually reviewed.", "2–4 players recommended."],
+        "Objectives": [{"ObjectiveID": "entregas-validadas", "Name": "Verified deliveries", "Description": "Each unit requires evidence of a distinct delivery marked completed in mobiGlas."}]
+      }
+    }
+  ]
+}
