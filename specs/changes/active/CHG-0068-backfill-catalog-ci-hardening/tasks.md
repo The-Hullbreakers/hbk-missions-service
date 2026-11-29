@@ -47,6 +47,16 @@ updated: 2026-11-29
       loopback publication suite 5/5 OK against DynamoDB Local with the TEAM
       sidecar present; structural validator `--risk L2 --files <10 paths>` →
       PASS.
+- [ ] Independent portfolio-security review — requested per repository
+      routing, but the reviewer subagent could not start because its model hit
+      the rate limit. Manual diff review found no new CI permissions, secrets,
+      deployment credentials, or network access; the new step inherits
+      `contents: read` and `persist-credentials: false`. The `Lstat` check
+      prevents a pre-existing FIFO from blocking; a same-user concurrent
+      filesystem replacement remains outside the local-tool threat model.
+      This manual check is not a substitute for the required independent
+      review, so security validation remains pending.
 - [ ] Final gate / consolidation — pending final human review; not claimed.
       coverage/mutation/E2E gates: not required for this localized L2
-      tooling/CI scope; security role none with the scoped CI review above.
+      tooling/CI scope; security role none. Independent CI security review
+      remains pending as recorded above.
