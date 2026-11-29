@@ -65,4 +65,4 @@ and `TestSeason_NextScheduledSeason` continue to assert normal eligibility.
 Actual result (2026-11-28): `go test -v ./tests/unit/missions/domain -run
 '^TestSeason_(PreviewEndDoesNotTriggerRecurringLifecycle|ShouldFreeze_AtActiveWindowEnd|ShouldFinalize_AtOffSeasonEnd|NextScheduledSeason)$'
 -count=1` — 4/4 PASS. Recorded by the active follow-up
-specs/changes/active/CHG-0067-preview-calendar-ci/.
+specs/changes/archive/2026/CHG-0067-preview-calendar-ci/.

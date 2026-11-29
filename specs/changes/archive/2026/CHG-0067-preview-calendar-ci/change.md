@@ -1,20 +1,20 @@
 ---
 change_id: CHG-0067
 title: Run the mid-season preview calendar regression in integration CI
-status: active
+status: archived
 risk: L2
 context_scope: none
 canonical_action: not_affected
 canonical_paths:
   - specs/capabilities/seasonal-category-competition/spec.md
-change_path: specs/changes/active/CHG-0067-preview-calendar-ci/
+change_path: specs/changes/archive/2026/CHG-0067-preview-calendar-ci/
 primary_workflow: WORKFLOW-COMMON_SDD_IMPLEMENT_CHANGE_WORKFLOW
 supporting_workflows:
   - WORKFLOW-COMMON_BDD_SPECIFICATION_WORKFLOW
 execution: sequential
-verified_at:
+verified_at: 2026-11-29
 source_revision: 8d324af
-validation_status: pending
+validation_status: passed
 ---
 
 # CHG-0067 — Preview calendar CI regression

@@ -1,7 +1,7 @@
 ---
 change_id: CHG-0067
 artifact: tasks
-status: active
+status: archived
 updated: 2026-11-28
 ---
 
@@ -34,4 +34,6 @@ updated: 2026-11-28
       `-sharedDb` requirement. Verified end-to-end on owned ephemeral containers:
       file-backed without `-sharedDb` (127.0.0.1:50863) PASS, sharedDb in-memory
       PASS; 42/42 python seed unit tests PASS; containers removed.
-- [ ] Final gate / archival — not claimed; pending user approval.
+- [x] Final gate / archival — user approved 2026-11-29; CI green on head
+      7e15ec1 (run 46223380133); independent review and security review: no
+      blockers; follow-up corrections verified in both DynamoDB modes.

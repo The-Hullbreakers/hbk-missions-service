@@ -1,7 +1,7 @@
 ---
 change_id: CHG-0067
 artifact: delta
-status: active
+status: archived
 updated: 2026-11-28
 ---
 
