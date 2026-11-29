@@ -129,6 +129,8 @@ jobs:
           AWS_SECRET_ACCESS_KEY: test
           AWS_EC2_METADATA_DISABLED: 'true'
           DYNAMODB_SEED_TEST_ENDPOINT: http://localhost:18000
+      - name: Test mid-season preview calendar
+        run: bash tools/test-mid-season-preview.sh http://127.0.0.1:18000
       - name: Stop DynamoDB Local
         if: always()
         run: docker compose -f docker-compose.test.yml down

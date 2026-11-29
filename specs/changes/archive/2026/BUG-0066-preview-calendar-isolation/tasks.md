@@ -51,3 +51,18 @@ status: archived
   blockers (security role: none — additive display timestamp only).
   Local-first validation facts retained above; all checks were run against
   owned ephemeral containers, never the shared platform.
+
+## Retrospective domain verification
+
+BUG-0066 did not run or record Gate 3-DOMAIN before GREEN. The boundary RED and
+the later domain regression are not a historical Gate 3-DOMAIN. The follow-up
+domain test verifies `TestSeason_PreviewEndDoesNotTriggerRecurringLifecycle` in
+`tests/unit/missions/domain/season_schedule_transitions_test.go`: a nonofficial
+`preview-mid-season` with `PreviewEndsAt` and no Schedule does not freeze,
+finalize, or produce a successor at/after its displayed end — while existing
+`TestSeason_ShouldFreeze_AtActiveWindowEnd`, `TestSeason_ShouldFinalize_AtOffSeasonEnd`
+and `TestSeason_NextScheduledSeason` continue to assert normal eligibility.
+Actual result (2026-11-28): `go test -v ./tests/unit/missions/domain -run
+'^TestSeason_(PreviewEndDoesNotTriggerRecurringLifecycle|ShouldFreeze_AtActiveWindowEnd|ShouldFinalize_AtOffSeasonEnd|NextScheduledSeason)$'
+-count=1` — 4/4 PASS. Recorded by the active follow-up
+specs/changes/active/CHG-0067-preview-calendar-ci/.

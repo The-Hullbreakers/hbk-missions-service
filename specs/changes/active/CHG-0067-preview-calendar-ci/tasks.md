@@ -1,0 +1,29 @@
+---
+change_id: CHG-0067
+artifact: tasks
+status: active
+updated: 2026-11-28
+---
+
+# Tasks — Preview calendar CI regression
+
+- [x] Gate 1 — complete plan approved by user (`si`, 2026-11-28): real CI
+      regression with real seeder + isolated local DB; retrospective domain
+      verification with honest historical Gate 3-DOMAIN record.
+- [x] Active artifacts written (change/delta/design/tasks), L2,
+      `canonical_action: not_affected`.
+- [x] RED — `bash tools/test-workflow-contract.sh` exit 1:
+      "integration-tests does not run the seeded mid-season calendar regression".
+- [x] Gate 3-BOUNDARY — PASS: CI/tooling boundary only; intended failure
+      confirmed before any workflow/runner edits.
+- [x] GREEN — workflow step + `tools/test-mid-season-preview.sh`;
+      `bash tools/test-workflow-contract.sh` → "Workflow contract OK".
+- [x] Retrospective — `TestSeason_PreviewEndDoesNotTriggerRecurringLifecycle`
+      appended (file 144 lines); BUG-0066 tasks.md retrospective note added.
+- [x] Final verification — `bash -n` ok; non-loopback rejected exit 2 with no
+      writes; real run on owned ephemeral container (hbk-bug0067-dynamo,
+      127.0.0.1:60948): seeder applied 135 rows + calendar, named test
+      `--- PASS: TestMidSeasonPreviewCalendar` with all 7 subtests; container
+      stopped/removed; domain focused run 4/4 PASS; `git diff --check` clean;
+      catalog validator `--risk L2 --files <9 paths>` PASS.
+- [ ] Final gate / archival — not claimed; pending user approval.

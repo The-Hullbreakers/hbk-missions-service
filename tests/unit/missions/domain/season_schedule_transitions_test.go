@@ -122,3 +122,23 @@ func TestSeason_NextScheduledSeries_GeneratesCorrectIDs(t *testing.T) {
 		t.Fatalf("unexpected next series: %+v", next)
 	}
 }
+
+func TestSeason_PreviewEndDoesNotTriggerRecurringLifecycle(t *testing.T) {
+	start := time.Date(2026, 11, 18, 0, 0, 0, 0, time.UTC)
+	end := start.AddDate(0, 0, 21)
+	afterBreak := start.AddDate(0, 0, 29)
+	preview := domain.NewSeasonWithOfficial("preview-mid-season", domain.SeasonStateActive, false)
+	preview.StartsAt = start
+	preview.PreviewEndsAt = &end
+	if preview.ShouldFreeze(afterBreak) {
+		t.Fatal("display-only preview must not freeze")
+	}
+	preview.State = domain.SeasonStateFreezing
+	if preview.ShouldFinalize(afterBreak) {
+		t.Fatal("display-only preview must not finalize")
+	}
+	preview.State = domain.SeasonStateFinalized
+	if preview.SuccessorPending([]domain.Season{preview}) {
+		t.Fatal("display-only preview must not produce a successor")
+	}
+}
