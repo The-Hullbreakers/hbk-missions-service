@@ -74,7 +74,15 @@ func LoadLocalBackfillTranslationManifests(folder string) ([]ReviewedMissionTran
 	}
 	paths := make([]string, 0, len(localBackfillManifestFiles))
 	for _, name := range localBackfillManifestFiles {
-		paths = append(paths, filepath.Join(folder, name))
+		path := filepath.Join(folder, name)
+		info, err := os.Lstat(path)
+		if err != nil {
+			return nil, fmt.Errorf("failed to stat reviewed translation manifest %s: %w", name, err)
+		}
+		if !info.Mode().IsRegular() {
+			return nil, fmt.Errorf("translation manifest is not a regular file: %s", name)
+		}
+		paths = append(paths, path)
 	}
 	return loadReviewedTranslationManifestFiles(paths)
 }

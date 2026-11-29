@@ -130,13 +130,22 @@ Review hardening after Devin Review found the shared-manifest regression:
   tests/integration/infrastructure/dynamodb/test_local_translation_publish.py
   -v` → 5 tests, OK.
 
+Post-archive review corrections (2026-11-29): Devin Review of the recovery PR
+found that this hardening round had been implemented without the recorded plan
+approval the lifecycle requires. The requester explicitly approved the
+corrective plan — keep the backfill guard, add regular-file validation, run the
+seed unit suite in CI, and fix the PR description — on 2026-11-29 before any
+further spec/RED work. That follow-up behavior work is governed by active
+change `specs/changes/active/CHG-0068-backfill-catalog-ci-hardening/`; this
+archive keeps only the original catalog scope and the first backfill guard.
+
 security_role: none (no auth, permissions, or deploy). context: none.
 Coverage, mutation, and E2E gates are not required for this localized L1 catalog/tooling scope.
 BLUE: no refactor needed — content files are declarative and the test mirrors
 existing seed-catalog conventions; no new value object since all terms use the
 existing schema. Physical sizes: seed JSON 130 lines, translation 94 lines,
 test 121 lines, docs 39 lines, publish.go 95 lines, reviewed manifest 131
-lines, backfill test 58 lines, change.md <150 lines. Final scope: the five
+lines, backfill test 92 lines. Final scope: the five
 catalog and evidence files, the archive index row, and the local-only backfill
 compatibility guard in `cmd/local-translation-backfill/publish.go`,
 `internal/missions/infrastructure/dynamodb/reviewed_translation_manifest.go`,

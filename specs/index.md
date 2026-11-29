@@ -13,6 +13,7 @@
 | Change | Canonical action | Risk | Status |
 | --- | --- | --- | --- |
 | [CHG-0043-racing-catalog-deployment](./changes/CHG-0043-racing-catalog-deployment/change.md) | Modify `mission-board` deployment catalog | L2 | locally verified; deployment pending |
+| [CHG-0068-backfill-catalog-ci-hardening](./changes/active/CHG-0068-backfill-catalog-ci-hardening/change.md) | No canonical change — tooling/CI hardening for `mission-board` | L2 | implemented; final review pending |
 
 
 ## Archived Changes
