@@ -16,14 +16,17 @@ context_scope: none
 
 # Bilingual TEAM LIVE catalog
 
-User-approved L1 content-only change: six TEAM missions for the Star Citizen
+User-approved L1 catalog change: six TEAM missions for the Star Citizen
 PU/LIVE catalog `seeds/team-missions.json` plus its English manifest
 `seeds/translations/team-missions-v1.en.json` and docs `seeds/team-missions.md`.
 Approved economics: TSG base 1100 with 4 distinct verified participating roster
 members, +100 per additional verified member, team total capped at 1400 (7+);
-other missions pay per verified unit plus a completion reward. No API, Go,
-domain, UI, CI, IaC, seed-script, default-bootstrap, or other-catalog changes;
-no live reads/writes or deploy. The seed backend supports up to
+other missions pay per verified unit plus a completion reward. No API,
+deployed-service Go, domain, UI, CI, IaC, seed-script, default-bootstrap, or
+other-catalog changes; no live reads/writes or deploy. During recovery review,
+the local-only translation backfill was scoped to its explicit legacy racing/PvP
+manifest set so the TEAM sidecar cannot break that offline utility; this does
+not change Lambda behavior or seed rendering. The seed backend supports up to
 five flat objectives and no optional-phase metadata: TSG uses exactly two flat
 objectives with `CompletionReward: 0`; bonus eligibility and the four-member
 roster minimum are manual moderation rules declared in `Rules`, not enforced by
@@ -34,7 +37,9 @@ behavior changes.
 
 ## Final review
 
-The requester approved archiving this L1 change on 2026-11-28. The
+The requester approved archiving the original content-only L1 catalog scope on
+2026-11-28. The local-only backfill compatibility guard was added during
+recovery review and is separately evidenced below for final PR review. The
 canonical capability is unchanged; the spec index records the archive only.
 No AI context snapshot is needed: the seed command and moderation rules are
 documented in `seeds/team-missions.md`.
@@ -54,6 +59,10 @@ documented in `seeds/team-missions.md`.
   declared terms, not moderator or Go behavior.
 - `SCN-0064-003` — Refuse production catalog selection. Given production
   selection, when this catalog is rendered, then the seed rejects it.
+- `SCN-0064-004` — Preserve the legacy local translation backfill. Given the
+  TEAM sidecar in the shared translations directory, when the offline backfill
+  loads reviewed translations, then it selects exactly the original racing/PvP
+  manifest set and ignores TEAM records.
 
 ## Layer gates / verification
 
@@ -80,6 +89,10 @@ Test-to-acceptance mapping:
   terms only, no moderator or Go behavior.
 - TEST-0064-003 → SCN-0064-003: production render exits nonzero with
   `not enabled`.
+- TEST-0064-004 → SCN-0064-004: the local backfill loader ignores
+  `team-missions-v1.en.json`, loads the explicit racing/PvP manifests, and the
+  existing five-case loopback publication suite passes with the TEAM sidecar
+  present.
 
 Standalone render: `python3 -B scripts/seed_missions.py --catalog
 seeds/team-missions.json --environment staging --season-id local-training
@@ -104,10 +117,27 @@ The approved catalog files were recovered from the unpushed working tree onto
   L1 --root "$PWD" --files /tmp/chg0064-files.txt` → PASS.
 - `git diff --check` → clean.
 
+Review hardening after Devin Review found the shared-manifest regression:
+
+- RED: `python3 -B
+  tests/integration/infrastructure/dynamodb/test_local_translation_publish.py
+  -v` failed four publication cases with `expected all 36 reviewed catalog
+  translations, found 42`; the focused Go test was RED at compile time because
+  `LoadLocalBackfillTranslationManifests` did not exist.
+- GREEN: `go test ./tests/unit/missions/infrastructure/dynamodb -run
+  TestLocalBackfillManifestsIgnoreUnrelatedCatalogSidecars -count=1` → OK.
+- GREEN: `python3 -B
+  tests/integration/infrastructure/dynamodb/test_local_translation_publish.py
+  -v` → 5 tests, OK.
+
 security_role: none (no auth, permissions, or deploy). context: none.
-Coverage, mutation, and E2E gates are not required for L1 content-only.
+Coverage, mutation, and E2E gates are not required for this localized L1 catalog/tooling scope.
 BLUE: no refactor needed — content files are declarative and the test mirrors
 existing seed-catalog conventions; no new value object since all terms use the
 existing schema. Physical sizes: seed JSON 130 lines, translation 94 lines,
-test 121 lines, docs 39 lines, change.md <150 lines. Final scope: the five
-catalog and evidence files plus the archive index row.
+test 121 lines, docs 39 lines, publish.go 95 lines, reviewed manifest 131
+lines, backfill test 58 lines, change.md <150 lines. Final scope: the five
+catalog and evidence files, the archive index row, and the local-only backfill
+compatibility guard in `cmd/local-translation-backfill/publish.go`,
+`internal/missions/infrastructure/dynamodb/reviewed_translation_manifest.go`,
+and `tests/unit/missions/infrastructure/dynamodb/reviewed_manifest_local_backfill_test.go`.

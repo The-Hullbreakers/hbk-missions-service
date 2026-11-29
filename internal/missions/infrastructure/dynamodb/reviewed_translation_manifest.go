@@ -31,6 +31,18 @@ func ValidateLocalBackfillEndpoint(endpoint string) error {
 	return nil
 }
 
+var localBackfillManifestFiles = []string{
+	"pvp-air-v4.en.json",
+	"pvp-duel-v4.en.json",
+	"pvp-fps-v4.en.json",
+	"racing-snake-pit-arrow-v4.en.json",
+	"racing-snake-pit-gladius-v4.en.json",
+	"racing-the-icebreaker-arrow-v4.en.json",
+	"racing-the-icebreaker-gladius-v4.en.json",
+	"racing-yadar-valley-arrow-v4.en.json",
+	"racing-yadar-valley-gladius-v4.en.json",
+}
+
 // LoadReviewedTranslationManifests rejects malformed and duplicate records
 // before the caller creates a database client.
 func LoadReviewedTranslationManifests(folder string) ([]ReviewedMissionTranslation, error) {
@@ -41,8 +53,7 @@ func LoadReviewedTranslationManifests(folder string) ([]ReviewedMissionTranslati
 	if err != nil {
 		return nil, fmt.Errorf("failed to read reviewed translations: %w", err)
 	}
-	records := make([]ReviewedMissionTranslation, 0)
-	seen := make(map[string]bool)
+	paths := make([]string, 0)
 	for _, entry := range entries {
 		if !strings.HasSuffix(entry.Name(), ".json") {
 			continue
@@ -50,7 +61,28 @@ func LoadReviewedTranslationManifests(folder string) ([]ReviewedMissionTranslati
 		if !entry.Type().IsRegular() {
 			return nil, fmt.Errorf("translation manifest is not a regular file: %s", entry.Name())
 		}
-		path := filepath.Join(folder, entry.Name())
+		paths = append(paths, filepath.Join(folder, entry.Name()))
+	}
+	return loadReviewedTranslationManifestFiles(paths)
+}
+
+// LoadLocalBackfillTranslationManifests loads only the reviewed racing/PvP
+// manifests owned by the original local backfill, ignoring unrelated catalogs.
+func LoadLocalBackfillTranslationManifests(folder string) ([]ReviewedMissionTranslation, error) {
+	if strings.TrimSpace(folder) == "" {
+		return nil, fmt.Errorf("reviewed translation directory is required")
+	}
+	paths := make([]string, 0, len(localBackfillManifestFiles))
+	for _, name := range localBackfillManifestFiles {
+		paths = append(paths, filepath.Join(folder, name))
+	}
+	return loadReviewedTranslationManifestFiles(paths)
+}
+
+func loadReviewedTranslationManifestFiles(paths []string) ([]ReviewedMissionTranslation, error) {
+	records := make([]ReviewedMissionTranslation, 0)
+	seen := make(map[string]bool)
+	for _, path := range paths {
 		fileRecords, err := readReviewedManifest(path)
 		if err != nil {
 			return nil, err
