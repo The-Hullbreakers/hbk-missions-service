@@ -17,11 +17,12 @@ const (
 
 // Season is a competitive window with a state that guards credit acceptance.
 type Season struct {
-	SeasonID string          `json:"SeasonID"`
-	State    SeasonState     `json:"State"`
-	Official bool            `json:"Official"`
-	StartsAt time.Time       `json:"starts_at,omitempty"`
-	Schedule *SeasonSchedule `json:"schedule,omitempty"`
+	SeasonID      string          `json:"SeasonID"`
+	State         SeasonState     `json:"State"`
+	Official      bool            `json:"Official"`
+	StartsAt      time.Time       `json:"starts_at,omitempty"`
+	PreviewEndsAt *time.Time      `json:"preview_ends_at,omitempty"`
+	Schedule      *SeasonSchedule `json:"schedule,omitempty"`
 }
 
 // NewSeason creates a season with the given identity and state.

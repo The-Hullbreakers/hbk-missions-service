@@ -34,10 +34,15 @@ func (previewJourneySession) HasRole(map[string]any, string) bool { return false
 
 // TEST-0055-006: public routes render the preview through real composition.
 func TestSeasonPreviewJourney(t *testing.T) {
+	runSeasonPreviewJourney(t, "http://localhost:8000", false)
+}
+
+func runSeasonPreviewJourney(t *testing.T, endpoint string, calendar bool) {
+	t.Helper()
 	// Arrange
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	db, err := missiondynamo.NewDynamoDBClient(ctx, "us-east-1", "http://localhost:8000")
+	db, err := missiondynamo.NewDynamoDBClient(ctx, "us-east-1", endpoint)
 	require.NoError(t, err)
 	result, err := db.Client().Query(ctx, &dynamodb.QueryInput{
 		TableName:              aws.String("hbk-missions-preview-mid-season"),
@@ -62,6 +67,10 @@ func TestSeasonPreviewJourney(t *testing.T) {
 	server := httptest.NewServer(handler)
 	defer server.Close()
 	client := &http.Client{Timeout: 5 * time.Second}
+	minimumBuckets := 4
+	if calendar {
+		minimumBuckets = 3
+	}
 	cases := []struct {
 		name, path, field string
 		minimum           int
@@ -69,7 +78,7 @@ func TestSeasonPreviewJourney(t *testing.T) {
 	}{
 		{"current-season", "/api/v1/missions/seasons/current", "SeasonID", 0, "preview-mid-season"},
 		{"offers", "/api/v1/missions/offers", "offers", 1, nil},
-		{"statistics", "/api/v1/missions/seasons/current/statistics", "Buckets", 4, nil},
+		{"statistics", "/api/v1/missions/seasons/current/statistics", "Buckets", minimumBuckets, nil},
 		{"leaderboard", "/api/v1/missions/seasons/preview-mid-season/leaderboards/PVP_AIR?track=INDIVIDUAL", "items", 1, nil},
 		{"my-contracts", "/api/v1/missions/contracts?season_id=preview-mid-season", "", 1, nil},
 	}
@@ -91,6 +100,15 @@ func TestSeasonPreviewJourney(t *testing.T) {
 				assert.GreaterOrEqual(t, len(body.([]any)), tc.minimum)
 			} else if tc.expected != nil {
 				assert.Equal(t, tc.expected, body.(map[string]any)[tc.field])
+				if calendar && tc.name == "current-season" {
+					season := body.(map[string]any)
+					assert.NotContains(t, season, "schedule")
+					startText, ok := season["starts_at"].(string)
+					require.True(t, ok, "preview has a start timestamp")
+					start, err := time.Parse(time.RFC3339, startText)
+					require.NoError(t, err)
+					assert.Equal(t, start.Add(21*24*time.Hour).Format(time.RFC3339), season["preview_ends_at"])
+				}
 			} else {
 				assert.GreaterOrEqual(t, len(body.(map[string]any)[tc.field].([]any)), tc.minimum)
 			}

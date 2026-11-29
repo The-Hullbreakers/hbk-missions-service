@@ -3,6 +3,7 @@
 
 import argparse
 from collections import Counter
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -11,7 +12,8 @@ import sys
 from seed_aws import AWS
 from seed_catalog import load_catalog
 from seed_translations import translated_definitions
-from season_scenario_local import active_users, create_preview_table, insert_missing, scan_rows, table_exists, validate_schema
+from season_scenario_calendar import plan_mid_season_load
+from season_scenario_local import active_users, create_preview_table, insert_missing, scan_rows, table_exists, update_mid_season_calendar, validate_schema
 from season_scenario_model import PROFILES, build_scenario, missing_items, validate_target
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,12 +23,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scenario", choices=PROFILES, required=True)
     parser.add_argument("--endpoint-url", default="http://localhost:8000")
-    parser.add_argument("--apply", action="store_true", help="Insert; otherwise preview only")
+    parser.add_argument("--apply", action="store_true",
+                        help="Insert missing rows and the guarded mid-season calendar; otherwise preview only")
     args = parser.parse_args(argv)
     table = validate_target(args.endpoint_url, args.scenario)
     if table is None:
         parser.error("Only fixed preview tables on HTTP loopback DynamoDB Local are allowed")
-    os.environ.update(AWS_ACCESS_KEY_ID="dummy", AWS_SECRET_ACCESS_KEY="dummy",
+    os.environ.update(AWS_ACCESS_KEY_ID="test", AWS_SECRET_ACCESS_KEY="test",
                       AWS_EC2_METADATA_DISABLED="true", AWS_DEFAULT_REGION="us-east-1")
     os.environ.pop("AWS_SESSION_TOKEN", None)
     os.environ.pop("AWS_PROFILE", None)
@@ -43,7 +46,11 @@ def main(argv=None):
     if exists:
         validate_schema(destination)
     existing = scan_rows(destination) if exists else []
-    pending = missing_items(existing, desired)
+    calendar = None
+    if args.scenario == "mid-season":
+        desired, pending, calendar = plan_mid_season_load(existing, desired, datetime.now(timezone.utc))
+    else:
+        pending = missing_items(existing, desired)
     if pending is None:
         raise ValueError("Preview contains unexpected or divergent rows; no changes applied")
     if args.apply:
@@ -53,11 +60,16 @@ def main(argv=None):
         if args.scenario == "mid-season" and user_ids != active_users(AWS("hbk-users", "us-east-1", args.endpoint_url)):
             raise ValueError("Active members changed during preview generation")
         insert_missing(destination, pending)
+        if calendar is not None:
+            update_mid_season_calendar(destination, calendar)
         if missing_items(scan_rows(destination), desired) != []:
             raise RuntimeError("Preview verification failed")
     counts = dict(sorted(Counter(row["PK"]["S"] for row in desired).items()))
-    print(json.dumps({"scenario": args.scenario, "table": table, "applied": args.apply,
-                      "counts": counts, "pending": len(pending)}, sort_keys=True))
+    report = {"scenario": args.scenario, "table": table, "applied": args.apply,
+              "counts": counts, "pending": len(pending)}
+    if args.scenario == "mid-season":
+        report["calendar_pending"] = calendar is not None and not args.apply
+    print(json.dumps(report, sort_keys=True))
 
 
 if __name__ == "__main__":

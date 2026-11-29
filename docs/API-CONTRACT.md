@@ -328,6 +328,11 @@ Rejection writes `DISQUALIFIED` with zero credits.
 
 For scheduled seasons the `season_id` is derived as `{prefix}-{iteration}`. When `schedule` is omitted the request behaves as a manual season.
 
+Season reads can include `preview_ends_at` (UTC RFC 3339) for the fixed local
+mid-season preview. It is a display-only competition end: the preview includes
+`starts_at`, omits the recurring `schedule`, and does not roll over. This field
+is not accepted as a create-season option.
+
 Administration notes:
 
 - `POST /api/v1/missions/seasons/{id}/freeze` requires the season to be `ACTIVE`; it returns the season with `State: FREEZING`.
