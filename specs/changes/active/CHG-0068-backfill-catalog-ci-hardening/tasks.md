@@ -37,6 +37,20 @@ updated: 2026-11-29
       suite`. Then injected `if: false`; contract failed with
       `the Python seed unit suite must execute unconditionally`. Restored the
       workflow command; `bash tools/test-workflow-contract.sh` passes.
+- [x] Follow-up RED — YAML space-before-colon bypass: injected `if : false`
+      (valid YAML, equivalent to `if: false`) into the seed step; the contract
+      incorrectly passed (`Workflow contract OK`), proving the reviewer
+      finding before any regex change.
+- [x] Follow-up GREEN — widened the unconditional-execution regex to
+      `^        (if|uses)[[:space:]]*:` in both the seed-suite and the
+      mid-season regression checks (same defect class in the same file); with
+      `if : false` injected the seed check fails with
+      `the Python seed unit suite must execute unconditionally` and the
+      mid-season mutation fails with
+      `the mid-season calendar regression step must execute unconditionally`.
+      Restored the workflow; `bash tools/test-workflow-contract.sh` passes and
+      `bash -n` is clean. Probed forms: `if: false`, `if : false`,
+      `uses: x/y`, `uses : x/y` — all matched.
 - [x] LAYER-GATE-APPLICATION — not applicable: application is not_affected;
       recorded here for outer-layer routing completeness.
 - [x] RED — development_layer: infrastructure —

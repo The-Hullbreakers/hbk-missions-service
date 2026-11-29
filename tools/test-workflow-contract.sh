@@ -47,7 +47,7 @@ preview_regression=$(sed -n '/^  integration-tests:$/,/^  build:$/p' "$WORKFLOW"
 ')
 grep -Fxq '        run: bash tools/test-mid-season-preview.sh http://127.0.0.1:18000' <<< "$preview_regression" ||
   fail 'integration-tests does not run the seeded mid-season calendar regression'
-grep -Eq '^        (if:|uses:)' <<< "$preview_regression" &&
+grep -Eq '^        (if|uses)[[:space:]]*:' <<< "$preview_regression" &&
   fail 'the mid-season calendar regression step must execute unconditionally'
 
 seed_unit_suite=$(sed -n '/^  unit-tests:$/,/^  integration-tests:$/p' "$WORKFLOW" | awk '
@@ -59,7 +59,7 @@ seed_unit_suite=$(sed -n '/^  unit-tests:$/,/^  integration-tests:$/p' "$WORKFLO
 ')
 grep -Fxq '        run: python3 -m unittest discover -s tests/unit/seeds -v' <<< "$seed_unit_suite" ||
   fail 'unit-tests does not run the Python seed unit suite'
-grep -Eq '^        (if:|uses:)' <<< "$seed_unit_suite" &&
+grep -Eq '^        (if|uses)[[:space:]]*:' <<< "$seed_unit_suite" &&
   fail 'the Python seed unit suite must execute unconditionally'
 
 # Deploy jobs gated on tests and environments
