@@ -38,8 +38,13 @@ require 'go test -p=1 ./tests/integration/...'
 require 'docker-compose.test.yml'
 require 'DYNAMODB_TEST_ENDPOINT'
 
-preview_regression=$(sed -n '/^  integration-tests:$/,/^  build:$/p' "$WORKFLOW" |
-  sed -n '/^      - name: Test mid-season preview calendar$/,/^      - name: /p')
+preview_regression=$(sed -n '/^  integration-tests:$/,/^  build:$/p' "$WORKFLOW" | awk '
+  /^      - / {
+    if (found) exit
+    if ($0 == "      - name: Test mid-season preview calendar") found=1
+  }
+  found { print }
+')
 grep -Fxq '        run: bash tools/test-mid-season-preview.sh http://127.0.0.1:18000' <<< "$preview_regression" ||
   fail 'integration-tests does not run the seeded mid-season calendar regression'
 grep -Eq '^        (if:|uses:)' <<< "$preview_regression" &&

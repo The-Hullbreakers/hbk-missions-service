@@ -37,3 +37,15 @@ updated: 2026-11-28
 - [x] Final gate / archival — user approved 2026-11-29; CI green on head
       7e15ec1 (run 46223380133); independent review and security review: no
       blockers; follow-up corrections verified in both DynamoDB modes.
+
+## Post-archive review corrections (2026-11-29)
+
+- specs/index.md: restored the Seasonal Category Competition capability row
+  (BUG-0066 remains the last consolidated change; CHG-0067 is `not_affected`)
+  and moved the CHG-0067 entry into the Archived Changes table. Cause of the
+  defect: the insertion matched the BUG-0066 link inside the capabilities row.
+- tools/test-workflow-contract.sh: step capture now ends at the next `      - `
+  step opening (awk), not the next `- name:` line, so a following step written
+  id/if-first no longer leaks its `if:` into the preview block. Evidence:
+  baseline OK; injected `if: ${{ false }}` in the preview step -> CONTRACT FAIL;
+  id-first cleanup step -> still OK; injected `uses:` -> CONTRACT FAIL; final OK.
