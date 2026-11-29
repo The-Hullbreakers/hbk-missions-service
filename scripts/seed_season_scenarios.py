@@ -29,7 +29,7 @@ def main(argv=None):
     table = validate_target(args.endpoint_url, args.scenario)
     if table is None:
         parser.error("Only fixed preview tables on HTTP loopback DynamoDB Local are allowed")
-    os.environ.update(AWS_ACCESS_KEY_ID="dummy", AWS_SECRET_ACCESS_KEY="dummy",
+    os.environ.update(AWS_ACCESS_KEY_ID="test", AWS_SECRET_ACCESS_KEY="test",
                       AWS_EC2_METADATA_DISABLED="true", AWS_DEFAULT_REGION="us-east-1")
     os.environ.pop("AWS_SESSION_TOKEN", None)
     os.environ.pop("AWS_PROFILE", None)

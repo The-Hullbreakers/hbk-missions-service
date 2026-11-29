@@ -2,7 +2,7 @@
 
 Este cargador genera **datos de vista previa**, no capturas de imagen. Solo usa DynamoDB Local en HTTP loopback y tres tablas propias; no toca `hbk-users` (salvo leer IDs activos) ni `hbk-missions-local`.
 
-Requisitos: DynamoDB Local en `http://localhost:8000`, tabla `hbk-users` para `mid-season`, Python 3.9+ y AWS CLI v2. Usa credenciales dummy de forma interna; no requiere ni admite credenciales cloud. El catálogo compartido de carreras y PvP aporta 36 ofertas.
+Requisitos: DynamoDB Local en `http://localhost:8000`, tabla `hbk-users` para `mid-season`, Python 3.9+ y AWS CLI v2. Usa el par local fijo `test`/`test` (el mismo del servicio y las pruebas) para compartir la partición de credenciales en instancias sin `-sharedDb`; no requiere ni admite credenciales cloud. El catálogo compartido de carreras y PvP aporta 36 ofertas.
 
 ```sh
 # Inspeccionar sin escribir (predeterminado).

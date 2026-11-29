@@ -26,4 +26,12 @@ updated: 2026-11-28
       `--- PASS: TestMidSeasonPreviewCalendar` with all 7 subtests; container
       stopped/removed; domain focused run 4/4 PASS; `git diff --check` clean;
       catalog validator `--risk L2 --files <9 paths>` PASS.
+- [x] Follow-up review corrections (2026-11-29):
+      workflow-contract now rejects `if:`/`uses:` inside the named step
+      (RED proven: injected `if: ${{ false }}` → CONTRACT FAIL; restored step →
+      "Workflow contract OK"); credentials unified to the fixed local `test`/`test`
+      pair across seeder, runner, Go client and compose env, removing the hidden
+      `-sharedDb` requirement. Verified end-to-end on owned ephemeral containers:
+      file-backed without `-sharedDb` (127.0.0.1:50863) PASS, sharedDb in-memory
+      PASS; 42/42 python seed unit tests PASS; containers removed.
 - [ ] Final gate / archival — not claimed; pending user approval.

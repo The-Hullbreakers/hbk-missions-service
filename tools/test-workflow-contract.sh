@@ -42,6 +42,8 @@ preview_regression=$(sed -n '/^  integration-tests:$/,/^  build:$/p' "$WORKFLOW"
   sed -n '/^      - name: Test mid-season preview calendar$/,/^      - name: /p')
 grep -Fxq '        run: bash tools/test-mid-season-preview.sh http://127.0.0.1:18000' <<< "$preview_regression" ||
   fail 'integration-tests does not run the seeded mid-season calendar regression'
+grep -Eq '^        (if:|uses:)' <<< "$preview_regression" &&
+  fail 'the mid-season calendar regression step must execute unconditionally'
 
 # Deploy jobs gated on tests and environments
 require 'deploy-staging:'

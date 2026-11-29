@@ -43,7 +43,8 @@ so the BUG-0066 behavior cannot silently regress.
   the historical Gate 3-DOMAIN omission honestly in archived BUG-0066 tasks.md —
   without claiming it was cured historically.
 - `canonical_action: not_affected` — REQ-SCC-019 behavior/contract unchanged;
-  CI evidence only.
+  CI evidence only. The credential constant alignment in the seeder is tooling
+  behavior of the local preview loader, not service behavior.
 
 ## Risk, gates, and rollback
 
@@ -58,7 +59,16 @@ review pending before archival.
 Rollback = remove the workflow step, runner script and contract check; the named
 integration test itself is unchanged.
 
-## Current evidence
+## Follow-up corrections
+
+- RED proof (2026-11-28): injecting `if: ${{ false }}` into the named step still
+  produced "Workflow contract OK" before the guard was strengthened. The contract
+  now rejects any `if:` or `uses:` inside that step block.
+- Credential mode: the seeder, runner, Go test client and local service binary now share the fixed
+  `test`/`test` local pair, so file-backed DynamoDB instances without `-sharedDb`
+  read the same rows (single credential partition). Files added to scope:
+  `scripts/seed_season_scenarios.py` (credential constant), `docs/LOCAL-SEASON-PREVIEWS.md`.
+
 
 - RED (2026-11-28): `bash tools/test-workflow-contract.sh` — exit 1, "CONTRACT
   FAIL: integration-tests does not run the seeded mid-season calendar
