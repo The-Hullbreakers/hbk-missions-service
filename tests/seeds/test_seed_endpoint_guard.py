@@ -100,8 +100,13 @@ class CliRejectionTest(unittest.TestCase):
         self.assertIn('Seed failed:', result.stderr)
 
     def test_confirmed_remote_apply_is_not_guard_rejected(self):
-        """TEST-SEED-GUARD-006 (CLI): --confirm-remote passes the guard stage."""
-        result = run_cli('--apply', '--confirm-remote')
+        """TEST-SEED-GUARD-006 (CLI): --confirm-remote passes the guard stage.
+
+        The out-of-range port makes the endpoint remote-classified (fail-safe
+        malformed) and the AWS CLI rejects it during local validation, keeping
+        the test hermetic, fast, and off the network.
+        """
+        result = run_cli('--apply', '--confirm-remote', '--endpoint-url', 'http://example.com:99999')
         self.assertNotIn(GUARD_TEXT, result.stderr)
         self.assertIn('Seed failed:', result.stderr)
 

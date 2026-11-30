@@ -21,7 +21,7 @@ integration-tests:
 .PHONY: seed-tests seed-integration-tests
 
 seed-tests:
-	python3 -m unittest discover -s tests/seeds -p 'test_seed_*.py' -v
+	DYNAMODB_SEED_TEST_ENDPOINT= python3 -m unittest discover -s tests/seeds -p 'test_seed_*.py' -v
 	bash tools/test-workflow-contract.sh
 
 seed-integration-tests:

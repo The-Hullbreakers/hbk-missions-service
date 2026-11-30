@@ -137,6 +137,26 @@ require `--confirm-remote`. New classification tests cover invalid ports,
 missing schemes, and well-formed loopback with and without explicit port.
 Re-verified: 14/14 guard tests OK, broadened discovery OK, unit seed suite OK.
 
+## Devin Review second round (PR #8)
+
+Three findings applied:
+
+- `design.md` documented a hostname-only exemption; updated to record the
+  scheme and port validation the implementation enforces.
+- The confirmed-remote CLI test sent a live DynamoDB request dependent on AWS
+  connectivity (60s subprocess timeout vs 120s AWS call timeout). It now uses
+  `http://example.com:99999` — remote-classified (fail-safe malformed) and
+  rejected by the AWS CLI during local validation in ~0.4s, fully hermetic.
+  A first iteration with `127.0.0.2` was rejected after local measurement showed
+  macOS does not refuse it quickly.
+- `make seed-tests` with `DYNAMODB_SEED_TEST_ENDPOINT` exported also ran the
+  integration suite, leaving tables behind — a side effect of broadening the
+  discovery pattern. The target now empties the variable for the run; verified
+  with the variable exported: integration skips (`skipped=1`).
+
+Re-verified: 14/14 guard tests OK, `make seed-tests` OK with and without the
+endpoint exported, workflow contract OK, `git diff --check` OK.
+
 ## Final review
 
 Approved — the requester reviewed the complete evidence on 2026-11-30 and
