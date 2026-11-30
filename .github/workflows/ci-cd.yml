@@ -77,6 +77,8 @@ jobs:
         run: |
           python3 -m unittest discover -s tests/seeds -p 'test_seed_missions.py' -v
           bash tools/test-workflow-contract.sh
+      - name: Test Python seed unit suite
+        run: python3 -m unittest discover -s tests/unit/seeds -v
 
   integration-tests:
     name: Integration tests

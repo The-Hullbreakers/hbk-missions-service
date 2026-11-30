@@ -13,6 +13,7 @@
 | Change | Canonical action | Risk | Status |
 | --- | --- | --- | --- |
 | [CHG-0043-racing-catalog-deployment](./changes/CHG-0043-racing-catalog-deployment/change.md) | Modify `mission-board` deployment catalog | L2 | locally verified; deployment pending |
+| [CHG-0068-backfill-catalog-ci-hardening](./changes/active/CHG-0068-backfill-catalog-ci-hardening/change.md) | No canonical change — tooling/CI hardening for `mission-board` | L2 | implemented; final review pending |
 
 
 ## Archived Changes
@@ -22,6 +23,7 @@
 | [CHG-0067-preview-calendar-ci](./changes/archive/2026/CHG-0067-preview-calendar-ci/change.md) | No canonical change — CI evidence for `seasonal-category-competition` | L2 | 2026-11-29 |
 | [BUG-0066-preview-calendar-isolation](./changes/archive/2026/BUG-0066-preview-calendar-isolation/change.md) | Modify `seasonal-category-competition` | L2 | 2026-11-28 |
 | [CHG-0065-mid-season-preview-calendar](./changes/archive/2026/CHG-0065-mid-season-preview-calendar/change.md) | Modify `seasonal-category-competition` | L2 | 2026-11-28 |
+| [CHG-0064-team-live-catalog](./changes/archive/2026/CHG-0064-team-live-catalog/change.md) | Not affected — bilingual TEAM LIVE catalog only | L1 | 2026-11-28 |
 | [CHG-0063-required-mission-evidence](./changes/archive/2026/CHG-0063-required-mission-evidence/change.md) | Modify `mission-contract-fulfillment` | L2 | 2026-11-27 |
 | [CHG-0056-season-overall-standings](./changes/archive/2026/CHG-0056-season-overall-standings/change.md) | Modify `seasonal-category-competition` | L3 | 2026-11-26 |
 | [CHG-0055-local-season-preview-scenarios](./changes/archive/2026/CHG-0055-local-season-preview-scenarios/change.md) | Modify `seasonal-category-competition`, `mission-board`, `mission-contract-fulfillment` | L3 | 2026-11-23 |

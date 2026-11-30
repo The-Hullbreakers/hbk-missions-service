@@ -27,11 +27,18 @@ Missions no posee identidad, parties, perfiles ni logros permanentes. Al finaliz
 - Una plantilla que el jugador ya tiene activa se oculta y no puede volver a aceptarse hasta terminar, sujeto a cooldown.
 - Las reglas publicadas quedan congeladas para los contratos ya aceptados.
 
-## Estado
+## Estado del despliegue
 
-El repositorio está en fase de especificación. No existe implementación productiva.
+Missions está implementado en Go y desplegado en **staging** como AWS Lambda detrás del API Gateway compartido. La API es accesible desde Internet por HTTPS, pero las rutas de negocio requieren un token de acceso válido. Las operaciones administrativas y de moderación también verifican el rol correspondiente.
 
-El cambio activo es [CHG-0001 — Initialize missions platform](specs/changes/active/CHG-0001-initialize-missions-platform/change.md).
+Verificación del 29 de noviembre de 2026:
+
+| Entorno | URL base | Resultado sin credenciales |
+| --- | --- | --- |
+| Staging | `https://stg-api.thehullbreakers.com` | `GET /api/v1/missions/offers`, `GET /api/v1/missions/definitions` y `GET /api/v1/seasons` devolvieron `401 Unauthorized`. |
+| Producción | `https://api.thehullbreakers.com` | El gateway respondió por HTTPS, pero las mismas rutas devolvieron `404 Not Found`. El despliegue de Missions en producción no está confirmado. |
+
+En staging, `GET /api/v1/missions/healthz` devolvió `404 Not Found`; no debe usarse como comprobación de disponibilidad.
 
 ## Documentación
 
@@ -40,6 +47,7 @@ El cambio activo es [CHG-0001 — Initialize missions platform](specs/changes/ac
 - [Especificación de producto](docs/PRODUCT-SPECIFICATION.md)
 - [Reglas de dominio](docs/DOMAIN-RULES.md)
 - [Arquitectura y límites](docs/ARCHITECTURE.md)
+- [Autenticación y autorización](docs/AUTHENTICATION.md)
 - [Escenarios locales de temporada](docs/LOCAL-SEASON-PREVIEWS.md)
 - [Constitución SDD](specs/constitution.md)
 - [Índice SDD](specs/index.md)
