@@ -1,7 +1,7 @@
 ---
 change_id: CHG-0068
 artifact: design
-status: implemented
+status: archived
 updated: 2026-11-29
 ---
 
