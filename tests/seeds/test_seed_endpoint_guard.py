@@ -2,8 +2,10 @@
 
 import importlib.util
 import os
+import stat
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -24,11 +26,32 @@ def isolated_env():
     return env
 
 
-def run_cli(*extra):
+class StubbedAws:
+    """Hermetic `aws` executable: fails fast echoing its arguments, so positive
+    CLI tests prove which endpoint reached the transport without needing the
+    real AWS CLI, the network, or version-specific error messages."""
+
+    def __init__(self):
+        self.directory = tempfile.TemporaryDirectory()
+        executable = Path(self.directory.name) / 'aws'
+        executable.write_text('#!/bin/sh\necho "stub-aws $@" >&2\nexit 1\n')
+        executable.chmod(executable.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+
+    def env(self):
+        env = isolated_env()
+        env['PATH'] = self.directory.name + os.pathsep + env.get('PATH', '')
+        return env
+
+    def cleanup(self):
+        self.directory.cleanup()
+
+
+def run_cli(*extra, env=None):
     command = [sys.executable, '-B', str(ROOT / 'scripts/seed_missions.py'),
                '--environment', 'staging', '--table', 'hbk-missions-nonexistent-guard-test',
                '--region', 'us-east-1'] + list(extra)
-    return subprocess.run(command, cwd=ROOT, env=isolated_env(), capture_output=True, text=True, timeout=60)
+    return subprocess.run(command, cwd=ROOT, env=env or isolated_env(),
+                          capture_output=True, text=True, timeout=60)
 
 
 class RemoteClassificationTest(unittest.TestCase):
@@ -95,20 +118,34 @@ class CliRejectionTest(unittest.TestCase):
 
     def test_apply_with_loopback_endpoint_is_not_guard_rejected(self):
         """TEST-SEED-GUARD-005: loopback targets never raise the guard error."""
-        result = run_cli('--apply', '--endpoint-url', 'http://localhost:59999')
+        stub = StubbedAws()
+        try:
+            result = run_cli('--apply', '--endpoint-url', 'http://localhost:59999', env=stub.env())
+        finally:
+            stub.cleanup()
         self.assertNotIn(GUARD_TEXT, result.stderr)
         self.assertIn('Seed failed: AWS query failed', result.stderr)
+        self.assertIn('stub-aws', result.stderr)
+        self.assertIn('http://localhost:59999', result.stderr)
 
     def test_confirmed_remote_apply_is_not_guard_rejected(self):
         """TEST-SEED-GUARD-006 (CLI): --confirm-remote passes the guard stage.
 
         The out-of-range port makes the endpoint remote-classified (fail-safe
-        malformed) and the AWS CLI rejects it during local validation, keeping
-        the test hermetic, fast, and off the network.
+        malformed). The stubbed `aws` executable proves the malformed endpoint
+        itself reached the transport invocation, without depending on the real
+        AWS CLI, its messages, or the network.
         """
-        result = run_cli('--apply', '--confirm-remote', '--endpoint-url', 'http://example.com:99999')
+        stub = StubbedAws()
+        try:
+            result = run_cli('--apply', '--confirm-remote', '--endpoint-url',
+                             'http://example.com:99999', env=stub.env())
+        finally:
+            stub.cleanup()
         self.assertNotIn(GUARD_TEXT, result.stderr)
         self.assertIn('Seed failed: AWS query failed', result.stderr)
+        self.assertIn('stub-aws', result.stderr)
+        self.assertIn('http://example.com:99999', result.stderr)
 
 
 if __name__ == '__main__':

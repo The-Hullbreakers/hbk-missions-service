@@ -167,6 +167,18 @@ run reached the endpoint transport. Both now assert
 query against the classified destination. Verified against real CLI output for
 both endpoints before strengthening.
 
+## Devin Review fourth round (PR #8)
+
+Both positive CLI tests depended on the real `aws` executable and its
+version-specific messages: without `aws` on PATH they failed even when the
+guard correctly allowed the apply, and any transport-stage failure — not the
+malformed endpoint validation — satisfied them. They now prepend a hermetic
+stub `aws` executable (fails fast echoing its arguments) to PATH and assert
+both the `AWS query failed` transport wrapper and the exact endpoint URL in
+the echoed invocation. This proves the run passed the guard and the classified
+destination reached the transport, with no AWS CLI installation, network, or
+timing dependency. Suite runs in ~0.5s; 14/14 OK, `make seed-tests` OK.
+
 ## Final review
 
 Approved — the requester reviewed the complete evidence on 2026-11-30 and
