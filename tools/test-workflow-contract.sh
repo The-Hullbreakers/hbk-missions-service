@@ -69,7 +69,7 @@ require 'needs: \[unit-tests, integration-tests, build\]'
 require 'environment: staging'
 require 'environment: production'
 require 'sam deploy'
-require 'test_seed_missions.py'
+require "test_seed_\*[.]py"
 require 'test_seed_integration.py'
 require 'SeedDeploymentRoleName'
 require 'scripts/seed_missions.py --environment staging'

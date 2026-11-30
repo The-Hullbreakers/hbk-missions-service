@@ -108,6 +108,24 @@ expectation; no catalog or deployed state is affected.
   confirmed-remote CLI test is safe by construction (dummy credentials, env
   scrubbing verified) and intentionally exercises the real code path fast.
 
+## Post-archive review fixes (PR #8)
+
+Independent portfolio-pr-reviewer verdict: approve-with-comments. Actionable
+feedback applied before delivery:
+
+- Medium — the new guard tests were invisible to CI because the workflow and
+  Makefile discovery pattern was `-p 'test_seed_missions.py'`. Broadened to
+  `-p 'test_seed_*.py'` in both (`test_seed_integration.py` self-skips without
+  `DYNAMODB_SEED_TEST_ENDPOINT`), plus the workflow-contract expectation.
+  Verified locally: the broadened discovery runs 21 tests OK (1 pre-existing
+  skip).
+- Low — negative-assertion CLI tests could pass on a pre-parse crash; both now
+  also assert the `Seed failed:` marker proving the run passed argument parsing.
+- Nit — design.md function-name drift corrected.
+
+Re-verified after the fixes: guard tests 12/12 OK, broadened discovery OK,
+`bash tools/test-workflow-contract.sh` OK, `git diff --check` OK.
+
 ## Final review
 
 Approved — the requester reviewed the complete evidence on 2026-11-30 and

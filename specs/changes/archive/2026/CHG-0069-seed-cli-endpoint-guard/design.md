@@ -4,8 +4,8 @@
 
 A small pure function in `scripts/seed_missions.py` classifies the destination:
 
-- `loopback(endpoint)` — true when `urlsplit` yields hostname `localhost`,
-  `127.0.0.1`, or `::1` (same loopback set already used by
+- `is_remote_target(endpoint)` — false when `urlparse` yields hostname
+  `localhost`, `127.0.0.1`, or `::1` (same loopback set already used by
   `seed_local_missions.py` and `season_scenario_model.validate_target`).
 - Remote means: no `--endpoint-url` at all (ambient AWS), any non-loopback
   hostname, or any URL that fails to parse — fail-safe toward remote.

@@ -88,11 +88,13 @@ class CliRejectionTest(unittest.TestCase):
         """TEST-SEED-GUARD-005: loopback targets never raise the guard error."""
         result = run_cli('--apply', '--endpoint-url', 'http://localhost:59999')
         self.assertNotIn(GUARD_TEXT, result.stderr)
+        self.assertIn('Seed failed:', result.stderr)
 
     def test_confirmed_remote_apply_is_not_guard_rejected(self):
         """TEST-SEED-GUARD-006 (CLI): --confirm-remote passes the guard stage."""
         result = run_cli('--apply', '--confirm-remote')
         self.assertNotIn(GUARD_TEXT, result.stderr)
+        self.assertIn('Seed failed:', result.stderr)
 
 
 if __name__ == '__main__':
