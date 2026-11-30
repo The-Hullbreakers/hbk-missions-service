@@ -70,7 +70,8 @@ the CHG-0064 catalog is unaffected.
 
 - Gate 1: approved 2026-11-29 (above).
 - Gate 3-BOUNDARY: recorded in tasks.md after each RED.
-- Final human review: pending; consolidation and archival are not claimed.
+- Final human review: approved — the requester merged PR #5 on 2026-11-30;
+  consolidated and archived via PR #6.
 
 ## Final review
 

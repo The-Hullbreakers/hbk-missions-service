@@ -135,8 +135,9 @@ found that this hardening round had been implemented without the recorded plan
 approval the lifecycle requires. The requester explicitly approved the
 corrective plan — keep the backfill guard, add regular-file validation, run the
 seed unit suite in CI, and fix the PR description — on 2026-11-29 before any
-further spec/RED work. That follow-up behavior work is governed by active
-change `specs/changes/archive/2026/CHG-0068-backfill-catalog-ci-hardening/`; this
+further spec/RED work. That follow-up behavior work is governed by the
+CHG-0068 change, archived at
+`specs/changes/archive/2026/CHG-0068-backfill-catalog-ci-hardening/`; this
 archive keeps only the original catalog scope and the first backfill guard.
 
 security_role: none (no auth, permissions, or deploy). context: none.
