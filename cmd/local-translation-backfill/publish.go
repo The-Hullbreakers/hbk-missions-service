@@ -53,7 +53,7 @@ func publishReviewedEnglish(ctx context.Context, options publishOptions) (publis
 	if !regexp.MustCompile(`^[A-Za-z0-9_.-]{3,255}$`).MatchString(options.table) {
 		return result, fmt.Errorf("an explicit local DynamoDB table name is required")
 	}
-	records, err := missiondynamo.LoadReviewedTranslationManifests(options.directory)
+	records, err := missiondynamo.LoadLocalBackfillTranslationManifests(options.directory)
 	if err != nil {
 		return result, err
 	}

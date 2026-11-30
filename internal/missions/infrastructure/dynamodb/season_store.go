@@ -39,6 +39,9 @@ func seasonItem(season domain.Season) map[string]types.AttributeValue {
 	if !season.StartsAt.IsZero() {
 		item["StartsAt"] = timeToAttribute(season.StartsAt)
 	}
+	if season.PreviewEndsAt != nil {
+		item["PreviewEndsAt"] = timeToAttribute(*season.PreviewEndsAt)
+	}
 	if season.Schedule != nil {
 		item["ScheduleActiveDays"] = &types.AttributeValueMemberN{Value: fmt.Sprintf("%d", season.Schedule.ActiveDays)}
 		item["ScheduleOffDays"] = &types.AttributeValueMemberN{Value: fmt.Sprintf("%d", season.Schedule.OffDays)}

@@ -2,7 +2,8 @@
 
 import time
 
-from seed_values import av
+from seed_values import av, key
+from season_scenario_calendar import CALENDAR_FIELDS, LEGACY_SCHEDULE, MID_SEASON_ID, MID_SEASON_TABLE, preview_calendar
 
 KEYS = [{"AttributeName": "PK", "KeyType": "HASH"},
         {"AttributeName": "SK", "KeyType": "RANGE"}]
@@ -79,6 +80,48 @@ def create_preview_table(aws):
             return
         time.sleep(0.2)
     raise RuntimeError("Preview table did not become active")
+
+
+def update_mid_season_calendar(aws, update):
+    if aws.table != MID_SEASON_TABLE:
+        raise ValueError('Only the fixed mid-season calendar can be set')
+    season_key = key('SEASON', MID_SEASON_ID)
+    base = {**season_key, 'State': av('ACTIVE'), 'Official': {'BOOL': False}}
+    calendar = preview_calendar(update.after.get('StartsAt', {}).get('S', ''))
+    legacy = {**base, 'StartsAt': calendar['StartsAt'], **LEGACY_SCHEDULE}
+    if update.before not in (base, legacy) or update.after != {**base, **calendar}:
+        raise ValueError('Only the fixed mid-season calendar can be set')
+
+    names = {'#state': 'State'}
+    values = {':active': base['State'], ':unofficial': base['Official']}
+    guards = ['attribute_exists(PK)', '#state = :active', 'Official = :unofficial']
+    assignments, removals = [], []
+    for index, name in enumerate(CALENDAR_FIELDS):
+        alias = f'#field{index}'
+        names[alias] = name
+        if name in update.before:
+            prior = f':prior{index}'
+            values[prior] = update.before[name]
+            guards.append(f'{alias} = {prior}')
+        else:
+            guards.append(f'attribute_not_exists({alias})')
+        if name in calendar:
+            value = f':value{index}'
+            values[value] = calendar[name]
+            assignments.append(f'{alias} = {value}')
+        elif name in update.before:
+            removals.append(alias)
+    expression = 'SET ' + ', '.join(assignments)
+    if removals:
+        expression += ' REMOVE ' + ', '.join(removals)
+    aws.call('update-item', {
+        'TableName': aws.table,
+        'Key': season_key,
+        'UpdateExpression': expression,
+        'ConditionExpression': ' AND '.join(guards),
+        'ExpressionAttributeNames': names,
+        'ExpressionAttributeValues': values,
+    })
 
 
 def insert_missing(aws, rows):

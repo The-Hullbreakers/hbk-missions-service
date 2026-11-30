@@ -38,6 +38,30 @@ require 'go test -p=1 ./tests/integration/...'
 require 'docker-compose.test.yml'
 require 'DYNAMODB_TEST_ENDPOINT'
 
+preview_regression=$(sed -n '/^  integration-tests:$/,/^  build:$/p' "$WORKFLOW" | awk '
+  /^      - / {
+    if (found) exit
+    if ($0 == "      - name: Test mid-season preview calendar") found=1
+  }
+  found { print }
+')
+grep -Fxq '        run: bash tools/test-mid-season-preview.sh http://127.0.0.1:18000' <<< "$preview_regression" ||
+  fail 'integration-tests does not run the seeded mid-season calendar regression'
+grep -Eq '^        (if|uses)[[:space:]]*:' <<< "$preview_regression" &&
+  fail 'the mid-season calendar regression step must execute unconditionally'
+
+seed_unit_suite=$(sed -n '/^  unit-tests:$/,/^  integration-tests:$/p' "$WORKFLOW" | awk '
+  /^      - / {
+    if (found) exit
+    if ($0 == "      - name: Test Python seed unit suite") found=1
+  }
+  found { print }
+')
+grep -Fxq '        run: python3 -m unittest discover -s tests/unit/seeds -v' <<< "$seed_unit_suite" ||
+  fail 'unit-tests does not run the Python seed unit suite'
+grep -Eq '^        (if|uses)[[:space:]]*:' <<< "$seed_unit_suite" &&
+  fail 'the Python seed unit suite must execute unconditionally'
+
 # Deploy jobs gated on tests and environments
 require 'deploy-staging:'
 require 'deploy-production:'
@@ -71,6 +95,13 @@ grep -Fxq '    Type: AWS::ApiGatewayV2::Route' <<< "$statistics_route" &&
   grep -Fxq '      <<: *RouteProps' <<< "$statistics_route" &&
   grep -Fxq '      RouteKey: GET /api/v1/missions/seasons/{season_id}/statistics' <<< "$statistics_route" ||
   fail 'template missing season statistics GET route or shared integration'
+
+# TEST-STG-OFFER-FACETS-ROUTE-001: Gateway exposes the authenticated offer facets route.
+facets_route=$(sed -n '/^  MissionsOfferFacetsRoute:$/,+4p' "$TEMPLATE")
+grep -Fxq '    Type: AWS::ApiGatewayV2::Route' <<< "$facets_route" &&
+  grep -Fxq '      <<: *RouteProps' <<< "$facets_route" &&
+  grep -Fxq '      RouteKey: GET /api/v1/missions/offers/facets' <<< "$facets_route" ||
+  fail 'template missing offer facets GET route or shared integration'
 
 # No deploy secrets on pull requests is enforced by if-conditions on push/dispatch
 require "github.ref == 'refs/heads/staging'"

@@ -8,7 +8,11 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 from season_scenario_local import (ATTRIBUTES, INDEXES, KEYS, create_preview_table,
                                    insert_missing, scan_rows, table_exists)
-from seed_values import item
+from seed_values import av, item, key
+from season_scenario_calendar import CalendarUpdate
+
+BASE = {**key("SEASON", "preview-mid-season"), "State": av("ACTIVE"), "Official": {"BOOL": False}}
+CALENDAR = {"StartsAt": av("2026-11-18T00:00:00Z"), "PreviewEndsAt": av("2026-12-09T00:00:00Z")}
 
 
 class LocalAWSFake:
@@ -68,3 +72,59 @@ class ScenarioTransportTest(unittest.TestCase):
         self.assertTrue(all(action["Put"]["ConditionExpression"] ==
                             "attribute_not_exists(PK) AND attribute_not_exists(SK)"
                             for _, call in aws.calls for action in call["TransactItems"]))
+
+    def test_update_mid_season_calendar_sets_fields_conditionally(self):
+        # Arrange
+        from season_scenario_local import update_mid_season_calendar
+        aws = LocalAWSFake([{}])
+        # Act
+        update_mid_season_calendar(aws, CalendarUpdate(BASE, {**BASE, **CALENDAR}))
+        # Assert
+        operation, payload = aws.calls[0]
+        self.assertEqual(operation, "update-item")
+        self.assertEqual(payload["TableName"], "hbk-missions-preview-mid-season")
+        self.assertEqual(payload["Key"], {"PK": {"S": "SEASON"}, "SK": {"S": "preview-mid-season"}})
+        names = payload["ExpressionAttributeNames"]
+        self.assertEqual(names["#state"], "State")
+        fields = ("StartsAt", "PreviewEndsAt", "ScheduleActiveDays", "ScheduleOffDays",
+                  "ScheduleSeriesPrefix", "ScheduleSeriesIteration",
+                  "ScheduleActiveWeeks", "ScheduleOffWeeks")
+        condition = payload["ConditionExpression"]
+        self.assertIn("attribute_exists(PK)", condition)
+        self.assertIn("#state = :active", condition)
+        self.assertIn("Official = :unofficial", condition)
+        for index, field in enumerate(fields):
+            self.assertEqual(names[f"#field{index}"], field)
+            self.assertIn(f"attribute_not_exists(#field{index})", condition)
+        values = payload["ExpressionAttributeValues"]
+        self.assertEqual(values[":active"], {"S": "ACTIVE"})
+        self.assertEqual(values[":unofficial"], {"BOOL": False})
+        for index, field in enumerate(CALENDAR):
+            self.assertEqual(values[f":value{index}"], CALENDAR[field])
+            self.assertIn(f"#field{index} = :value{index}", payload["UpdateExpression"])
+        self.assertNotIn("REMOVE", payload["UpdateExpression"])
+
+    def test_migration_compares_the_old_calendar_before_removal(self):
+        from season_scenario_local import update_mid_season_calendar
+        aws = LocalAWSFake([{}])
+        legacy = {**BASE, "StartsAt": CALENDAR["StartsAt"], "ScheduleActiveDays": av(21),
+                  "ScheduleOffDays": av(7), "ScheduleSeriesPrefix": av("preview-mid-season"),
+                  "ScheduleSeriesIteration": av(0)}
+        update_mid_season_calendar(aws, CalendarUpdate(legacy, {**BASE, **CALENDAR}))
+        _, payload = aws.calls[0]
+        self.assertEqual(payload["UpdateExpression"],
+                         "SET #field0 = :value0, #field1 = :value1 REMOVE #field2, #field3, #field4, #field5")
+        for index in (0, 2, 3, 4, 5):
+            name = payload["ExpressionAttributeNames"][f"#field{index}"]
+            self.assertEqual(payload["ExpressionAttributeValues"][f":prior{index}"], legacy[name])
+            self.assertIn(f"#field{index} = :prior{index}", payload["ConditionExpression"])
+
+    def test_update_mid_season_calendar_rejects_other_tables(self):
+        # Arrange
+        from season_scenario_local import update_mid_season_calendar
+        aws = LocalAWSFake([{}])
+        aws.table = "hbk-missions-local"
+        # Act / Assert
+        with self.assertRaises(ValueError):
+            update_mid_season_calendar(aws, CalendarUpdate(BASE, {**BASE, **CALENDAR}))
+        self.assertFalse(aws.calls)

@@ -5,8 +5,8 @@
 | Capability | Path | Last consolidated change | Status |
 | --- | --- | --- | --- |
 | Mission Board | [specs/capabilities/mission-board/spec.md](./capabilities/mission-board/spec.md) | [CHG-0055-local-season-preview-scenarios](./changes/archive/2026/CHG-0055-local-season-preview-scenarios/change.md) | current |
-| Mission Contract Fulfillment | [specs/capabilities/mission-contract-fulfillment/spec.md](./capabilities/mission-contract-fulfillment/spec.md) | [CHG-0055-local-season-preview-scenarios](./changes/archive/2026/CHG-0055-local-season-preview-scenarios/change.md) | current |
-| Seasonal Category Competition | [specs/capabilities/seasonal-category-competition/spec.md](./capabilities/seasonal-category-competition/spec.md) | [CHG-0056-season-overall-standings](./changes/archive/2026/CHG-0056-season-overall-standings/change.md) | current |
+| Mission Contract Fulfillment | [specs/capabilities/mission-contract-fulfillment/spec.md](./capabilities/mission-contract-fulfillment/spec.md) | [CHG-0063-required-mission-evidence](./changes/archive/2026/CHG-0063-required-mission-evidence/change.md) | current |
+| Seasonal Category Competition | [specs/capabilities/seasonal-category-competition/spec.md](./capabilities/seasonal-category-competition/spec.md) | [BUG-0066-preview-calendar-isolation](./changes/archive/2026/BUG-0066-preview-calendar-isolation/change.md) | current |
 
 ## Active Changes
 
@@ -19,6 +19,12 @@
 
 | Change | Canonical action | Risk | Archived |
 | --- | --- | --- | --- |
+| [CHG-0068-backfill-catalog-ci-hardening](./changes/archive/2026/CHG-0068-backfill-catalog-ci-hardening/change.md) | No canonical change — tooling/CI hardening for `mission-board` | L2 | 2026-11-30 |
+| [CHG-0067-preview-calendar-ci](./changes/archive/2026/CHG-0067-preview-calendar-ci/change.md) | No canonical change — CI evidence for `seasonal-category-competition` | L2 | 2026-11-29 |
+| [BUG-0066-preview-calendar-isolation](./changes/archive/2026/BUG-0066-preview-calendar-isolation/change.md) | Modify `seasonal-category-competition` | L2 | 2026-11-28 |
+| [CHG-0065-mid-season-preview-calendar](./changes/archive/2026/CHG-0065-mid-season-preview-calendar/change.md) | Modify `seasonal-category-competition` | L2 | 2026-11-28 |
+| [CHG-0064-team-live-catalog](./changes/archive/2026/CHG-0064-team-live-catalog/change.md) | Not affected — bilingual TEAM LIVE catalog only | L1 | 2026-11-28 |
+| [CHG-0063-required-mission-evidence](./changes/archive/2026/CHG-0063-required-mission-evidence/change.md) | Modify `mission-contract-fulfillment` | L2 | 2026-11-27 |
 | [CHG-0058-competitive-live-catalog](./changes/archive/2026/CHG-0058-competitive-live-catalog/change.md) | Not affected — local bilingual catalog only | L1 | 2026-11-26 |
 | [CHG-0059-staging-seasons-api](./changes/archive/2026/CHG-0059-staging-seasons-api/change.md) | Not affected — restore staging wiring for the existing current-season contract | L2 | 2026-11-26 |
 | [CHG-0056-season-overall-standings](./changes/archive/2026/CHG-0056-season-overall-standings/change.md) | Modify `seasonal-category-competition` | L3 | 2026-11-26 |
