@@ -27,10 +27,13 @@ def is_remote_target(endpoint):
     if not endpoint:
         return True
     try:
-        hostname = urlparse(endpoint).hostname
+        url = urlparse(endpoint)
+        url.port
     except ValueError:
         return True
-    return hostname not in LOOPBACK_HOSTS
+    if url.scheme not in ("http", "https"):
+        return True
+    return url.hostname not in LOOPBACK_HOSTS
 
 
 def remote_guard_error(apply, confirm_remote, endpoint):

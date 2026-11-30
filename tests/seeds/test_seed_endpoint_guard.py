@@ -53,6 +53,15 @@ class RemoteClassificationTest(unittest.TestCase):
             with self.subTest(endpoint=endpoint):
                 self.assertTrue(seed.is_remote_target(endpoint))
 
+    def test_malformed_loopback_endpoints_are_remote_fail_safe(self):
+        for endpoint in ('http://localhost:800O', 'http://localhost:99999', 'localhost:8000',
+                         '//localhost:8000', 'ftp://localhost:8000'):
+            with self.subTest(endpoint=endpoint):
+                self.assertTrue(seed.is_remote_target(endpoint))
+
+    def test_wellformed_loopback_without_explicit_port_is_not_remote(self):
+        self.assertFalse(seed.is_remote_target('http://localhost'))
+
 
 class GuardDecisionTest(unittest.TestCase):
     """TEST-SEED-GUARD-006: only unconfirmed remote applies are rejected."""

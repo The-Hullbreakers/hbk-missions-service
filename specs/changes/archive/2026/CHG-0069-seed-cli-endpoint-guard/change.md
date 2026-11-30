@@ -126,6 +126,17 @@ feedback applied before delivery:
 Re-verified after the fixes: guard tests 12/12 OK, broadened discovery OK,
 `bash tools/test-workflow-contract.sh` OK, `git diff --check` OK.
 
+## Devin Review finding (PR #8)
+
+🟡 malformed loopback endpoints (`http://localhost:800O`, out-of-range ports,
+scheme-relative `//localhost:8000`) were classified as loopback because the port
+was never parsed, violating REQ-0069-004 fail-safe. Fixed through RED/GREEN:
+`is_remote_target` now forces port validation inside the `ValueError` handler
+and requires an absolute `http`/`https` scheme; malformed loopback spellings
+require `--confirm-remote`. New classification tests cover invalid ports,
+missing schemes, and well-formed loopback with and without explicit port.
+Re-verified: 14/14 guard tests OK, broadened discovery OK, unit seed suite OK.
+
 ## Final review
 
 Approved — the requester reviewed the complete evidence on 2026-11-30 and
