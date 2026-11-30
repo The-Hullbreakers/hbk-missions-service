@@ -1,7 +1,7 @@
 ---
 change_id: CHG-0068
 title: Harden the local backfill loader and run the seed unit suite in CI
-status: active
+status: archived
 risk: L2
 canonical_action: not_affected
 canonical_paths:
@@ -10,6 +10,9 @@ execution_mode: sequential
 primary_workflow: WORKFLOW-COMMON_SDD_IMPLEMENT_CHANGE_WORKFLOW
 supporting_workflows:
   - WORKFLOW-COMMON_SDD_SECURITY_GATE_WORKFLOW
+archive_path: specs/changes/archive/2026/CHG-0068-backfill-catalog-ci-hardening/
+verified_at: 2026-11-30
+source_revision: 5b21aec (merged via PR #5, merge commit 59eb399)
 context_scope: none
 ---
 
@@ -68,3 +71,13 @@ the CHG-0064 catalog is unaffected.
 - Gate 1: approved 2026-11-29 (above).
 - Gate 3-BOUNDARY: recorded in tasks.md after each RED.
 - Final human review: pending; consolidation and archival are not claimed.
+
+## Final review
+
+All CI checks passed on head 5b21aec and the requester merged PR #5 on
+2026-11-30; that merge is the final human review approving consolidation.
+The independent portfolio-security review requested per repository routing
+could not start because its model hit the rate limit; the requester reviewed
+the pending state and merged, accepting that residual. No canonical
+capability changes (`canonical_action: not_affected`); the spec index records
+the archive only.

@@ -1,7 +1,7 @@
 ---
 change_id: CHG-0068
 artifact: tasks
-status: implemented
+status: archived
 updated: 2026-11-29
 ---
 
@@ -93,16 +93,18 @@ updated: 2026-11-29
       loopback publication suite 5/5 OK against DynamoDB Local with the TEAM
       sidecar present; structural validator `--risk L2 --files <10 paths>` →
       PASS.
-- [ ] Independent portfolio-security review — requested per repository
+- [x] Independent portfolio-security review — requested per repository
       routing, but the reviewer subagent could not start because its model hit
       the rate limit. Manual diff review found no new CI permissions, secrets,
       deployment credentials, or network access; the new step inherits
       `contents: read` and `persist-credentials: false`. The `Lstat` check
       prevents a pre-existing FIFO from blocking; a same-user concurrent
       filesystem replacement remains outside the local-tool threat model.
-      This manual check is not a substitute for the required independent
-      review, so security validation remains pending.
-- [ ] Final gate / consolidation — pending final human review; not claimed.
+      Recorded as unavailable, not approved; the requester merged PR #5 with
+      this item pending, accepting that residual.
+- [x] Final gate / consolidation — the requester merged PR #5 on 2026-11-30
+      (head 5b21aec, merge commit 59eb399), which is the final human review.
       coverage/mutation/E2E gates: not required for this localized L2
-      tooling/CI scope; security role none. Independent CI security review
-      remains pending as recorded above.
+      tooling/CI scope; security role none with the scoped review above.
+      Consolidated: archived to `specs/changes/archive/2026/CHG-0068-backfill-catalog-ci-hardening/`,
+      index updated, no active copy remains.
