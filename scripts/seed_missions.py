@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -17,6 +18,27 @@ from seed_catalog import definitions, explicit_definitions, load_catalog, positi
 from seed_sync import synchronize
 from seed_translations import translated_definitions
 from seed_values import av, item, key, offer_item, render, unchanged, versioned
+
+
+LOOPBACK_HOSTS = ("localhost", "127.0.0.1", "::1")
+
+
+def is_remote_target(endpoint):
+    if not endpoint:
+        return True
+    try:
+        hostname = urlparse(endpoint).hostname
+    except ValueError:
+        return True
+    return hostname not in LOOPBACK_HOSTS
+
+
+def remote_guard_error(apply, confirm_remote, endpoint):
+    if apply and not confirm_remote and is_remote_target(endpoint):
+        destination = endpoint or "the ambient AWS endpoint (no --endpoint-url)"
+        return (f"--apply targets {destination}, not loopback DynamoDB Local; "
+                "pass --confirm-remote to write to a remote table intentionally")
+    return None
 
 
 def main():
@@ -32,7 +54,12 @@ def main():
     mode.add_argument("--render", action="store_true", help="Print AWS attribute-value JSON, without AWS calls")
     mode.add_argument("--dry-run", action="store_true", help="Read and validate remote state; do not write")
     mode.add_argument("--apply", action="store_true")
+    parser.add_argument("--confirm-remote", action="store_true",
+                        help="Confirm that --apply intentionally writes to a remote (non-loopback) table")
     args = parser.parse_args()
+    guard_error = remote_guard_error(args.apply, args.confirm_remote, args.endpoint_url)
+    if guard_error:
+        parser.error(guard_error)
     selected = translated_definitions(load_catalog(args.catalog), args.environment,
                                       ROOT / "seeds/translations")
     if args.render:

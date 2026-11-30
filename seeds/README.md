@@ -65,6 +65,14 @@ funciona sin credenciales ni AWS CLI. Las operaciones remotas usan las credencia
 de AWS CLI del ambiente seleccionado; especificar tabla y región es obligatorio
 en los ejemplos para evitar confusiones.
 
+El selector de contenido (`--environment`) es independiente del destino de
+escritura. El destino lo fijan `--table`, `--region` y `--endpoint-url`: sin
+`--endpoint-url` se usa el endpoint AWS del ambiente con las credenciales
+ambientales. `--apply` exige `--confirm-remote` cuando el destino no es un
+DynamoDB Local loopback (`localhost`, `127.0.0.1`, `::1`); una URL inválida
+también se trata como remota. `--dry-run` y `--render` no requieren confirmación
+porque no escriben.
+
 ```sh
 # JSON AWS atributo-valor: current + versión + oferta por misión (72 items en staging).
 python3 scripts/seed_missions.py --environment staging --render \
@@ -74,9 +82,9 @@ python3 scripts/seed_missions.py --environment staging --render \
 python3 scripts/seed_missions.py --environment staging \
   --table hbk-missions-stg --region us-east-2 --dry-run
 
-# Aplicar a la temporada activa descubierta en la tabla.
+# Aplicar a la temporada activa descubierta en la tabla remota.
 python3 scripts/seed_missions.py --environment staging \
-  --table hbk-missions-stg --region us-east-2 --apply
+  --table hbk-missions-stg --region us-east-2 --apply --confirm-remote
 
 # DynamoDB Local: la tabla debe existir; no se crean temporadas artificiales.
 AWS_ACCESS_KEY_ID=dummy AWS_SECRET_ACCESS_KEY=dummy \
