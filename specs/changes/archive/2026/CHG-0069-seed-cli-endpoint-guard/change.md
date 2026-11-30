@@ -157,6 +157,16 @@ Three findings applied:
 Re-verified: 14/14 guard tests OK, `make seed-tests` OK with and without the
 endpoint exported, workflow contract OK, `git diff --check` OK.
 
+## Devin Review third round (PR #8)
+
+The positive CLI tests accepted any `Seed failed:` error after argument
+parsing, so an unrelated AWS CLI failure could pass them without proving the
+run reached the endpoint transport. Both now assert
+`Seed failed: AWS query failed` — the wrapper raised by `seed_aws.py` inside
+`AWS.call`, which proves execution passed the guard and reached the DynamoDB
+query against the classified destination. Verified against real CLI output for
+both endpoints before strengthening.
+
 ## Final review
 
 Approved — the requester reviewed the complete evidence on 2026-11-30 and
