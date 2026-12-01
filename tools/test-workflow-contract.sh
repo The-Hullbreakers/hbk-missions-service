@@ -69,13 +69,13 @@ require 'needs: \[unit-tests, integration-tests, build\]'
 require 'environment: staging'
 require 'environment: production'
 require 'sam deploy'
-require 'test_seed_missions.py'
+require "test_seed_\*[.]py"
 require 'test_seed_integration.py'
 require 'SeedDeploymentRoleName'
 require 'scripts/seed_missions.py --environment staging'
 require 'scripts/seed_missions.py --environment production'
-require 'table hbk-missions-stg --region us-east-2 --apply'
-require 'table hbk-missions-prod --region us-east-2 --apply'
+require 'table hbk-missions-stg --region us-east-2 --apply --confirm-remote'
+require 'table hbk-missions-prod --region us-east-2 --apply --confirm-remote'
 require 'GITHUB_STEP_SUMMARY'
 
 # SAM template wires the shared API Gateway

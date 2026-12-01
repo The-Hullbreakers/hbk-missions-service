@@ -75,7 +75,7 @@ jobs:
           python-version: '3.12'
       - name: Test mission catalog and deployment contract
         run: |
-          python3 -m unittest discover -s tests/seeds -p 'test_seed_missions.py' -v
+          python3 -m unittest discover -s tests/seeds -p 'test_seed_*.py' -v
           bash tools/test-workflow-contract.sh
       - name: Test Python seed unit suite
         run: python3 -m unittest discover -s tests/unit/seeds -v
@@ -237,7 +237,7 @@ jobs:
         shell: bash
         run: |
           python3 scripts/seed_missions.py --environment staging \
-            --table hbk-missions-stg --region us-east-2 --apply | tee seed-result.json
+            --table hbk-missions-stg --region us-east-2 --apply --confirm-remote | tee seed-result.json
           cat seed-result.json >> "$GITHUB_STEP_SUMMARY"
 
   deploy-production:
@@ -303,5 +303,5 @@ jobs:
         shell: bash
         run: |
           python3 scripts/seed_missions.py --environment production \
-            --table hbk-missions-prod --region us-east-2 --apply | tee seed-result.json
+            --table hbk-missions-prod --region us-east-2 --apply --confirm-remote | tee seed-result.json
           cat seed-result.json >> "$GITHUB_STEP_SUMMARY"
