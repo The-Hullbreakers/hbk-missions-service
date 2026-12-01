@@ -179,6 +179,13 @@ the echoed invocation. This proves the run passed the guard and the classified
 destination reached the transport, with no AWS CLI installation, network, or
 timing dependency. Suite runs in ~0.5s; 14/14 OK, `make seed-tests` OK.
 
+## Devin Review fifth round (PR #8)
+
+The stub echo assertions matched the endpoint URL anywhere in the arguments,
+so passing it under the wrong AWS CLI option would still pass. Both positive
+tests now assert the adjacent pair `--endpoint-url <url>`, pinning the exact
+transport option.
+
 ## Final review
 
 Approved — the requester reviewed the complete evidence on 2026-11-30 and

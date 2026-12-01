@@ -126,7 +126,7 @@ class CliRejectionTest(unittest.TestCase):
         self.assertNotIn(GUARD_TEXT, result.stderr)
         self.assertIn('Seed failed: AWS query failed', result.stderr)
         self.assertIn('stub-aws', result.stderr)
-        self.assertIn('http://localhost:59999', result.stderr)
+        self.assertIn('--endpoint-url http://localhost:59999', result.stderr)
 
     def test_confirmed_remote_apply_is_not_guard_rejected(self):
         """TEST-SEED-GUARD-006 (CLI): --confirm-remote passes the guard stage.
@@ -145,7 +145,7 @@ class CliRejectionTest(unittest.TestCase):
         self.assertNotIn(GUARD_TEXT, result.stderr)
         self.assertIn('Seed failed: AWS query failed', result.stderr)
         self.assertIn('stub-aws', result.stderr)
-        self.assertIn('http://example.com:99999', result.stderr)
+        self.assertIn('--endpoint-url http://example.com:99999', result.stderr)
 
 
 if __name__ == '__main__':
