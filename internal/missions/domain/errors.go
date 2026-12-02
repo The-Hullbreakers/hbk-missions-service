@@ -63,4 +63,5 @@ var (
 	ErrContractEvidenceRequired       = errors.New("mission evidence is required")
 	ErrPlacementFactInvalid           = errors.New("placement fact is invalid")
 	ErrTeamFactRequiresMembers        = errors.New("team placement fact requires frozen member ids")
+	ErrRankedMessageNotFound          = errors.New("ranked message not found")
 )

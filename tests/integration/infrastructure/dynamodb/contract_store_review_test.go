@@ -111,6 +111,39 @@ func TestContractStore_SaveApprovedWithVerdictDropsRejectedUnit(t *testing.T) {
 	require.Equal(t, 0, total)
 }
 
+// TEST-INF-0070-FENCE-ZERO-CREDIT: a zero-new-credit approval still changes
+// the completed-contract tie-break input, so it must carry the same season
+// adjudication fence as credit-bearing approval writes.
+func TestContractStore_SaveApprovedZeroCreditFenceRejectsDuringAdjudication(t *testing.T) {
+	// Arrange — a pending contract is frozen for adjudication after staging;
+	// rejecting its only staged unit leaves zero new credits but still completes it.
+	ctx := t.Context()
+	client, err := missiondynamo.NewDynamoDBClient(ctx, "us-east-1", dynamodbTestEndpoint())
+	require.NoError(t, err)
+	err = client.CreateMissionsTable(ctx, "hbk-missions")
+	require.NoError(t, err)
+	clearMissionsTable(t, ctx, client, "hbk-missions")
+	seasonStore := missiondynamo.NewSeasonStore(client, "hbk-missions")
+	require.NoError(t, seasonStore.Create(domain.NewSeasonWithOfficial("season-1", domain.SeasonStateFreezing, true)))
+	store := missiondynamo.NewContractStore(client, "hbk-missions")
+	contract := pendingStoreFixture(t, store)
+	_, err = missiondynamo.NewAdjudicationLock(client, "hbk-missions").Acquire("season-1")
+	require.NoError(t, err)
+	credits, err := contract.ApproveWithVerdict([]domain.UnitRef{{ObjectiveID: "objective-1", UnitID: "unit-1"}})
+	require.NoError(t, err)
+	require.Empty(t, credits)
+
+	// Act
+	err = store.SaveApproved(contract, credits)
+
+	// Assert
+	require.ErrorIs(t, err, domain.ErrSeasonAdjudicating)
+	loaded, getErr := store.Get("contract-1")
+	require.NoError(t, getErr)
+	require.Equal(t, domain.ContractPendingValidation, loaded.State,
+		"the unfenced completion must not change the tie-break input")
+}
+
 // A retried approval under a stale read must hit the conditional credit put
 // and surface the duplicate signal — the ledger stays exactly-once.
 func TestContractStore_SaveApprovedRejectsDuplicateRetry(t *testing.T) {

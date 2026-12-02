@@ -24,7 +24,7 @@ type FinalizationCommitter struct {
 }
 
 // NewFinalizationCommitter creates the adapter implementing
-// application.FinalizationCommitter.
+// application.FinalizationCommitter and application.SeasonRecapCommitter.
 func NewFinalizationCommitter(client *DynamoDBClient, tableName string) *FinalizationCommitter {
 	return &FinalizationCommitter{client: client, tableName: tableName}
 }
@@ -33,9 +33,20 @@ func NewFinalizationCommitter(client *DynamoDBClient, tableName string) *Finaliz
 // transaction. The facts argument is only summarized into the manifest's
 // count/hash — the staged rows are the source the publisher later re-verifies.
 func (c *FinalizationCommitter) Commit(season domain.Season, attempt domain.AdjudicationAttempt, facts []domain.PlacementFact) error {
-	set, err := domain.NewStagedFactSet(facts)
+	items, err := c.finalizationItems(season, attempt, facts)
 	if err != nil {
 		return err
+	}
+	return c.transact(items)
+}
+
+// finalizationItems builds the two constant-size transaction items shared
+// by Commit and CommitWithRecap: the guarded season transition and the
+// deterministic manifest put.
+func (c *FinalizationCommitter) finalizationItems(season domain.Season, attempt domain.AdjudicationAttempt, facts []domain.PlacementFact) ([]types.TransactWriteItem, error) {
+	set, err := domain.NewStagedFactSet(facts)
+	if err != nil {
+		return nil, err
 	}
 	seasonTx := types.TransactWriteItem{Update: &types.Update{
 		TableName: aws.String(c.tableName),
@@ -69,8 +80,14 @@ func (c *FinalizationCommitter) Commit(season domain.Season, attempt domain.Adju
 		},
 		ConditionExpression: aws.String("attribute_not_exists(PK)"),
 	}}
-	_, err = c.client.Client().TransactWriteItems(context.Background(), &dynamodb.TransactWriteItemsInput{
-		TransactItems: []types.TransactWriteItem{seasonTx, manifestTx},
+	return []types.TransactWriteItem{seasonTx, manifestTx}, nil
+}
+
+// transact issues the guarded transaction and maps a cancellation to the
+// stable season-state error.
+func (c *FinalizationCommitter) transact(items []types.TransactWriteItem) error {
+	_, err := c.client.Client().TransactWriteItems(context.Background(), &dynamodb.TransactWriteItemsInput{
+		TransactItems: items,
 	})
 	if err == nil {
 		return nil

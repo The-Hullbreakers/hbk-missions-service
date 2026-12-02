@@ -2,8 +2,8 @@
 capability_id: CAP-SEASONAL-CATEGORY-COMPETITION
 title: Seasonal Category Competition
 status: current
-last_consolidated_change: BUG-0066-preview-calendar-isolation
-updated: 2026-11-28
+last_consolidated_change: CHG-0070-ranked-messages
+updated: 2026-12-02
 ---
 
 # Seasonal Category Competition
@@ -103,6 +103,12 @@ Given a `FREEZING` season whose adjudication lock is NOT yet engaged, when an el
 
 #### SCN-SCC-LOCK-003 — Orphaned locked season is reconcilable
 Given adjudication stopped mid-way leaving the season locked, when the operator reconciliation runs, then it is identified and can resume the same attempt id and cutoff.
+
+For an `Official` season, the same guarded finalization derives the REQ-SCC-020 overall INDIVIDUAL projection for the locked attempt, stages the recap placements outside the commit transaction, and commits a by-season ready marker plus a newest-order index row in the same constant-size transaction. The index is ordered by adjudication cutoff in fixed-width UTC nanoseconds with season/attempt tie-break. No per-player recap row is written inside the commit transaction, and rows staged by an abandoned attempt are never exposed. Unofficial seasons and official seasons finalized before this behavior produce no recap marker.
+
+#### SCN-0070-004 — Practice and legacy seasons stay silent
+
+Given a finalized unofficial season and a finalized official season created before ranked recaps existed, when any member lists ranked messages, then neither produces a `season_recap` entry.
 
 ### REQ-SCC-005 — Create a season with an official-statistics flag
 
@@ -409,6 +415,16 @@ Given two competitors have equal merits, when their overall positions
 are determined, then distinct completed contracts, category/objective
 pairs, and finally stable recipient identity determine their order.
 
+The ranked recap publication uses this overall INDIVIDUAL projection for the locked adjudication attempt. Readers of ranked messages use only the newest committed recap marker — a strongly consistent limit-one read — and never consult live standings or fall back to an older recap when the newest recap does not place the caller.
+
+#### SCN-0070-002 — Ranked member sees recap then intro
+
+Given the latest published official recap ranks the member third with 120 merits among 48 participants, when the member lists ranked messages before acknowledging, then the response contains `season-recap:<season-id>` with `kind: season_recap`, `season_id`, `rank: 3`, `merits: 120`, and `participants: 48` first, then `ranked-intro.v1` with `kind: intro`.
+
+#### SCN-0070-003 — Latest recap suppresses older results
+
+Given an older published recap ranks the member but the newest published recap does not, when the member lists ranked messages, then no `season_recap` entry appears — there is no fallback to the older recap.
+
 ### REQ-SCC-021 — Show my honest position
 
 The same overall result contains the authenticated member's position,
@@ -435,6 +451,28 @@ authenticated member requests subsequent pages, then rows retain their
 deterministic order without duplicates; an unauthenticated member sees
 no standings.
 
+The service exposes a caller-only ranked-message feed at `GET /api/v1/missions/ranked-messages` with `Cache-Control: private, no-store`. When no published recap exists and the caller has not acknowledged it, the feed contains the constant `ranked-intro.v1` intro. A `season_recap` appears only when the latest published official recap contains the caller's own placement. `PUT /api/v1/missions/ranked-messages/{message_id}/acknowledgement` writes receipts only for the authenticated caller and only for the intro or a published recap holding that caller's placement, including an older published recap. Receipts are bound to player + message ID, use a conditional put where a duplicate is success, carry no TTL, and are read strongly consistently. Unknown, malformed, unpublished, foreign, or ineligible IDs return `404` without a write; repeated valid acknowledgements return `204`; unauthenticated calls fail closed with the existing `401` behavior.
+
+#### SCN-0070-001 — Fresh member sees only the intro
+
+Given no published recap exists and the member never acknowledged the intro, when the member lists ranked messages, then the response is `200` with exactly the `ranked-intro.v1` intro entry and `Cache-Control: private, no-store`.
+
+#### SCN-0070-005 — Acknowledge removes the pending message
+
+Given the member has a pending recap and intro, when the member acknowledges `season-recap:<season-id>` then lists messages again, then the recap entry is gone while the intro remains until it too is acknowledged; a repeat acknowledgement still returns `204`.
+
+#### SCN-0070-006 — Acknowledge an older recap after a successor
+
+Given a newer recap has been published while the member's client still displays the older one, when the member acknowledges the older `season-recap:<season-id>`, then it returns `204` because that published recap still holds the member's placement.
+
+#### SCN-0070-007 — Reject unknown and foreign acknowledgements
+
+Given a message ID that is malformed, unknown, never published, or a recap where the caller holds no placement, when the member acknowledges it, then the response is `404` and no receipt is written. Another player's acknowledgement never affects the caller's list.
+
+#### SCN-0070-008 — Missing session fails closed
+
+Given no authenticated session, when either endpoint is called, then the response is the existing `401` authentication behavior and no ranked data or receipt is produced.
+
 ## Invariants
 
 - At most one season has `State: ACTIVE` at any time.
@@ -449,6 +487,8 @@ no standings.
   credited in several categories.
 - Staged placement facts are never publishable until the digest-verified manifest commits; an adjudication attempt id and cutoff are minted once per lock.
 - While the adjudication lock is engaged, every season-bound credit or tie-break-relevant write carries the lock check in the same transaction.
+- Ranked recap reads use only committed recap markers; staged rows from an abandoned adjudication attempt are never exposed and live standings are never used for the feed.
+- Ranked-message receipts are caller-owned, player+message bound, idempotent, and never shared across accounts.
 
 ## Implementation Notes
 
@@ -459,6 +499,7 @@ no standings.
 - `GetSeasonStatisticsHandler` recomputes the REQ-SCC-017 summary from the ledger per `{category, track}` bucket, resolving `current` to the single `ACTIVE` season; `season_statistics.go` (domain) owns the projection types and `interface/http/season_statistics.go` maps parameters and error codes.
 - `GetOverallStandingsHandler` recomputes the REQ-SCC-020/021 result per `{season}` from INDIVIDUAL credit facts; `overall_standings.go` (domain) owns `ProjectOverallStandings`, `overall_credit_facts.go` (dynamodb) reads the facts, and `interface/http/overall_standings.go` maps limits, cursor, and error codes at `GET /api/v1/missions/seasons/{id}/standings/overall`.
 - The confirmation identity recorded in `MeritCredit` is a `ConfirmationID` value object produced by `MissionContract.Confirm`.
+- `GET /api/v1/missions/ranked-messages` and `PUT /api/v1/missions/ranked-messages/{message_id}/acknowledgement` are composed through the authenticated server boundary; DynamoDB adapters own committed recap markers, newest-order lookup, placement checks, and conditional receipts.
 
 ## Related Capabilities
 

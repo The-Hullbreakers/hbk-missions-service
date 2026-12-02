@@ -77,6 +77,8 @@ func PublicCode(err error) string {
 		return "SEASON_NOT_FOUND"
 	case errors.Is(err, domain.ErrStandingNotFound):
 		return "STANDING_NOT_FOUND"
+	case errors.Is(err, domain.ErrRankedMessageNotFound):
+		return "RANKED_MESSAGE_NOT_FOUND"
 	case errors.Is(err, domain.ErrSeasonStateInvalid):
 		return "SEASON_STATE_INVALID"
 	case errors.Is(err, domain.ErrInvalidPolicy):

@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | Mission Board | [specs/capabilities/mission-board/spec.md](./capabilities/mission-board/spec.md) | [CHG-0055-local-season-preview-scenarios](./changes/archive/2026/CHG-0055-local-season-preview-scenarios/change.md) | current |
 | Mission Contract Fulfillment | [specs/capabilities/mission-contract-fulfillment/spec.md](./capabilities/mission-contract-fulfillment/spec.md) | [CHG-0063-required-mission-evidence](./changes/archive/2026/CHG-0063-required-mission-evidence/change.md) | current |
-| Seasonal Category Competition | [specs/capabilities/seasonal-category-competition/spec.md](./capabilities/seasonal-category-competition/spec.md) | [BUG-0066-preview-calendar-isolation](./changes/archive/2026/BUG-0066-preview-calendar-isolation/change.md) | current |
+| Seasonal Category Competition | [specs/capabilities/seasonal-category-competition/spec.md](./capabilities/seasonal-category-competition/spec.md) | [CHG-0070-ranked-messages](./changes/archive/2026/CHG-0070-ranked-messages/change.md) | current |
 
 ## Active Changes
 
@@ -19,6 +19,7 @@
 
 | Change | Canonical action | Risk | Archived |
 | --- | --- | --- | --- |
+| [CHG-0070-ranked-messages](./changes/archive/2026/CHG-0070-ranked-messages/change.md) | Modify `seasonal-category-competition` | L3 | 2026-12-02 |
 | [CHG-0069-seed-cli-endpoint-guard](./changes/archive/2026/CHG-0069-seed-cli-endpoint-guard/change.md) | No canonical change — remote endpoint guard for the seed CLI tooling | L2 | 2026-11-30 |
 | [CHG-0068-backfill-catalog-ci-hardening](./changes/archive/2026/CHG-0068-backfill-catalog-ci-hardening/change.md) | No canonical change — tooling/CI hardening for `mission-board` | L2 | 2026-11-30 |
 | [CHG-0067-preview-calendar-ci](./changes/archive/2026/CHG-0067-preview-calendar-ci/change.md) | No canonical change — CI evidence for `seasonal-category-competition` | L2 | 2026-11-29 |

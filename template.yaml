@@ -335,6 +335,18 @@ Resources:
       <<: *RouteProps
       RouteKey: POST /api/v1/missions/seasons/{id}/finalize
 
+  MissionsRankedMessagesRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: GET /api/v1/missions/ranked-messages
+
+  MissionsRankedMessageAckRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: PUT /api/v1/missions/ranked-messages/{message_id}/acknowledgement
+
 Outputs:
   MissionsAPIFunctionArn:
     Value: !GetAtt MissionsAPIFunction.Arn
