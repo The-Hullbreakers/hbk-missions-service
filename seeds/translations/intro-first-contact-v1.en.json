@@ -1,0 +1,42 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "intro-first-contact",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Primera sangre",
+        "Description": "Consigue tu primera baja contra otro jugador en el universo persistente.",
+        "Rules": [
+          "Exclusivamente en el universo persistente PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuenta una baja obtenida después de aceptar el contrato y durante la temporada activa.",
+          "El video debe ser continuo, mostrar tu identidad y la versión LIVE, sin cortes dentro del combate.",
+          "Muerte confirmada e identificada en el video; una baja de uno mismo o de un aliado no cuenta."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "primera-baja-verificada",
+            "Name": "Primera baja verificada",
+            "Description": "Tu primera baja de otro jugador, verificada en video."
+          }
+        ]
+      },
+      "English": {
+        "Title": "First Blood",
+        "Description": "Score your first kill against another player in the persistent universe.",
+        "Rules": [
+          "Only in the PU/LIVE persistent universe; PTU, EPTU, and Arena Commander do not count.",
+          "Only a kill earned after accepting the contract and during the active season counts.",
+          "The video must be continuous, show your identity and the LIVE version, with no cuts during combat.",
+          "A confirmed death identifiable in the video is required; killing yourself or an ally does not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "primera-baja-verificada",
+            "Name": "Verified First Kill",
+            "Description": "Your first kill of another player, verified on video."
+          }
+        ]
+      }
+    }
+  ]
+}

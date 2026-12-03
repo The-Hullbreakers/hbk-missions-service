@@ -29,7 +29,7 @@ def main():
     aws = AWS(args.table, args.region, args.endpoint_url)
     catalogs = [(name, translated_definitions(load_catalog(ROOT / 'seeds' / name),
                                               'staging', ROOT / 'seeds/translations'))
-                for name in ('racing-missions.json', 'pvp-missions.json')]
+                for name in ('racing-missions.json', 'pvp-missions.json', 'intro-missions.json')]
     # Validate both catalogs before bootstrap or catalog writes.
     for _, selected in catalogs:
         synchronize(aws, selected, apply=False)
