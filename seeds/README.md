@@ -13,12 +13,13 @@ loopback. Si la tabla no tiene temporadas, crea `local-training` como ACTIVE y
 no oficial; reutiliza cualquier temporada activa existente. Si hay temporadas
 inactivas pero ninguna activa, exige activar una explícitamente.
 
-Carga el español y el inglés versionado de las 24 misiones de carreras y 12 de
-`pvp-missions.json`: cuatro de bajas FPS, cuatro de derribos y cuatro de duelos.
+Carga el español y el inglés versionado de las 24 misiones de carreras, las 12
+de `pvp-missions.json` —cuatro de bajas FPS, cuatro de derribos y cuatro de
+duelos— y la misión introductoria `intro-missions.json`.
 El inglés es un borrador sin aprobación semántica; no desplegar en staging/producción.
 Todas las de PvP exigen PU/LIVE y excluyen
 PTU, EPTU y Arena Commander; las carreras conservan sus reglas de Arena Commander.
-Cada catálogo se aplica en su propia transacción (36 misiones juntas superarían
+Cada catálogo se aplica en su propia transacción (37 misiones juntas superarían
 el límite de 100 operaciones). Si falla el segundo, el primero puede estar aplicado;
 se puede repetir el comando con seguridad. Se verifican definiciones, versiones,
 ofertas y verificación del estado escrito.
@@ -174,3 +175,26 @@ python3 -B scripts/seed_missions.py --catalog seeds/competitive-missions.json \
 
 El selector `staging` solo habilita el renderizado/carga local mediante el
 catálogo explícito; nunca entra en el seed predeterminado ni se despliega.
+
+## Catálogo introductorio
+
+`intro-missions.json` contiene una sola misión SOLO PVP_FPS,
+`intro-first-contact` ("Primera sangre" / "First Blood"): una baja
+verificada contra otro jugador en el universo persistente PU/LIVE, con un
+único objetivo de `UnitLimit: 1` y recompensas bajas (20 méritos por unidad
+más 10 de finalización). Está habilitada para `staging` y `production` y la
+consume el tutorial interactivo de la web (CHG-202), que localiza la oferta
+por `DefinitionCode`.
+
+El pipeline de despliegue solo sincroniza el catálogo de carreras; el
+intro se aplica manualmente por temporada en cada ambiente:
+
+```sh
+python3 -B scripts/seed_missions.py --catalog seeds/intro-missions.json \
+  --environment staging --table hbk-missions-stg --region us-east-2 \
+  --apply --confirm-remote
+```
+
+Sin temporada activa solo actualiza definiciones (`--require-active-season`
+lo convierte en error). Hasta aplicarlo, el tutorial usa la primera oferta
+del tablero como alternativa.

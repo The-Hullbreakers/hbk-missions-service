@@ -99,14 +99,17 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(staging, seed.definitions(catalog, 'production'))
         row = staging[0]
         code = row['DefinitionCode']['S']
-        self.assertRegex(code, r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
+        self.assertEqual(code, 'intro-first-contact')
         self.assertEqual(row['Mode']['S'], 'SOLO')
         self.assertEqual(row['Category']['S'], 'PVP_FPS')
         self.assertEqual(row['State']['S'], 'PUBLISHED')
         self.assertEqual(row['Version']['S'], '1')
+        self.assertEqual(int(row['CompletionReward']['N']), 10)
         objectives = [o['M'] for o in row['Objectives']['L']]
         self.assertEqual(len(objectives), 1)
         self.assertEqual(int(objectives[0]['UnitLimit']['N']), 1)
+        self.assertEqual(int(objectives[0]['MeritPerUnit']['N']), 20)
+        self.assertEqual(int(objectives[0]['Bonus']['N']), 0)
         self.assertEqual(len(seed.render(staging, 'season-1')), 3)
 
 
