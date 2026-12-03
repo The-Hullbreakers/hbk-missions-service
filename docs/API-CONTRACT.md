@@ -187,6 +187,7 @@ Reviewer operations are separate from participant submission and require an expl
 GET /api/v1/missions/seasons/current
 GET /api/v1/missions/seasons/{season_id}/leaderboards/{category}?track=individual|team&limit=20&cursor=<opaque>&min_merits=0
 GET /api/v1/missions/seasons/{season_id}/leaderboards/{category}/me
+GET /api/v1/missions/seasons/{season_id}/standings/recipients/{recipient_id}
 GET /api/v1/missions/seasons/{season_id}/standings/history
 GET /api/v1/missions/seasons/{season_id}/statistics?category=&track=&top_n=3
 ```
@@ -261,6 +262,45 @@ Response:
 ```
 
 The response includes rank, merits and public tie-break facts; it never includes private evidence, contract identifiers or unit identifiers.
+
+`GET /api/v1/missions/seasons/{season_id}/standings/recipients/{recipient_id}` returns one recipient's INDIVIDUAL standing for the season without scanning paginated leaderboards. `recipient_id` is the identity-service user ID.
+
+- A missing or non-existent `season_id` returns `404 Not Found` with `SEASON_NOT_FOUND`.
+- A recipient with no INDIVIDUAL standing in the season returns `404 Not Found` with `STANDING_NOT_FOUND`.
+- Missing or invalid credentials return `401 Unauthorized`.
+
+Response:
+
+```json
+{
+  "season_id": "season-1",
+  "recipient_id": "player-1",
+  "track": "INDIVIDUAL",
+  "overall": {
+    "rank": 2,
+    "recipient_id": "player-1",
+    "track": "INDIVIDUAL",
+    "total": 190,
+    "completed_missions": 1,
+    "unique_objectives": 1
+  },
+  "categories": [
+    {
+      "category": "PVP_AIR",
+      "rank": 1,
+      "recipient_id": "player-1",
+      "track": "INDIVIDUAL",
+      "total": 190,
+      "completed_missions": 1,
+      "unique_objectives": 1
+    }
+  ]
+}
+```
+
+`overall` uses the season-wide individual ranking; `categories` lists the ranked entries only for the buckets where the recipient holds a standing, sorted by category — the same public projection as the category leaderboard.
+
+Consistency note: `overall` reads the strongly consistent merit ledger while `categories` reads the eventually consistent standings index, so a just-confirmed credit can briefly appear in `overall.total` before its category entry is visible — the same caveat as the existing leaderboard reads.
 
 ### Ranked Messages
 

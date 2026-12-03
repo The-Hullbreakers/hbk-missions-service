@@ -2,8 +2,8 @@
 capability_id: CAP-SEASONAL-CATEGORY-COMPETITION
 title: Seasonal Category Competition
 status: current
-last_consolidated_change: CHG-0070-ranked-messages
-updated: 2026-12-02
+last_consolidated_change: CHG-0072-recipient-standing-read
+updated: 2026-12-03
 ---
 
 # Seasonal Category Competition
@@ -473,6 +473,30 @@ Given a message ID that is malformed, unknown, never published, or a recap where
 
 Given no authenticated session, when either endpoint is called, then the response is the existing `401` authentication behavior and no ranked data or receipt is produced.
 
+### REQ-SCC-022 — Read one recipient's season standing
+
+`GET /api/v1/missions/seasons/{season_id}/standings/recipients/{recipient_id}` returns `200` with that recipient's INDIVIDUAL standing in the given season: `season_id`, `recipient_id`, `track`, `overall` — the rank, merit total and public tie-break facts under the REQ-SCC-020 ordering — and `categories`, one ranked entry per category bucket where the recipient holds an INDIVIDUAL standing, using the same public leaderboard projection as `leaderboards/{category}` (rank, total, completed_missions, unique_objectives), ordered deterministically by category. `recipient_id` is the identity-service user ID. A member without credited INDIVIDUAL merits in the season has no standing — the route returns `404` `STANDING_NOT_FOUND`, not a rank of zero. A missing season returns `404` `SEASON_NOT_FOUND`; a missing session fails closed with the existing `401` authentication behavior. Standings are recomputed from the ledger for any season state; the response never exposes evidence, contract identifiers, unit identifiers, other recipients, or private metadata — only the named recipient's public ranking facts.
+
+#### SCN-0072-001 — Read a recipient across categories
+
+Given Kai has 190 merits in PVP_AIR and Mira leads the season with 200 across two categories, when a member requests `standings/recipients/kai`, then it returns `200` with `overall.rank` 2, `overall.total` 190, and `categories` containing `{category: "PVP_AIR", rank: 1, total: 190}`.
+
+#### SCN-0072-002 — Absent recipient has no standing
+
+Given `player-9` has no INDIVIDUAL credits in `season-1`, when a member requests `standings/recipients/player-9`, then it returns `404` `STANDING_NOT_FOUND`.
+
+#### SCN-0072-003 — Unknown season is not found
+
+Given `season-x` does not exist, when a member requests `standings/recipients/player-1`, then it returns `404` `SEASON_NOT_FOUND`.
+
+#### SCN-0072-004 — Missing session fails closed
+
+Given no authenticated session, when the route is requested, then it returns the existing `401` authentication behavior and no standing data is produced.
+
+#### SCN-0072-005 — Only the named recipient's public facts
+
+Given a season with several ranked competitors, when a member requests `standings/recipients/kai`, then the response contains only Kai's overall and per-category public ranking facts — no other recipient's row, no contract, evidence, or unit identifiers.
+
 ## Invariants
 
 - At most one season has `State: ACTIVE` at any time.
@@ -498,6 +522,7 @@ Given no authenticated session, when either endpoint is called, then the respons
 - `SeasonScheduler` uses `FreezeSeasonHandler`, `FinalizeSeasonHandler`, and `CreateScheduledSeasonHandler` to advance scheduled seasons.
 - `GetSeasonStatisticsHandler` recomputes the REQ-SCC-017 summary from the ledger per `{category, track}` bucket, resolving `current` to the single `ACTIVE` season; `season_statistics.go` (domain) owns the projection types and `interface/http/season_statistics.go` maps parameters and error codes.
 - `GetOverallStandingsHandler` recomputes the REQ-SCC-020/021 result per `{season}` from INDIVIDUAL credit facts; `overall_standings.go` (domain) owns `ProjectOverallStandings`, `overall_credit_facts.go` (dynamodb) reads the facts, and `interface/http/overall_standings.go` maps limits, cursor, and error codes at `GET /api/v1/missions/seasons/{id}/standings/overall`.
+- `GetRecipientStandingHandler` recomputes the REQ-SCC-022 result from the same `SeasonReader`, `OverallCreditsReader`, and `LeaderboardReader` ports, reusing `ProjectOverallStandings` and `BuildLeaderboard` so ranks cannot diverge from the leaderboard and overall endpoints; `interface/http/recipient_standing.go` maps error codes at `GET /api/v1/missions/seasons/{id}/standings/recipients/{recipient_id}`.
 - The confirmation identity recorded in `MeritCredit` is a `ConfirmationID` value object produced by `MissionContract.Confirm`.
 - `GET /api/v1/missions/ranked-messages` and `PUT /api/v1/missions/ranked-messages/{message_id}/acknowledgement` are composed through the authenticated server boundary; DynamoDB adapters own committed recap markers, newest-order lookup, placement checks, and conditional receipts.
 

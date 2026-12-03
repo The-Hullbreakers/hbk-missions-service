@@ -323,6 +323,12 @@ Resources:
       <<: *RouteProps
       RouteKey: GET /api/v1/missions/seasons/{season_id}/standings/overall
 
+  MissionsRecipientStandingRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: GET /api/v1/missions/seasons/{season_id}/standings/recipients/{recipient_id}
+
   MissionsSeasonStatisticsRoute:
     Type: AWS::ApiGatewayV2::Route
     Properties:
