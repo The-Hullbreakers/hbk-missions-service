@@ -3,6 +3,7 @@ package dynamodb
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
@@ -68,8 +69,9 @@ func (s *RankedMessageStore) PublishedRecapPlacement(ctx context.Context, season
 		return nil, nil
 	}
 	attemptID := getString(marker.Item, "AttemptID")
-	cutoff := getTime(marker.Item, "Cutoff")
-	if attemptID == "" || cutoff.IsZero() {
+	cutoffKey := getString(marker.Item, "Cutoff")
+	cutoff, parseErr := time.Parse(time.RFC3339Nano, cutoffKey)
+	if attemptID == "" || parseErr != nil || cutoff.IsZero() {
 		return nil, fmt.Errorf("invalid recap marker for season %s", seasonID)
 	}
 
@@ -77,7 +79,7 @@ func (s *RankedMessageStore) PublishedRecapPlacement(ctx context.Context, season
 		TableName: aws.String(s.tableName),
 		Key: map[string]types.AttributeValue{
 			"PK": &types.AttributeValueMemberS{Value: recapPartition(seasonID)},
-			"SK": &types.AttributeValueMemberS{Value: recapPlacementSK(attemptID, playerID)},
+			"SK": &types.AttributeValueMemberS{Value: recapPlacementSK(attemptID, cutoffKey, playerID)},
 		},
 		ConsistentRead: aws.Bool(true),
 	})
@@ -87,7 +89,10 @@ func (s *RankedMessageStore) PublishedRecapPlacement(ctx context.Context, season
 	if row.Item == nil {
 		return nil, nil
 	}
-	if getString(row.Item, "AttemptID") != attemptID || !getTime(row.Item, "Cutoff").Equal(cutoff) {
+	if getString(row.Item, "AttemptID") != attemptID ||
+		!getTime(row.Item, "Cutoff").Equal(cutoff) ||
+		getString(row.Item, "SeasonID") != seasonID ||
+		getString(row.Item, "PlayerID") != playerID {
 		return nil, fmt.Errorf("recap placement mismatch for season %s", seasonID)
 	}
 	return &application.SeasonRecapPlacement{

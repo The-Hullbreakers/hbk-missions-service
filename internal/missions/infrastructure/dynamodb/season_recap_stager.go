@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"strconv"
 	"sync"
-	"time"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
@@ -47,7 +46,7 @@ func (s *SeasonRecapStager) StageRecap(attempt domain.AdjudicationAttempt, stand
 		return domain.ErrAdjudicationAttemptInvalid
 	}
 	for _, standing := range standings {
-		if standing.RecipientID == "" {
+		if standing.RecipientID == "" || standing.SeasonID != attempt.SeasonID {
 			return domain.ErrStagedFactSetInvalid
 		}
 	}
@@ -103,12 +102,13 @@ feed:
 }
 
 func (s *SeasonRecapStager) stageOne(ctx context.Context, attempt domain.AdjudicationAttempt, playerID string, rank, merits, participants int) error {
+	cutoffKey := recapCutoffKey(attempt.Cutoff)
 	item := map[string]types.AttributeValue{
 		"PK":           &types.AttributeValueMemberS{Value: recapPartition(attempt.SeasonID)},
-		"SK":           &types.AttributeValueMemberS{Value: recapPlacementSK(attempt.ID, playerID)},
+		"SK":           &types.AttributeValueMemberS{Value: recapPlacementSK(attempt.ID, cutoffKey, playerID)},
 		"SeasonID":     &types.AttributeValueMemberS{Value: attempt.SeasonID},
 		"AttemptID":    &types.AttributeValueMemberS{Value: attempt.ID},
-		"Cutoff":       &types.AttributeValueMemberS{Value: attempt.Cutoff.UTC().Format(time.RFC3339Nano)},
+		"Cutoff":       &types.AttributeValueMemberS{Value: cutoffKey},
 		"PlayerID":     &types.AttributeValueMemberS{Value: playerID},
 		"Rank":         &types.AttributeValueMemberN{Value: strconv.Itoa(rank)},
 		"Merits":       &types.AttributeValueMemberN{Value: strconv.Itoa(merits)},

@@ -40,7 +40,7 @@ func RankedMessagesHandler(app *application.GetRankedMessagesHandler) http.Handl
 		}
 		messages, err := app.Handle(r.Context(), identity)
 		if err != nil {
-			writeRankedMessageError(w, http.StatusInternalServerError, PublicCode(err))
+			writeRankedMessageError(w, http.StatusInternalServerError, "INTERNAL_ERROR")
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
@@ -61,10 +61,12 @@ func AcknowledgeRankedMessageHandler(app *application.AcknowledgeRankedMessageHa
 		}
 		if err := app.Handle(r.Context(), identity, r.PathValue("message_id")); err != nil {
 			status := http.StatusInternalServerError
+			code := "INTERNAL_ERROR"
 			if errors.Is(err, domain.ErrRankedMessageNotFound) {
 				status = http.StatusNotFound
+				code = PublicCode(err)
 			}
-			writeRankedMessageError(w, status, PublicCode(err))
+			writeRankedMessageError(w, status, code)
 			return
 		}
 		w.Header().Set("Cache-Control", "private, no-store")

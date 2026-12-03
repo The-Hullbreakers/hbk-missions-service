@@ -10,6 +10,9 @@ const (
 	seasonRecapMessagePrefix = "season-recap:"
 	rankedMessageKindRecap   = "season_recap"
 	rankedMessageKindIntro   = "intro"
+	// maxRankedMessageIDLength bounds caller-supplied message IDs; the
+	// longest legitimate ID is "season-recap:" plus a 128-char season ID.
+	maxRankedMessageIDLength = 256
 )
 
 // seasonRecapMessageID builds the ranked-message ID for one published recap.

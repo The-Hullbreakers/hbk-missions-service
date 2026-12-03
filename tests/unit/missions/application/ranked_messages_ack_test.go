@@ -3,6 +3,7 @@ package application_test
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -100,6 +101,21 @@ func TestRankedMessages_AcknowledgeUnknownAndForeignIDsRejected(t *testing.T) {
 			assert.Empty(t, writer.calls, "ineligible IDs must not write receipts")
 		})
 	}
+}
+
+func TestRankedMessages_AcknowledgeOversizedIDRejected(t *testing.T) {
+	// Arrange — an ID beyond the bound must not reach the writer or reader.
+	reader := &rankedReaderStub{}
+	writer := &rankedWriterStub{}
+	handler := application.NewAcknowledgeRankedMessageHandler(reader, writer)
+	oversized := "season-recap:" + strings.Repeat("s", 300)
+
+	// Act
+	err := handler.Handle(context.Background(), rankedIdentity(t, "player-1"), oversized)
+
+	// Assert
+	require.ErrorIs(t, err, domain.ErrRankedMessageNotFound)
+	assert.Empty(t, writer.calls)
 }
 
 func TestRankedMessages_AcknowledgePropagatesWriterError(t *testing.T) {

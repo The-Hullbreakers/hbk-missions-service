@@ -100,7 +100,7 @@ func NewScheduledSeasonDays(seriesPrefix string, iteration int, startsAt time.Ti
 
 // NewScheduledSeasonFromSchedule creates an active scheduled season from a schedule.
 func NewScheduledSeasonFromSchedule(schedule SeasonSchedule, startsAt time.Time, official bool) (Season, error) {
-	if startsAt.IsZero() {
+	if startsAt.IsZero() || !ValidSeasonID(schedule.Series.SeasonID()) {
 		return Season{}, ErrSeasonInvalid
 	}
 	return Season{

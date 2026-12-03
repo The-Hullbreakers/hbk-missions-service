@@ -1,6 +1,7 @@
 package domain
 
 import (
+	"regexp"
 	"strings"
 	"time"
 )
@@ -40,9 +41,20 @@ func NewSeasonWithOfficial(id string, state SeasonState, official bool) Season {
 	}
 }
 
+// validSeasonIDPattern constrains season IDs to ASCII alphanumerics and
+// hyphens, starting and ending alphanumeric, up to 128 characters. Season
+// IDs become DynamoDB key segments, ranked-message IDs and public API
+// values, so '#', ':', whitespace and other delimiters are refused.
+var validSeasonIDPattern = regexp.MustCompile(`^[A-Za-z0-9](?:[A-Za-z0-9-]{0,126}[A-Za-z0-9])?$`)
+
+// ValidSeasonID reports whether id is a well-formed season identity.
+func ValidSeasonID(id string) bool {
+	return validSeasonIDPattern.MatchString(id)
+}
+
 // NewActiveSeason creates a new ACTIVE season after validating the identity.
 func NewActiveSeason(seasonID string, official bool) (Season, error) {
-	if seasonID == "" {
+	if !ValidSeasonID(seasonID) {
 		return Season{}, ErrSeasonInvalid
 	}
 	return NewSeasonWithOfficial(seasonID, SeasonStateActive, official), nil

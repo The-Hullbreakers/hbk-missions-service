@@ -39,9 +39,13 @@ all recap deps are wired:
 2. `domain.ProjectOverallStandings(credits, completed, seasonID)` —
    the existing production ranking, unchanged.
 3. `SeasonRecapStager.StageRecap(attempt, standings)` — immutable
-   per-player rows `PK=RECAP#<season>`, `SK=<attempt>#<player>` with
-   conditional puts; on conflict the stored row is re-read and must be
-   identical, otherwise staging refuses and commit never runs.
+   per-player rows `PK=RECAP#<season>`,
+   `SK=<attempt>#<cutoffKey>#<player>` with conditional puts; on
+   conflict the stored row is re-read and must be identical, otherwise
+   staging refuses and commit never runs. The cutoff key namespaces
+   rows to the exact attempt cutoff: the attempt ID is deterministic
+   per season, so a force-recovered lock that re-mints a new cutoff
+   stages under fresh keys instead of conflicting forever.
 4. `SeasonRecapCommitter.CommitWithRecap(season, attempt, facts)` —
    the existing guarded transaction plus two constant-size items: a
    by-season ready marker `PK=SEASON_RECAP, SK=<season>` carrying
@@ -66,7 +70,7 @@ are never exposed.
 
 | Item | PK | SK | Notes |
 | --- | --- | --- | --- |
-| Recap placement (staged) | `RECAP#<season>` | `<attemptID>#<playerID>` | Rank, Merits, Participants, SeasonID, AttemptID, Cutoff |
+| Recap placement (staged) | `RECAP#<season>` | `<attemptID>#<cutoffKey>#<playerID>` | Rank, Merits, Participants, SeasonID, AttemptID, Cutoff |
 | By-season ready marker | `SEASON_RECAP` | `<seasonID>` | AttemptID, Cutoff, Status=READY; written in commit tx |
 | Newest-order index | `RECAP_ORDER` | `<19-digit nanos>#<season>#<attempt>` | SeasonID, AttemptID, Cutoff; one per published recap |
 | Acknowledgement receipt | `RANKED_ACK#<playerID>` | `<messageID>` | PlayerID, MessageID, AcknowledgedAt; no TTL |

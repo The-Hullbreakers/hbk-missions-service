@@ -113,7 +113,13 @@ func (s *OverallCreditsStore) loadCompletedContracts(ctx context.Context, credit
 				return nil, fmt.Errorf("failed to read overall contract states: unprocessed keys remain")
 			}
 			if retry > 0 {
-				time.Sleep(time.Duration(retry) * 20 * time.Millisecond)
+				timer := time.NewTimer(time.Duration(retry) * 20 * time.Millisecond)
+				select {
+				case <-ctx.Done():
+					timer.Stop()
+					return nil, fmt.Errorf("failed to read overall contract states: %w", ctx.Err())
+				case <-timer.C:
+				}
 			}
 			result, err := s.client.Client().BatchGetItem(ctx, &dynamodb.BatchGetItemInput{
 				RequestItems: map[string]types.KeysAndAttributes{

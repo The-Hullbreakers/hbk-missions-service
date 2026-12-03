@@ -21,6 +21,7 @@ type SeasonFinalizer struct {
 }
 
 // NewSeasonFinalizer creates the use case with its seven outgoing ports.
+// WithSeasonRecap optionally wires three more for the recap pipeline.
 func NewSeasonFinalizer(seasons SeasonReader, locks AdjudicationLock, snapshots AdjudicationSnapshotReader, rosters CreditedRosterReader, stager PlacementFactStager, verifier StagedFactVerifier, committer FinalizationCommitter) *SeasonFinalizer {
 	return &SeasonFinalizer{
 		seasons:   seasons,

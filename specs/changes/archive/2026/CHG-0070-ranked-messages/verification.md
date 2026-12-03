@@ -104,6 +104,37 @@ those deltas is recorded in the final review notes.
   TTL; one staging smoke PUT with a literal `season-recap:` id is
   recommended on staging to cover the deployed API Gateway hop.
 
+## Post-archive review fixes (second independent review round)
+
+A follow-up independent review of the published diff found no
+Critical/High issues; its findings were fixed on the same branch:
+
+- Recap placement SK now includes the cutoff key
+  (`<attemptID>#<cutoffKey>#<playerID>`): a force-recovered lock that
+  re-mints a cutoff under the same deterministic attempt ID stages
+  under fresh keys instead of conflicting permanently. Covered by
+  `TestSeasonRecap_ReacquiredCutoffStagesUnderNewKey`.
+- `StageRecap` rejects standings whose `SeasonID` differs from the
+  attempt's, matching `PlacementFactStager` parity
+  (`TestSeasonRecap_RejectsStandingsFromAnotherSeason`).
+- Season IDs are charset-constrained to ASCII alphanumerics/hyphens
+  (≤128 chars) at `NewActiveSeason` and scheduled-season creation,
+  keeping `#`, `:` and whitespace out of composite keys and public
+  message IDs.
+- Ranked-message acknowledgement IDs are length-bounded (256 chars);
+  oversized IDs return `ErrRankedMessageNotFound` before any read or
+  write.
+- `PublishedRecapPlacement` re-verifies stored `SeasonID`/`PlayerID`
+  attributes against the resolved marker key.
+- Ranked-message 500 responses now use `INTERNAL_ERROR` instead of the
+  `INVALID_REQUEST` fallback, and the `loadCompletedContracts` retry
+  backoff is context-aware.
+- Residual accepted notes: the `SaveApproved` unconditional fence adds
+  one transaction item against the 100-item cap (documented
+  trade-off); there is no gateway-level authorizer, consistent with
+  every existing route; staging workers still have no per-call deadline
+  and staged rows carry no TTL (unchanged rollout notes).
+
 ## Consolidation validation (approved final diff)
 
 Executed after the final review fixes and before canonical consolidation:

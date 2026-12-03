@@ -146,7 +146,7 @@ func TestSeasonRecap_PreCommitRetryResumesIdenticalProjection(t *testing.T) {
 		TableName: aws.String(p.table),
 		Key: map[string]types.AttributeValue{
 			"PK": &types.AttributeValueMemberS{Value: "RECAP#season-retry"},
-			"SK": &types.AttributeValueMemberS{Value: attempt.ID + "#mira"},
+			"SK": &types.AttributeValueMemberS{Value: recapSK(attempt, "mira")},
 		},
 	})
 	require.NoError(t, err, "simulate a crash after only kai's row was staged")

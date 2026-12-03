@@ -34,11 +34,16 @@ func recapAttempt(t *testing.T, seasonID string, cutoff time.Time) domain.Adjudi
 	return attempt
 }
 
-func recapStandings() []domain.Standing {
+// recapSK mirrors the adapter's staged-row sort key for direct fixture writes.
+func recapSK(attempt domain.AdjudicationAttempt, playerID string) string {
+	return attempt.ID + "#" + attempt.Cutoff.UTC().Format(time.RFC3339Nano) + "#" + playerID
+}
+
+func recapStandings(seasonID string) []domain.Standing {
 	return []domain.Standing{
-		{SeasonID: "season-1", Track: domain.TrackIndividual, RecipientID: "kai", Total: 200, CompletedMissions: 1, UniqueObjectives: 1},
-		{SeasonID: "season-1", Track: domain.TrackIndividual, RecipientID: "mira", Total: 200, CompletedMissions: 0, UniqueObjectives: 2},
-		{SeasonID: "season-1", Track: domain.TrackIndividual, RecipientID: "lena", Total: 150, CompletedMissions: 0, UniqueObjectives: 1},
+		{SeasonID: seasonID, Track: domain.TrackIndividual, RecipientID: "kai", Total: 200, CompletedMissions: 1, UniqueObjectives: 1},
+		{SeasonID: seasonID, Track: domain.TrackIndividual, RecipientID: "mira", Total: 200, CompletedMissions: 0, UniqueObjectives: 2},
+		{SeasonID: seasonID, Track: domain.TrackIndividual, RecipientID: "lena", Total: 150, CompletedMissions: 0, UniqueObjectives: 1},
 	}
 }
 
@@ -49,7 +54,7 @@ func TestSeasonRecap_StagedRowsStayHiddenUntilCommit(t *testing.T) {
 	attempt := recapAttempt(t, "season-1", time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC))
 	stager := missiondynamo.NewSeasonRecapStager(client, table)
 	reader := missiondynamo.NewRankedMessageStore(client, table)
-	require.NoError(t, stager.StageRecap(attempt, recapStandings()))
+	require.NoError(t, stager.StageRecap(attempt, recapStandings("season-1")))
 
 	// Act + Assert — nothing is published without the committed marker.
 	latest, err := reader.LatestRecapSeason(ctx)
@@ -65,7 +70,7 @@ func TestSeasonRecap_DuplicateStageIsNoOpAndMismatchConflicts(t *testing.T) {
 	client, table := recapTableFixture(t)
 	attempt := recapAttempt(t, "season-1", time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC))
 	stager := missiondynamo.NewSeasonRecapStager(client, table)
-	standings := recapStandings()
+	standings := recapStandings("season-1")
 	require.NoError(t, stager.StageRecap(attempt, standings))
 
 	// Act — identical replay is a no-op.
@@ -75,7 +80,7 @@ func TestSeasonRecap_DuplicateStageIsNoOpAndMismatchConflicts(t *testing.T) {
 	require.NoError(t, err, "identical re-stage under the same attempt must succeed")
 
 	// Act — divergent content under the same identity conflicts.
-	divergent := recapStandings()
+	divergent := recapStandings("season-1")
 	divergent[0].Total = 999
 	err = stager.StageRecap(attempt, divergent)
 
@@ -91,12 +96,12 @@ func TestSeasonRecap_MismatchedAttemptIsNotPublished(t *testing.T) {
 	cutoff := time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC)
 	published := recapAttempt(t, seasonID, cutoff)
 	stager := missiondynamo.NewSeasonRecapStager(client, table)
-	require.NoError(t, stager.StageRecap(published, recapStandings()))
+	require.NoError(t, stager.StageRecap(published, recapStandings(seasonID)))
 	_, err := client.Client().UpdateItem(ctx, &dynamodb.UpdateItemInput{
 		TableName: aws.String(table),
 		Key: map[string]types.AttributeValue{
 			"PK": &types.AttributeValueMemberS{Value: "RECAP#" + seasonID},
-			"SK": &types.AttributeValueMemberS{Value: published.ID + "#kai"},
+			"SK": &types.AttributeValueMemberS{Value: recapSK(published, "kai")},
 		},
 		UpdateExpression: aws.String("SET Cutoff = :wrong"),
 		ExpressionAttributeValues: map[string]types.AttributeValue{
@@ -165,4 +170,56 @@ func TestRankedMessages_EmptyReadsReturnZeroValues(t *testing.T) {
 	acked, err := store.Acknowledged(ctx, "player-1", application.RankedIntroID)
 	require.NoError(t, err)
 	assert.False(t, acked)
+}
+
+func TestSeasonRecap_ReacquiredCutoffStagesUnderNewKey(t *testing.T) {
+	// Arrange — a force-recovered lock re-mints a new cutoff under the same
+	// deterministic attempt ID; rows staged by the abandoned attempt must
+	// not conflict with the resumed attempt's rows.
+	client, table := recapTableFixture(t)
+	ctx := context.Background()
+	seasonID := "season-recovered"
+	abandoned := recapAttempt(t, seasonID, time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC))
+	resumed := recapAttempt(t, seasonID, abandoned.Cutoff.Add(time.Hour))
+	require.Equal(t, abandoned.ID, resumed.ID, "attempt ID is deterministic per season")
+	stager := missiondynamo.NewSeasonRecapStager(client, table)
+	require.NoError(t, stager.StageRecap(abandoned, recapStandings(seasonID)))
+
+	// Act — the resumed attempt stages the same projection under its own key.
+	err := stager.StageRecap(resumed, recapStandings(seasonID))
+
+	// Assert — no conflict; both staged sets coexist under distinct keys.
+	require.NoError(t, err)
+
+	// Publish the resumed attempt's marker and resolve the placement.
+	_, err = client.Client().PutItem(ctx, &dynamodb.PutItemInput{
+		TableName: aws.String(table),
+		Item: map[string]types.AttributeValue{
+			"PK":        &types.AttributeValueMemberS{Value: "SEASON_RECAP"},
+			"SK":        &types.AttributeValueMemberS{Value: seasonID},
+			"SeasonID":  &types.AttributeValueMemberS{Value: seasonID},
+			"AttemptID": &types.AttributeValueMemberS{Value: resumed.ID},
+			"Cutoff":    &types.AttributeValueMemberS{Value: resumed.Cutoff.UTC().Format(time.RFC3339Nano)},
+			"Status":    &types.AttributeValueMemberS{Value: "READY"},
+		},
+	})
+	require.NoError(t, err)
+	reader := missiondynamo.NewRankedMessageStore(client, table)
+	placement, err := reader.PublishedRecapPlacement(ctx, seasonID, "kai")
+	require.NoError(t, err)
+	require.NotNil(t, placement)
+	assert.Equal(t, application.SeasonRecapPlacement{Rank: 1, Merits: 200, Participants: 3}, *placement)
+}
+
+func TestSeasonRecap_RejectsStandingsFromAnotherSeason(t *testing.T) {
+	// Arrange — a misused port must not write rows bound to a foreign season.
+	client, table := recapTableFixture(t)
+	attempt := recapAttempt(t, "season-1", time.Date(2026, 10, 21, 12, 0, 0, 0, time.UTC))
+	stager := missiondynamo.NewSeasonRecapStager(client, table)
+
+	// Act
+	err := stager.StageRecap(attempt, recapStandings("season-other"))
+
+	// Assert
+	require.ErrorIs(t, err, domain.ErrStagedFactSetInvalid)
 }

@@ -22,10 +22,13 @@ func NewAcknowledgeRankedMessageHandler(reader RankedMessageReader, writer Ranke
 }
 
 // Handle validates eligibility and writes the receipt for the caller.
-// Ineligible or malformed IDs return domain.ErrRankedMessageNotFound and
-// never reach the writer.
+// Ineligible, oversized, or malformed IDs return
+// domain.ErrRankedMessageNotFound and never reach the writer.
 func (h *AcknowledgeRankedMessageHandler) Handle(ctx context.Context, identity domain.CallerIdentity, messageID string) error {
 	playerID := identity.PlayerID()
+	if len(messageID) > maxRankedMessageIDLength {
+		return domain.ErrRankedMessageNotFound
+	}
 	switch {
 	case messageID == RankedIntroID:
 		return h.writer.Acknowledge(ctx, playerID, messageID)

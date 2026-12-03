@@ -16,8 +16,19 @@ func recapMarkerPartition() string { return "SEASON_RECAP" }
 
 func recapOrderPartition() string { return "RECAP_ORDER" }
 
-func recapPlacementSK(attemptID, playerID string) string {
-	return attemptID + "#" + playerID
+// recapCutoffKey renders the adjudication cutoff exactly as stored in the
+// row and marker Cutoff attributes, so readers rebuild the staged-row key
+// without reparsing a timestamp.
+func recapCutoffKey(cutoff time.Time) string {
+	return cutoff.UTC().Format(time.RFC3339Nano)
+}
+
+// recapPlacementSK binds a staged row to the exact adjudication attempt:
+// attempt identity plus cutoff. The attempt ID is deterministic per season,
+// so a force-recovered lock that re-mints a new cutoff must never collide
+// with rows staged under the abandoned attempt.
+func recapPlacementSK(attemptID, cutoffKey, playerID string) string {
+	return attemptID + "#" + cutoffKey + "#" + playerID
 }
 
 // recapOrderSortKey orders published recaps newest-first: fixed-width UTC

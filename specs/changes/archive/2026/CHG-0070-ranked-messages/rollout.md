@@ -18,3 +18,8 @@ status: pending
    snapshots are never exposed.
 5. No data migration, table change, IAM change, or SNS coupling is
    planned; the existing table and permission scope are reused.
+6. Rows staged under an abandoned attempt (force-recovered lock with a
+   re-minted cutoff) are keyed by that attempt's cutoff, so they can
+   never conflict with or be exposed by the resumed attempt — they are
+   inert storage residue only, safe to leave or sweep manually; no
+   runbook deletion is required for correctness.
