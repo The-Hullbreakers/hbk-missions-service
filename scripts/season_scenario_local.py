@@ -82,8 +82,8 @@ def create_preview_table(aws):
     raise RuntimeError("Preview table did not become active")
 
 
-def update_mid_season_calendar(aws, update):
-    if aws.table != MID_SEASON_TABLE:
+def update_mid_season_calendar(aws, update, allowed_table=MID_SEASON_TABLE):
+    if aws.table != allowed_table:
         raise ValueError('Only the fixed mid-season calendar can be set')
     season_key = key('SEASON', MID_SEASON_ID)
     base = {**season_key, 'State': av('ACTIVE'), 'Official': {'BOOL': False}}
@@ -128,5 +128,13 @@ def insert_missing(aws, rows):
     for start in range(0, len(rows), 100):
         actions = [{"Put": {"TableName": aws.table, "Item": row,
                             "ConditionExpression": "attribute_not_exists(PK) AND attribute_not_exists(SK)"}}
+                   for row in rows[start:start + 100]]
+        aws.call("transact-write-items", {"TransactItems": actions})
+
+
+def delete_rows(aws, rows):
+    for start in range(0, len(rows), 100):
+        actions = [{"Delete": {"TableName": aws.table,
+                               "Key": {field: row[field] for field in ("PK", "SK")}}}
                    for row in rows[start:start + 100]]
         aws.call("transact-write-items", {"TransactItems": actions})

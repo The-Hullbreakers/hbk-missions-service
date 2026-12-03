@@ -1,8 +1,8 @@
 # Escenarios locales de temporada
 
-Este cargador genera **datos de vista previa**, no capturas de imagen. Solo usa DynamoDB Local en HTTP loopback y tres tablas propias; no toca `hbk-users` (salvo leer IDs activos) ni `hbk-missions-local`.
+Este cargador genera **datos de vista previa**, no capturas de imagen. Por defecto usa DynamoDB Local en HTTP loopback y tres tablas propias; con `--table` y `--confirm-remote` también puede escribir en una tabla remota existente como `hbk-missions-stg`. No escribe nunca en `hbk-users*` (solo lee IDs activos).
 
-Requisitos: DynamoDB Local en `http://localhost:8000`, tabla `hbk-users` para `mid-season`, Python 3.9+ y AWS CLI v2. Usa el par local fijo `test`/`test` (el mismo del servicio y las pruebas) para compartir la partición de credenciales en instancias sin `-sharedDb`; no requiere ni admite credenciales cloud. El catálogo compartido de carreras y PvP aporta 36 ofertas.
+Requisitos: DynamoDB Local en `http://localhost:8000`, tabla `hbk-users` para `mid-season`, Python 3.9+ y AWS CLI v2. En loopback usa el par local fijo `test`/`test` (el mismo del servicio y las pruebas) para compartir la partición de credenciales en instancias sin `-sharedDb`; los destinos remotos usan las credenciales ambientales de AWS CLI y nunca las sobrescriben. El catálogo compartido de carreras, PvP e intro aporta 37 ofertas.
 
 ```sh
 # Inspeccionar sin escribir (predeterminado).
@@ -15,9 +15,38 @@ python3 -B scripts/seed_season_scenarios.py --scenario mid-season --apply
 
 | Escenario | Tabla | Resultado esperado |
 | --- | --- | --- |
-| `off-season` | `hbk-missions-preview-off-season` | 72 definiciones, ninguna temporada activa, oferta, contrato ni merito. |
-| `fresh-start` | `hbk-missions-preview-fresh-start` | Una temporada `ACTIVE` no oficial, 36 ofertas, cero meritos. |
-| `mid-season` | `hbk-missions-preview-mid-season` | Una temporada `ACTIVE` no oficial, 36 ofertas, 12 contratos y meritos en cuatro categorias, con hasta 12 usuarios activos existentes. |
+| `off-season` | `hbk-missions-preview-off-season` | 74 definiciones, ninguna temporada activa, oferta, contrato ni merito. |
+| `fresh-start` | `hbk-missions-preview-fresh-start` | Una temporada `ACTIVE` no oficial, 37 ofertas, cero meritos. |
+| `mid-season` | `hbk-missions-preview-mid-season` | Una temporada `ACTIVE` no oficial, 37 ofertas, un contrato por competidor y meritos en cuatro categorias. |
+
+## Competidores del mid-season
+
+El roster sale de `--users-table` (predeterminado `hbk-users`): sin `--users` toma todos los miembros `active`, hasta 12. En tablas que mezclan usuarios reales con cuentas generadas por pruebas, fija el roster explicito:
+
+```sh
+python3 -B scripts/seed_season_scenarios.py --scenario mid-season \
+  --users 019e22cf-5e57-76ba-9447-c3d68079e717 --apply
+```
+
+Cada id listado debe existir y estar `active` en la tabla de usuarios o la carga se rechaza antes de escribir. Se exige al menos un competidor.
+
+## Destino remoto (staging)
+
+Sin `--endpoint-url`, `--table` apunta al AWS ambiental y `--apply` exige `--confirm-remote`; la tabla remota nunca se crea, debe existir y pasar la validacion de esquema. La inspeccion sigue siendo de solo lectura:
+
+```sh
+# Inspeccionar.
+python3 -B scripts/seed_season_scenarios.py --scenario mid-season \
+  --table hbk-missions-stg --users-table hbk-users-staging --region us-east-2
+# Aplicar con los miembros activos reales de staging.
+python3 -B scripts/seed_season_scenarios.py --scenario mid-season \
+  --table hbk-missions-stg --users-table hbk-users-staging --region us-east-2 \
+  --apply --confirm-remote
+```
+
+## Convergencia y preservacion
+
+El cargador es dueño solo de las filas preview: contratos y meritos cuyo `SK` empieza por `preview-`. Al aplicar borra las filas preview que ya no corresponden (competidores retirados o contenido divergente) e inserta las que faltan. Las filas ajenas — contratos `seed-*` aceptados por usuarios reales, read models `PLAYER_*`, `RANKED_ACK`, ofertas de otras temporadas — nunca se modifican ni bloquean la carga; una fila esperada con contenido divergente (temporada, oferta, definicion) sigue abortando sin escribir.
 
 Para apuntar el servicio Go local a una vista previa (ejemplo mid-season):
 
@@ -29,13 +58,13 @@ AWS_REGION=us-east-1 PORT=8081 go run ./cmd/hbk-missions-service
 
 El servicio exige autenticacion OIDC configurada para navegar desde el navegador; no omitas el login ni introduzcas tokens o claves en scripts. En Lambda local, los nombres son `DYNAMODB_ENDPOINT_URL` y `DYNAMODB_TABLE_NAME`. Cambia `DYNAMODB_TABLE` a `hbk-missions-preview-off-season` o `hbk-missions-preview-fresh-start` y reinicia el servicio para observar las otras fases. Para volver a tus datos previos, restablece el valor original de `DYNAMODB_TABLE` (habitualmente `hbk-missions-local`). No borres tablas para cambiar de escenario.
 
-La carga repetida es idempotente cuando el catalogo y los usuarios activos no han cambiado; un conflicto falla sin sobrescribir. La vista previa muestra recuentos, no nombres, correos ni identificadores de usuario. Solo `--apply` escribe. Estas tablas son para desarrollo local y no representan resultados oficiales ni prueban autenticacion OIDC real.
+La carga repetida es idempotente cuando el catalogo y el roster no han cambiado. La vista previa muestra recuentos, no nombres, correos ni identificadores de usuario. Solo `--apply` escribe. Estas tablas son para desarrollo y no representan resultados oficiales ni prueban autenticacion OIDC real.
 
 El escenario `mid-season` fija `StartsAt` cerca del punto medio de una ventana
 activa de 21 dias, seguida de un descanso simulado de 7. La API devuelve
 `preview_ends_at` sin una serie recurrente: el contador termina, pero el
 scheduler no reemplaza la temporada de prueba. Las recargas conservan la
 fecha y el ID de la temporada, incluso al convertir el calendario sintetico
-anterior. `--apply` completa las inserciones antes de guardar el calendario;
-no sobrescribe datos conflictivos. La inspeccion sigue siendo de solo lectura
+anterior. `--apply` completa las bajas e inserciones antes de guardar el
+calendario. La inspeccion sigue siendo de solo lectura
 y reporta `calendar_pending`. Las demas fases no cambian.

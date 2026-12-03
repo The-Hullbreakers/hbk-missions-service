@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 from typing import NamedTuple
 
 from seed_values import av, key
-from season_scenario_model import missing_items
+from season_scenario_model import plan_load
 
 MID_SEASON_ID = 'preview-mid-season'
 MID_SEASON_TABLE = 'hbk-missions-preview-mid-season'
@@ -48,7 +48,8 @@ def plan_mid_season_load(existing, desired, now):
     planned = [scheduled if is_season(row) else row for row in desired]
     compared = [scheduled if update and row == update.before else row for row in existing]
     # Insert only a bare season until every missing row is in place.
-    pending = missing_items(compared, desired if saved is None else planned)
-    if pending is None:
+    plan = plan_load(compared, desired if saved is None else planned)
+    if plan is None:
         raise ValueError('Preview contains unexpected or divergent rows; no changes applied')
-    return planned, pending, update
+    pending, stale = plan
+    return planned, pending, stale, update

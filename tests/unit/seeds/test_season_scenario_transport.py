@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 from season_scenario_local import (ATTRIBUTES, INDEXES, KEYS, create_preview_table,
-                                   insert_missing, scan_rows, table_exists)
+                                   delete_rows, insert_missing, scan_rows, table_exists)
 from seed_values import av, item, key
 from season_scenario_calendar import CalendarUpdate
 
@@ -118,6 +118,30 @@ class ScenarioTransportTest(unittest.TestCase):
             name = payload["ExpressionAttributeNames"][f"#field{index}"]
             self.assertEqual(payload["ExpressionAttributeValues"][f":prior{index}"], legacy[name])
             self.assertIn(f"#field{index} = :prior{index}", payload["ConditionExpression"])
+
+    def test_insert_delete_converges_stale_preview_rows(self):
+        # Arrange
+        aws = LocalAWSFake([{}, {}])
+        rows = [item({"PK": "CONTRACT", "SK": f"preview-contract-{i}"}) for i in range(101)]
+        # Act
+        delete_rows(aws, rows)
+        # Assert
+        self.assertEqual([len(call[1]["TransactItems"]) for call in aws.calls], [100, 1])
+        self.assertTrue(all(set(action) == {"Delete"} and
+                            action["Delete"]["TableName"] == aws.table and
+                            set(action["Delete"]["Key"]) == {"PK", "SK"}
+                            for _, call in aws.calls for action in call["TransactItems"]))
+
+    def test_update_mid_season_calendar_accepts_the_approved_remote_table(self):
+        # Arrange
+        from season_scenario_local import update_mid_season_calendar
+        aws = LocalAWSFake([{}])
+        aws.table = "hbk-missions-stg"
+        # Act
+        update_mid_season_calendar(aws, CalendarUpdate(BASE, {**BASE, **CALENDAR}),
+                                   allowed_table="hbk-missions-stg")
+        # Assert
+        self.assertEqual(aws.calls[0][1]["TableName"], "hbk-missions-stg")
 
     def test_update_mid_season_calendar_rejects_other_tables(self):
         # Arrange

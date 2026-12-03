@@ -5,7 +5,7 @@ import json
 import os
 import sys
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
@@ -42,17 +42,19 @@ class MidSeasonCalendarCliTest(unittest.TestCase):
         self.desired = [self.definition, dict(BASE)]
         self.insert_missing = mock.Mock()
 
-    def _run(self, scans, apply=False):
+    def _run(self, scans, apply=False, extra_argv=(), roster=None):
         out = io.StringIO()
+        actives = mock.Mock(return_value=list(roster or ["u-1", "u-2", "u-3"]))
+        self.build = mock.Mock(return_value=[dict(r) for r in self.desired])
         patches = mock.patch.multiple(
             cli, AWS=FakeAWS, load_catalog=mock.Mock(return_value=[]),
             translated_definitions=mock.Mock(return_value=[self.definition]),
-            active_users=mock.Mock(return_value=["u-1", "u-2", "u-3"]),
-            build_scenario=mock.Mock(return_value=[dict(r) for r in self.desired]),
+            active_users=actives,
+            build_scenario=self.build,
             table_exists=mock.Mock(return_value=True), validate_schema=mock.Mock(),
             scan_rows=mock.Mock(side_effect=[list(s) for s in scans]),
             insert_missing=self.insert_missing)
-        argv = ["--scenario", "mid-season"] + (["--apply"] if apply else [])
+        argv = ["--scenario", "mid-season"] + (["--apply"] if apply else []) + list(extra_argv)
         with mock.patch.dict(os.environ), patches, mock.patch.object(cli, "datetime", create=True,
                 new=mock.Mock(now=lambda tz=None: FIXED)), redirect_stdout(out):
             cli.main(argv)
@@ -102,14 +104,52 @@ class MidSeasonCalendarCliTest(unittest.TestCase):
         for aws in FakeAWS.instances:
             self.assertFalse(aws.calls)
 
-    def test_unexpected_existing_row_aborts_before_writes(self):
-        # Arrange
-        extra = item({"PK": "OFFER", "SK": "extra"})
+    def test_divergent_desired_row_aborts_before_writes(self):
+        # Arrange: same identity, foreign divergence on a non-preview row
+        bad = dict(self.definition, State=av("DRAFT"))
         # Act / Assert
         with self.assertRaises(ValueError):
-            self._run([[self.definition, dict(BASE), extra]])
+            self._run([[bad, dict(BASE)]])
         for aws in FakeAWS.instances:
             self.assertFalse(aws.calls)
+
+    def test_foreign_rows_are_preserved_and_stale_preview_rows_deleted(self):
+        # Arrange: real activity plus a stale preview contract
+        real_contract = item({"PK": "CONTRACT", "SK": "seed-offer:u-1:1"})
+        ack = item({"PK": "RANKED_ACK#u-1", "SK": "ranked-intro.v1"})
+        stale = item({"PK": "CONTRACT", "SK": "preview-contract-9-x"})
+        scans = [[self.definition, dict(SCHEDULED), real_contract, ack, stale],
+                 [self.definition, dict(SCHEDULED), real_contract, ack]]
+        # Act
+        report, destination = self._run(scans, apply=True)
+        # Assert
+        deletes = [a["Delete"]["Key"] for name, payload in destination.calls
+                   if name == "transact-write-items"
+                   for a in payload["TransactItems"] if "Delete" in a]
+        self.assertEqual(deletes, [{"PK": stale["PK"], "SK": stale["SK"]}])
+        self.assertEqual(report["stale"], 1)
+
+    def test_users_flag_restricts_the_roster_to_verified_actives(self):
+        # Act: only u-2 pinned out of three active members
+        self._run([[self.definition, dict(SCHEDULED)]], extra_argv=["--users", "u-2"])
+        # Assert
+        self.assertEqual(self.build.call_args[0][2], ["u-2"])
+
+    def test_users_flag_rejects_ids_not_active_in_the_users_table(self):
+        with self.assertRaises(ValueError):
+            self._run([[self.definition, dict(SCHEDULED)]], extra_argv=["--users", "ghost-9"])
+        for aws in FakeAWS.instances:
+            self.assertFalse(aws.calls)
+
+    def test_remote_apply_requires_confirm_remote_before_any_aws_call(self):
+        # Arrange
+        err = io.StringIO()
+        # Act / Assert
+        with self.assertRaises(SystemExit), redirect_stderr(err):
+            self._run([], apply=True, extra_argv=["--table", "hbk-missions-stg",
+                                                  "--region", "us-east-2"])
+        self.assertIn("--confirm-remote", err.getvalue())
+        self.assertFalse(FakeAWS.instances)
 
 
 if __name__ == "__main__":
