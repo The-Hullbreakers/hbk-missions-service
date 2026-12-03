@@ -85,7 +85,7 @@ func recipientFacts(credits []domain.MeritCredit, completed map[string]bool, sea
 	seen := make(map[string]bool)
 	var categories []string
 	for _, credit := range credits {
-		if credit.RecipientID == recipientID && credit.Track == domain.TrackIndividual && !seen[credit.Category] {
+		if credit.SeasonID == seasonID && credit.RecipientID == recipientID && credit.Track == domain.TrackIndividual && !seen[credit.Category] {
 			seen[credit.Category] = true
 			categories = append(categories, credit.Category)
 		}

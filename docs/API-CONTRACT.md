@@ -300,6 +300,8 @@ Response:
 
 `overall` uses the season-wide individual ranking; `categories` lists the ranked entries only for the buckets where the recipient holds a standing, sorted by category — the same public projection as the category leaderboard.
 
+Consistency note: `overall` reads the strongly consistent merit ledger while `categories` reads the eventually consistent standings index, so a just-confirmed credit can briefly appear in `overall.total` before its category entry is visible — the same caveat as the existing leaderboard reads.
+
 ### Ranked Messages
 
 ```text
