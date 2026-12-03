@@ -20,6 +20,7 @@
 | Change | Canonical action | Risk | Archived |
 | --- | --- | --- | --- |
 | [CHG-0072-recipient-standing-read](./changes/archive/2026/CHG-0072-recipient-standing-read/change.md) | Modify `seasonal-category-competition` | L2 | 2026-12-03 |
+| [BUG-0073-missing-my-standing-gateway-route](./changes/archive/2026/BUG-0073-missing-my-standing-gateway-route/change.md) | Not affected — restore staging wiring for the existing caller-standing contract | L2 | 2026-12-03 |
 | [CHG-0071-intro-mission-seed](./changes/archive/2026/CHG-0071-intro-mission-seed/change.md) | No canonical change — catalog seed data for `mission-board` | L1 | 2026-12-02 |
 | [CHG-0070-ranked-messages](./changes/archive/2026/CHG-0070-ranked-messages/change.md) | Modify `seasonal-category-competition` | L3 | 2026-12-02 |
 | [CHG-0069-seed-cli-endpoint-guard](./changes/archive/2026/CHG-0069-seed-cli-endpoint-guard/change.md) | No canonical change — remote endpoint guard for the seed CLI tooling | L2 | 2026-11-30 |

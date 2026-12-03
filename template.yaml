@@ -311,6 +311,12 @@ Resources:
       <<: *RouteProps
       RouteKey: GET /api/v1/missions/seasons/{season_id}/leaderboards/{category}
 
+  MissionsMyStandingRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: GET /api/v1/missions/seasons/{season_id}/leaderboards/{category}/me
+
   MissionsOverallStandingsRoute:
     Type: AWS::ApiGatewayV2::Route
     Properties:
