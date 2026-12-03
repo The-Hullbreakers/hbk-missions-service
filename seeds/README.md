@@ -126,7 +126,8 @@ comando `--apply` actualiza las filas de oferta de forma transaccional y es la
 ## Pipeline y permisos
 
 Después de `sam deploy` (incluso sin cambios de infraestructura), CI/CD ejecuta
-el seed en `hbk-missions-stg` para staging y `hbk-missions-prod` para main. También
+el seed del catálogo de carreras y el del introductorio en `hbk-missions-stg`
+para staging y `hbk-missions-prod` para main. También
 se ejecuta en los despliegues manuales. Pull requests solo validan y prueban.
 Un fallo del seed marca el despliegue como fallido, aunque SAM ya haya desplegado.
 El resultado aparece en el resumen de GitHub Actions.
@@ -187,8 +188,9 @@ textos en español e inglés fueron aprobados para ambos ambientes el
 2026-12-02. La consume el tutorial interactivo de la web (CHG-202), que
 localiza la oferta por `DefinitionCode`.
 
-El pipeline de despliegue solo sincroniza el catálogo de carreras; el
-intro se aplica manualmente por temporada en cada ambiente:
+El pipeline de despliegue sincroniza el intro junto al catálogo de carreras
+en cada deploy de staging y producción. Para aplicarlo manualmente entre
+despliegues o tras activar una temporada nueva:
 
 ```sh
 python3 -B scripts/seed_missions.py --catalog seeds/intro-missions.json \
