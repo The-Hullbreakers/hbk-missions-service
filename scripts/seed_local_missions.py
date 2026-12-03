@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seed racing and PU/LIVE PvP missions into the local application's database."""
+"""Seed racing, PU/LIVE PvP and introductory missions into the local application's database."""
 
 import argparse
 import json
@@ -29,8 +29,8 @@ def main():
     aws = AWS(args.table, args.region, args.endpoint_url)
     catalogs = [(name, translated_definitions(load_catalog(ROOT / 'seeds' / name),
                                               'staging', ROOT / 'seeds/translations'))
-                for name in ('racing-missions.json', 'pvp-missions.json')]
-    # Validate both catalogs before bootstrap or catalog writes.
+                for name in ('racing-missions.json', 'pvp-missions.json', 'intro-missions.json')]
+    # Validate all catalogs before bootstrap or catalog writes.
     for _, selected in catalogs:
         synchronize(aws, selected, apply=False)
     seasons = aws.partition('SEASON')

@@ -91,6 +91,27 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'duplicate objective'):
             seed.definitions(catalog, 'staging')
 
+    def test_intro_live_catalog(self):
+        catalog = seed.load_catalog(ROOT / 'seeds/intro-missions.json')
+        self.assertEqual(catalog['environments'], ['staging', 'production'])
+        self.assertEqual(len(catalog['missions']), 1)
+        staging = seed.definitions(catalog, 'staging')
+        self.assertEqual(staging, seed.definitions(catalog, 'production'))
+        row = staging[0]
+        code = row['DefinitionCode']['S']
+        self.assertEqual(code, 'intro-first-contact')
+        self.assertEqual(row['Mode']['S'], 'SOLO')
+        self.assertEqual(row['Category']['S'], 'PVP_FPS')
+        self.assertEqual(row['State']['S'], 'PUBLISHED')
+        self.assertEqual(row['Version']['S'], '1')
+        self.assertEqual(int(row['CompletionReward']['N']), 10)
+        objectives = [o['M'] for o in row['Objectives']['L']]
+        self.assertEqual(len(objectives), 1)
+        self.assertEqual(int(objectives[0]['UnitLimit']['N']), 1)
+        self.assertEqual(int(objectives[0]['MeritPerUnit']['N']), 20)
+        self.assertEqual(int(objectives[0]['Bonus']['N']), 0)
+        self.assertEqual(len(seed.render(staging, 'season-1')), 3)
+
 
 if __name__ == '__main__':
     unittest.main()

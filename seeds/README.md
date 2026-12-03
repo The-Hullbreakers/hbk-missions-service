@@ -13,12 +13,13 @@ loopback. Si la tabla no tiene temporadas, crea `local-training` como ACTIVE y
 no oficial; reutiliza cualquier temporada activa existente. Si hay temporadas
 inactivas pero ninguna activa, exige activar una explícitamente.
 
-Carga el español y el inglés versionado de las 24 misiones de carreras y 12 de
-`pvp-missions.json`: cuatro de bajas FPS, cuatro de derribos y cuatro de duelos.
+Carga el español y el inglés versionado de las 24 misiones de carreras, las 12
+de `pvp-missions.json` —cuatro de bajas FPS, cuatro de derribos y cuatro de
+duelos— y la misión introductoria `intro-missions.json`.
 El inglés es un borrador sin aprobación semántica; no desplegar en staging/producción.
 Todas las de PvP exigen PU/LIVE y excluyen
 PTU, EPTU y Arena Commander; las carreras conservan sus reglas de Arena Commander.
-Cada catálogo se aplica en su propia transacción (36 misiones juntas superarían
+Cada catálogo se aplica en su propia transacción (37 misiones juntas superarían
 el límite de 100 operaciones). Si falla el segundo, el primero puede estar aplicado;
 se puede repetir el comando con seguridad. Se verifican definiciones, versiones,
 ofertas y verificación del estado escrito.
@@ -125,7 +126,8 @@ comando `--apply` actualiza las filas de oferta de forma transaccional y es la
 ## Pipeline y permisos
 
 Después de `sam deploy` (incluso sin cambios de infraestructura), CI/CD ejecuta
-el seed en `hbk-missions-stg` para staging y `hbk-missions-prod` para main. También
+el seed del catálogo de carreras y el del introductorio en `hbk-missions-stg`
+para staging y `hbk-missions-prod` para main. También
 se ejecuta en los despliegues manuales. Pull requests solo validan y prueban.
 Un fallo del seed marca el despliegue como fallido, aunque SAM ya haya desplegado.
 El resultado aparece en el resumen de GitHub Actions.
@@ -174,3 +176,28 @@ python3 -B scripts/seed_missions.py --catalog seeds/competitive-missions.json \
 
 El selector `staging` solo habilita el renderizado/carga local mediante el
 catálogo explícito; nunca entra en el seed predeterminado ni se despliega.
+
+## Catálogo introductorio
+
+`intro-missions.json` contiene una sola misión SOLO PVP_FPS,
+`intro-first-contact` ("Primera sangre" / "First Blood"): una baja
+verificada contra otro jugador en el universo persistente PU/LIVE, con un
+único objetivo de `UnitLimit: 1` y recompensas bajas (20 méritos por unidad
+más 10 de finalización). Está habilitada para `staging` y `production`; los
+textos en español e inglés fueron aprobados para ambos ambientes el
+2026-12-02. La consume el tutorial interactivo de la web (CHG-202), que
+localiza la oferta por `DefinitionCode`.
+
+El pipeline de despliegue sincroniza el intro junto al catálogo de carreras
+en cada deploy de staging y producción. Para aplicarlo manualmente entre
+despliegues o tras activar una temporada nueva:
+
+```sh
+python3 -B scripts/seed_missions.py --catalog seeds/intro-missions.json \
+  --environment staging --table hbk-missions-stg --region us-east-2 \
+  --apply --confirm-remote
+```
+
+Sin temporada activa solo actualiza definiciones (`--require-active-season`
+lo convierte en error). Hasta aplicarlo, el tutorial usa la primera oferta
+del tablero como alternativa.

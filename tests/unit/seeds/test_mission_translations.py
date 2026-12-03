@@ -11,9 +11,10 @@ from translation_fixture import (
 
 
 class TranslatedCatalogTest(unittest.TestCase):
-    def test_all_36_source_versions_have_complete_english_without_economic_changes(self):
+    def test_all_published_source_versions_have_complete_english_without_economic_changes(self):
         # Arrange
-        catalogs = (("racing-missions.json", 24), ("pvp-missions.json", 12))
+        catalogs = (("racing-missions.json", 24), ("pvp-missions.json", 12),
+                    ("intro-missions.json", 1))
 
         for filename, count in catalogs:
             with self.subTest(catalog=filename):

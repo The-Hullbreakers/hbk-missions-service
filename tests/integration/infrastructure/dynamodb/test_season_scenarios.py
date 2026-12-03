@@ -42,7 +42,7 @@ class LocalScenarioTest(unittest.TestCase):
         self.assertEqual(before, {name: original.partition(name) for name in partitions})
         preview = AWS(output["table"], "us-east-1", ENDPOINT)
         self.assertEqual(len(preview.partition("SEASON")), 1)
-        self.assertEqual(len(preview.partition("OFFER")), 36)
+        self.assertEqual(len(preview.partition("OFFER")), 37)
         self.assertFalse(preview.partition("MERIT_CREDIT"))
 
     def test_remote_endpoint_is_rejected_without_contact(self):

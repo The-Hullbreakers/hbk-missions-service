@@ -34,7 +34,7 @@ def main(argv=None):
     os.environ.pop("AWS_SESSION_TOKEN", None)
     os.environ.pop("AWS_PROFILE", None)
     definitions = []
-    for name in ("racing-missions.json", "pvp-missions.json"):
+    for name in ("racing-missions.json", "pvp-missions.json", "intro-missions.json"):
         definitions.extend(translated_definitions(load_catalog(ROOT / "seeds" / name),
                                                   "staging", ROOT / "seeds/translations"))
     user_ids = active_users(AWS("hbk-users", "us-east-1", args.endpoint_url)) if args.scenario == "mid-season" else []

@@ -239,6 +239,12 @@ jobs:
           python3 scripts/seed_missions.py --environment staging \
             --table hbk-missions-stg --region us-east-2 --apply --confirm-remote | tee seed-result.json
           cat seed-result.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Synchronize introductory mission
+        shell: bash
+        run: |
+          python3 scripts/seed_missions.py --catalog seeds/intro-missions.json --environment staging \
+            --table hbk-missions-stg --region us-east-2 --apply --confirm-remote | tee -a seed-result.json
+          cat seed-result.json >> "$GITHUB_STEP_SUMMARY"
 
   deploy-production:
     name: Deploy to production
@@ -304,4 +310,10 @@ jobs:
         run: |
           python3 scripts/seed_missions.py --environment production \
             --table hbk-missions-prod --region us-east-2 --apply --confirm-remote | tee seed-result.json
+          cat seed-result.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Synchronize introductory mission
+        shell: bash
+        run: |
+          python3 scripts/seed_missions.py --catalog seeds/intro-missions.json --environment production \
+            --table hbk-missions-prod --region us-east-2 --apply --confirm-remote | tee -a seed-result.json
           cat seed-result.json >> "$GITHUB_STEP_SUMMARY"

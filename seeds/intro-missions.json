@@ -1,0 +1,35 @@
+{
+  "environments": [
+    "staging",
+    "production"
+  ],
+  "missions": [
+    {
+      "DefinitionCode": "intro-first-contact",
+      "Title": "Primera sangre",
+      "Description": "Consigue tu primera baja contra otro jugador en el universo persistente.",
+      "Category": "PVP_FPS",
+      "Mode": "SOLO",
+      "CompletionReward": 10,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "primera-baja-verificada",
+          "Name": "Primera baja verificada",
+          "Description": "Tu primera baja de otro jugador, verificada en video.",
+          "Category": "PVP_FPS",
+          "MeritPerUnit": 20,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en el universo persistente PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuenta una baja obtenida después de aceptar el contrato y durante la temporada activa.",
+        "El video debe ser continuo, mostrar tu identidad y la versión LIVE, sin cortes dentro del combate.",
+        "Muerte confirmada e identificada en el video; una baja de uno mismo o de un aliado no cuenta."
+      ]
+    }
+  ]
+}

@@ -19,6 +19,7 @@
 
 | Change | Canonical action | Risk | Archived |
 | --- | --- | --- | --- |
+| [CHG-0071-intro-mission-seed](./changes/archive/2026/CHG-0071-intro-mission-seed/change.md) | No canonical change — catalog seed data for `mission-board` | L1 | 2026-12-02 |
 | [CHG-0070-ranked-messages](./changes/archive/2026/CHG-0070-ranked-messages/change.md) | Modify `seasonal-category-competition` | L3 | 2026-12-02 |
 | [CHG-0069-seed-cli-endpoint-guard](./changes/archive/2026/CHG-0069-seed-cli-endpoint-guard/change.md) | No canonical change — remote endpoint guard for the seed CLI tooling | L2 | 2026-11-30 |
 | [CHG-0068-backfill-catalog-ci-hardening](./changes/archive/2026/CHG-0068-backfill-catalog-ci-hardening/change.md) | No canonical change — tooling/CI hardening for `mission-board` | L2 | 2026-11-30 |
