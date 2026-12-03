@@ -2,11 +2,9 @@ package dynamodb
 
 import (
 	"context"
-	"fmt"
 	"strconv"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
-	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
 
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
@@ -47,21 +45,14 @@ func (s *ContractStore) SaveApproved(contract *domain.MissionContract, credits [
 		}})
 	}
 
-	if len(credits) > 0 {
-		err := s.saveCreditBearing(ctx, contract.SeasonID, items)
-		if dup := duplicateOnConditionalFail(err, creditStart+1, len(items)+1); dup != nil {
-			return dup
-		}
-		return err
-	}
-	_, err := s.client.Client().TransactWriteItems(ctx, &dynamodb.TransactWriteItemsInput{TransactItems: items})
-	if dup := duplicateOnConditionalFail(err, creditStart, len(items)); dup != nil {
+	// Even a verdict that materializes zero new credits can complete the
+	// contract, and completed-contract count is a standing tie-break input.
+	// Approval therefore always carries the season adjudication fence.
+	err := s.saveCreditBearing(ctx, contract.SeasonID, items)
+	if dup := duplicateOnConditionalFail(err, creditStart+1, len(items)+1); dup != nil {
 		return dup
 	}
-	if err != nil {
-		return fmt.Errorf("failed to commit approval: %w", err)
-	}
-	return nil
+	return err
 }
 
 // rosterReleaseTx removes the contract id from each roster member's active set;

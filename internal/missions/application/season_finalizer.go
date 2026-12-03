@@ -8,16 +8,20 @@ import "github.com/hbk/hbk-missions-service/internal/missions/domain"
 // manifest transaction that transitions FREEZING to FINALIZED. Practice
 // seasons run the same pipeline with zero facts.
 type SeasonFinalizer struct {
-	seasons   SeasonReader
-	locks     AdjudicationLock
-	snapshots AdjudicationSnapshotReader
-	rosters   CreditedRosterReader
-	stager    PlacementFactStager
-	verifier  StagedFactVerifier
-	committer FinalizationCommitter
+	seasons        SeasonReader
+	locks          AdjudicationLock
+	snapshots      AdjudicationSnapshotReader
+	rosters        CreditedRosterReader
+	stager         PlacementFactStager
+	verifier       StagedFactVerifier
+	committer      FinalizationCommitter
+	recapCredits   OverallCreditsReader
+	recapStager    SeasonRecapStager
+	recapCommitter SeasonRecapCommitter
 }
 
 // NewSeasonFinalizer creates the use case with its seven outgoing ports.
+// WithSeasonRecap optionally wires three more for the recap pipeline.
 func NewSeasonFinalizer(seasons SeasonReader, locks AdjudicationLock, snapshots AdjudicationSnapshotReader, rosters CreditedRosterReader, stager PlacementFactStager, verifier StagedFactVerifier, committer FinalizationCommitter) *SeasonFinalizer {
 	return &SeasonFinalizer{
 		seasons:   seasons,
@@ -28,6 +32,22 @@ func NewSeasonFinalizer(seasons SeasonReader, locks AdjudicationLock, snapshots 
 		verifier:  verifier,
 		committer: committer,
 	}
+}
+
+// WithSeasonRecap wires the optional recap pipeline: official seasons then
+// stage the overall INDIVIDUAL projection and commit it with the recap
+// marker inside the same guarded transaction. Unofficial seasons and
+// unwired finalizers keep the existing commit path.
+func (f *SeasonFinalizer) WithSeasonRecap(credits OverallCreditsReader, stager SeasonRecapStager, committer SeasonRecapCommitter) *SeasonFinalizer {
+	f.recapCredits = credits
+	f.recapStager = stager
+	f.recapCommitter = committer
+	return f
+}
+
+// recapEnabled reports whether all recap dependencies are wired.
+func (f *SeasonFinalizer) recapEnabled() bool {
+	return f.recapCredits != nil && f.recapStager != nil && f.recapCommitter != nil
 }
 
 // Handle finalizes a FREEZING season and returns the FINALIZED season only
@@ -59,7 +79,29 @@ func (f *SeasonFinalizer) Handle(seasonID string) (domain.Season, error) {
 	if err := f.verifier.Verify(attempt, facts); err != nil {
 		return domain.Season{}, err
 	}
+	if season.Official && f.recapEnabled() {
+		return f.commitWithRecap(season, attempt, facts, finalized)
+	}
 	if err := f.committer.Commit(season, attempt, facts); err != nil {
+		return domain.Season{}, err
+	}
+	return finalized, nil
+}
+
+// commitWithRecap reads the same overall credit projection as the public
+// standings query, stages the immutable per-player recap rows under the
+// locked attempt, then commits finalization with the published recap
+// marker — all before the guarded transaction runs.
+func (f *SeasonFinalizer) commitWithRecap(season domain.Season, attempt domain.AdjudicationAttempt, facts []domain.PlacementFact, finalized domain.Season) (domain.Season, error) {
+	credits, completed, err := f.recapCredits.ListOverallCredits(season.SeasonID)
+	if err != nil {
+		return domain.Season{}, err
+	}
+	standings := domain.ProjectOverallStandings(credits, completed, season.SeasonID)
+	if err := f.recapStager.StageRecap(attempt, standings); err != nil {
+		return domain.Season{}, err
+	}
+	if err := f.recapCommitter.CommitWithRecap(season, attempt, facts); err != nil {
 		return domain.Season{}, err
 	}
 	return finalized, nil

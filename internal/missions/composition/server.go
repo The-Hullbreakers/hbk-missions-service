@@ -73,7 +73,12 @@ func NewServer(cfg Config) (http.Handler, error) {
 	factStager := missiondynamo.NewPlacementFactStager(cfg.DynamoDB, cfg.TableName)
 	factVerifier := missiondynamo.NewStagedFactVerifier(cfg.DynamoDB, cfg.TableName)
 	committer := missiondynamo.NewFinalizationCommitter(cfg.DynamoDB, cfg.TableName)
-	finalizeApp := application.NewSeasonFinalizer(seasonStore, adjudicationLock, snapshotReader, creditedRosters, factStager, factVerifier, committer)
+	recapStager := missiondynamo.NewSeasonRecapStager(cfg.DynamoDB, cfg.TableName)
+	finalizeApp := application.NewSeasonFinalizer(seasonStore, adjudicationLock, snapshotReader, creditedRosters, factStager, factVerifier, committer).
+		WithSeasonRecap(overallCredits, recapStager, committer)
+	rankedMessages := missiondynamo.NewRankedMessageStore(cfg.DynamoDB, cfg.TableName)
+	getRankedApp := application.NewGetRankedMessagesHandler(rankedMessages)
+	ackRankedApp := application.NewAcknowledgeRankedMessageHandler(rankedMessages, rankedMessages)
 	createDefinitionApp := application.NewCreateMissionDefinitionHandler(definitionStore)
 	publishDefinitionApp := application.NewPublishMissionDefinitionHandler(definitionStore, definitionStore)
 	listDefinitionsApp := application.NewListDefinitionsHandler(definitionStore)
@@ -139,6 +144,8 @@ func NewServer(cfg Config) (http.Handler, error) {
 	mux.Handle("GET /api/v1/missions/seasons/{season_id}/statistics", auth.Authenticate(missionhttp.SeasonStatisticsHandler(statisticsApp)))
 	mux.Handle("POST /api/v1/missions/seasons/{id}/freeze", auth.Authenticate(adminOnly(missionhttp.FreezeSeasonHandler(freezeApp))))
 	mux.Handle("POST /api/v1/missions/seasons/{id}/finalize", auth.Authenticate(adminOnly(missionhttp.FinalizeSeasonHandler(finalizeApp))))
+	mux.Handle("GET /api/v1/missions/ranked-messages", auth.Authenticate(missionhttp.RankedMessagesHandler(getRankedApp)))
+	mux.Handle("PUT /api/v1/missions/ranked-messages/{message_id}/acknowledgement", auth.Authenticate(missionhttp.AcknowledgeRankedMessageHandler(ackRankedApp)))
 
 	return mux, nil
 }

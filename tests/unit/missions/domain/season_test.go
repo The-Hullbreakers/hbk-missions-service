@@ -3,6 +3,7 @@ package domain_test
 import (
 	"errors"
 	"testing"
+	"time"
 
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
 )
@@ -84,6 +85,33 @@ func TestNewActiveSeason_AcceptsValid(t *testing.T) {
 
 func TestNewActiveSeason_RejectsEmpty(t *testing.T) {
 	_, err := domain.NewActiveSeason("", true)
+	if !errors.Is(err, domain.ErrSeasonInvalid) {
+		t.Fatalf("expected ErrSeasonInvalid, got %v", err)
+	}
+}
+
+func TestNewActiveSeason_RejectsUnsafeIDs(t *testing.T) {
+	for _, id := range []string{
+		"season q4", "season:q4", "season#q4", "season_q4",
+		"-season", "season-", "season..q4", "séason",
+	} {
+		_, err := domain.NewActiveSeason(id, true)
+		if !errors.Is(err, domain.ErrSeasonInvalid) {
+			t.Fatalf("expected ErrSeasonInvalid for %q, got %v", id, err)
+		}
+	}
+}
+
+func TestNewActiveSeason_AcceptsBoundaryIDs(t *testing.T) {
+	for _, id := range []string{"a", "S-3", "season-2026-q4", "0-9-x"} {
+		if _, err := domain.NewActiveSeason(id, true); err != nil {
+			t.Fatalf("expected %q to be valid, got %v", id, err)
+		}
+	}
+}
+
+func TestNewScheduledSeason_RejectsUnsafePrefix(t *testing.T) {
+	_, err := domain.NewScheduledSeason("bad#prefix", 1, time.Now(), 4, 1, true)
 	if !errors.Is(err, domain.ErrSeasonInvalid) {
 		t.Fatalf("expected ErrSeasonInvalid, got %v", err)
 	}

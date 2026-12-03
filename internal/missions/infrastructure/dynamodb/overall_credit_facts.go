@@ -3,7 +3,9 @@ package dynamodb
 import (
 	"context"
 	"fmt"
+	"sort"
 	"strconv"
+	"time"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
@@ -72,27 +74,71 @@ func (s *OverallCreditsStore) ListOverallCredits(seasonID string) ([]domain.Meri
 		}
 		startKey = page.LastEvaluatedKey
 	}
-	completed := make(map[string]bool)
+	completed, err := s.loadCompletedContracts(ctx, credits)
+	if err != nil {
+		return nil, nil, err
+	}
+	return credits, completed, nil
+}
+
+// loadCompletedContracts reads terminal contract state in deterministic
+// 100-key batches instead of one round trip per credited contract. Retry of
+// unprocessed keys is bounded; a partial batch is never treated as complete.
+func (s *OverallCreditsStore) loadCompletedContracts(ctx context.Context, credits []domain.MeritCredit) (map[string]bool, error) {
 	seen := make(map[string]struct{})
+	ids := make([]string, 0, len(credits))
 	for _, credit := range credits {
 		if _, ok := seen[credit.ContractID]; ok {
 			continue
 		}
 		seen[credit.ContractID] = struct{}{}
-		result, err := s.client.Client().GetItem(ctx, &dynamodb.GetItemInput{
-			TableName: aws.String(s.tableName),
-			Key: map[string]types.AttributeValue{
-				"PK": &types.AttributeValueMemberS{Value: "CONTRACT"},
-				"SK": &types.AttributeValueMemberS{Value: credit.ContractID},
-			},
-			ConsistentRead: aws.Bool(true),
-		})
-		if err != nil {
-			return nil, nil, fmt.Errorf("failed to read overall contract state: %w", err)
+		ids = append(ids, credit.ContractID)
+	}
+	sort.Strings(ids)
+	completed := make(map[string]bool)
+	for start := 0; start < len(ids); start += 100 {
+		end := start + 100
+		if end > len(ids) {
+			end = len(ids)
 		}
-		if result.Item != nil && domain.ContractState(getString(result.Item, "State")) == domain.ContractCompleted {
-			completed[credit.ContractID] = true
+		keys := make([]map[string]types.AttributeValue, 0, end-start)
+		for _, id := range ids[start:end] {
+			keys = append(keys, map[string]types.AttributeValue{
+				"PK": &types.AttributeValueMemberS{Value: "CONTRACT"},
+				"SK": &types.AttributeValueMemberS{Value: id},
+			})
+		}
+		for retry := 0; len(keys) > 0; retry++ {
+			if retry == 5 {
+				return nil, fmt.Errorf("failed to read overall contract states: unprocessed keys remain")
+			}
+			if retry > 0 {
+				timer := time.NewTimer(time.Duration(retry) * 20 * time.Millisecond)
+				select {
+				case <-ctx.Done():
+					timer.Stop()
+					return nil, fmt.Errorf("failed to read overall contract states: %w", ctx.Err())
+				case <-timer.C:
+				}
+			}
+			result, err := s.client.Client().BatchGetItem(ctx, &dynamodb.BatchGetItemInput{
+				RequestItems: map[string]types.KeysAndAttributes{
+					s.tableName: {
+						Keys:           keys,
+						ConsistentRead: aws.Bool(true),
+					},
+				},
+			})
+			if err != nil {
+				return nil, fmt.Errorf("failed to read overall contract states: %w", err)
+			}
+			for _, item := range result.Responses[s.tableName] {
+				if domain.ContractState(getString(item, "State")) == domain.ContractCompleted {
+					completed[getString(item, "SK")] = true
+				}
+			}
+			keys = result.UnprocessedKeys[s.tableName].Keys
 		}
 	}
-	return credits, completed, nil
+	return completed, nil
 }

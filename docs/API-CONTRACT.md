@@ -262,6 +262,45 @@ Response:
 
 The response includes rank, merits and public tie-break facts; it never includes private evidence, contract identifiers or unit identifiers.
 
+### Ranked Messages
+
+```text
+GET /api/v1/missions/ranked-messages
+PUT /api/v1/missions/ranked-messages/{message_id}/acknowledgement
+```
+
+Both routes require the authenticated session; the caller identity always
+comes from the session, never from the request.
+
+`GET /api/v1/missions/ranked-messages` returns the caller's pending ranked
+messages as `200 {"messages":[...]}`. At most one `season_recap` entry
+appears — the latest published official season recap holding the caller's
+own placement — followed by the constant `ranked-intro.v1` intro while it
+remains unacknowledged. `messages` is `[]`, never `null`, when nothing is
+pending. Responses carry `Cache-Control: private, no-store`.
+
+```json
+{
+  "messages": [
+    {"id": "season-recap:season-2026-q4", "kind": "season_recap",
+     "season_id": "season-2026-q4", "rank": 3, "merits": 120, "participants": 48},
+    {"id": "ranked-intro.v1", "kind": "intro"}
+  ]
+}
+```
+
+Only the newest published recap is considered; an unranked, acknowledged,
+or empty latest recap never falls back to an older one. Practice seasons
+and seasons finalized before recap publication produce no `season_recap`
+entry.
+
+`PUT .../acknowledgement` has no body. `204` acknowledges the intro or a
+`season-recap:<season-id>` whose published recap still holds the caller's
+own placement — including older published recaps and repeated
+acknowledgements. `404` with `RANKED_MESSAGE_NOT_FOUND` covers malformed,
+unknown, never-published, or non-eligible IDs; ineligible IDs write no
+receipt. Missing credentials return `401 Unauthorized`.
+
 ## Administration
 
 ```text
@@ -345,4 +384,4 @@ Administration notes:
 
 ## Error Vocabulary
 
-`OFFER_NOT_AVAILABLE`, `NOT_ELIGIBLE`, `MISSION_DEFINITION_ALREADY_ACTIVE`, `ACTIVE_MISSION_LIMIT_REACHED`, `ROSTER_INVALID`, `CONTRACT_STATE_INVALID`, `CONFIRMATION_DUPLICATE`, `EVIDENCE_REJECTED`, `EVIDENCE_MEDIA_INVALID`, `SEASON_NOT_ACTIVE`, `SEASON_MISMATCH`, `NO_ACTIVE_SEASON`, `SEASON_ALREADY_EXISTS`, `ACTIVE_SEASON_EXISTS`, `TEAM_ID_REQUIRED`, `TEAM_NOT_ALLOWED`, `NOT_TEAM_MEMBER`, `TEAMMATE_NOT_MEMBER`, `TEAMMATE_LIMIT_REACHED`, `INVALID_QUERY_PARAMETER`, `SEASON_STATE_INVALID`, `SEASON_NOT_FOUND`, `DISPUTES_PENDING`.
+`OFFER_NOT_AVAILABLE`, `NOT_ELIGIBLE`, `MISSION_DEFINITION_ALREADY_ACTIVE`, `ACTIVE_MISSION_LIMIT_REACHED`, `ROSTER_INVALID`, `CONTRACT_STATE_INVALID`, `CONFIRMATION_DUPLICATE`, `EVIDENCE_REJECTED`, `EVIDENCE_MEDIA_INVALID`, `SEASON_NOT_ACTIVE`, `SEASON_MISMATCH`, `NO_ACTIVE_SEASON`, `SEASON_ALREADY_EXISTS`, `ACTIVE_SEASON_EXISTS`, `TEAM_ID_REQUIRED`, `TEAM_NOT_ALLOWED`, `NOT_TEAM_MEMBER`, `TEAMMATE_NOT_MEMBER`, `TEAMMATE_LIMIT_REACHED`, `INVALID_QUERY_PARAMETER`, `SEASON_STATE_INVALID`, `SEASON_NOT_FOUND`, `DISPUTES_PENDING`, `RANKED_MESSAGE_NOT_FOUND`.

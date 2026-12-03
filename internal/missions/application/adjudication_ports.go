@@ -69,6 +69,23 @@ type FinalizationCommitter interface {
 	Commit(season domain.Season, attempt domain.AdjudicationAttempt, facts []domain.PlacementFact) error
 }
 
+// SeasonRecapStager stages the immutable per-player recap rows for the
+// overall INDIVIDUAL projection under the locked attempt. Rows use
+// conditional puts: identical replays are no-ops, divergent content under
+// a staged identity is a conflict that refuses the commit. Staged rows
+// are invisible until the recap commit publishes the by-season marker.
+type SeasonRecapStager interface {
+	StageRecap(attempt domain.AdjudicationAttempt, standings []domain.Standing) error
+}
+
+// SeasonRecapCommitter commits finalization together with the published
+// recap: the same constant-size guarded transaction extended by the
+// by-season ready marker and the newest-order index row. No per-player
+// rows enter the transaction.
+type SeasonRecapCommitter interface {
+	CommitWithRecap(season domain.Season, attempt domain.AdjudicationAttempt, facts []domain.PlacementFact) error
+}
+
 // LockedSeason reports one season still holding an adjudication lock, with
 // the persisted attempt identity and cutoff minted at lock acquisition.
 type LockedSeason struct {

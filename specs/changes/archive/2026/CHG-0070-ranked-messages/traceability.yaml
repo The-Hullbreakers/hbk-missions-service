@@ -1,0 +1,49 @@
+change_id: CHG-0070-ranked-messages
+change_title: Publish season recaps as ranked messages
+user_stories:
+  - user_story_id: US-0070-001
+    user_story_title: See my season result
+    requirements:
+      - requirement_id: REQ-0070-001
+        requirement_title: Publish the latest official season recap
+        scenarios:
+          - scenario_id: SCN-0070-001
+            scenario_title: Fresh member sees only the intro
+          - scenario_id: SCN-0070-002
+            scenario_title: Ranked member sees recap then intro
+          - scenario_id: SCN-0070-003
+            scenario_title: Latest recap suppresses older results
+          - scenario_id: SCN-0070-004
+            scenario_title: Practice and legacy seasons stay silent
+        tasks: [T-0070-002, T-0070-003, T-0070-004, T-0070-005, T-0070-006, T-0070-007]
+        tests: [TEST-0070-001, TEST-0070-003, TEST-0070-004, TEST-0070-005]
+        production: [internal/missions/application/ranked_messages.go, internal/missions/application/get_ranked_messages.go, internal/missions/application/acknowledge_ranked_message.go, internal/missions/application/adjudication_ports.go, internal/missions/application/season_finalizer.go, internal/missions/infrastructure/dynamodb/season_recap_stager.go, internal/missions/infrastructure/dynamodb/ranked_message_store.go, internal/missions/infrastructure/dynamodb/season_store_manifest_commit.go, internal/missions/interface/http/ranked_messages.go, internal/missions/composition/server.go, template.yaml]
+      - requirement_id: REQ-0070-002
+        requirement_title: Acknowledge a ranked message for the caller only
+        scenarios:
+          - scenario_id: SCN-0070-005
+            scenario_title: Acknowledge removes the pending message
+          - scenario_id: SCN-0070-006
+            scenario_title: Acknowledge an older recap after a successor
+          - scenario_id: SCN-0070-007
+            scenario_title: Reject unknown and foreign acknowledgements
+          - scenario_id: SCN-0070-008
+            scenario_title: Missing session fails closed
+        tasks: [T-0070-002, T-0070-003, T-0070-004, T-0070-005, T-0070-006, T-0070-007]
+        tests: [TEST-0070-001, TEST-0070-003, TEST-0070-004, TEST-0070-005]
+        production: [internal/missions/application/ranked_messages.go, internal/missions/application/acknowledge_ranked_message.go, internal/missions/infrastructure/dynamodb/ranked_message_store.go, internal/missions/infrastructure/dynamodb/ranked_message_receipt.go, internal/missions/interface/http/ranked_messages.go, internal/missions/composition/server.go, template.yaml]
+test_titles:
+  TEST-0070-001: Return pending ranked messages and acknowledge eligibility from the Application layer
+  TEST-0070-002: Stage and commit the season recap inside finalization only for official wired seasons
+  TEST-0070-003: Persist recap rows, markers, order index, and receipts on DynamoDB Local
+  TEST-0070-004: Enforce the authenticated ranked-messages REST contract
+  TEST-0070-005: Publish and acknowledge a recap through the real composition boundary
+task_titles:
+  T-0070-001: Specify ranked messages and recap publication
+  T-0070-002: Prove Application behavior fails without ranked messages
+  T-0070-003: Prove and implement minimal Domain sentinel
+  T-0070-004: Complete Application query and finalizer recap wiring
+  T-0070-005: Prove Infrastructure staging/commit/read on DynamoDB Local
+  T-0070-006: Wire additive routes and adapters
+  T-0070-007: Verify critical journey and quality
+  T-0070-008: Consolidated approved owner
