@@ -182,9 +182,10 @@ catálogo explícito; nunca entra en el seed predeterminado ni se despliega.
 `intro-first-contact` ("Primera sangre" / "First Blood"): una baja
 verificada contra otro jugador en el universo persistente PU/LIVE, con un
 único objetivo de `UnitLimit: 1` y recompensas bajas (20 méritos por unidad
-más 10 de finalización). Está habilitada para `staging` y `production` y la
-consume el tutorial interactivo de la web (CHG-202), que localiza la oferta
-por `DefinitionCode`.
+más 10 de finalización). Está habilitada para `staging` y `production`; los
+textos en español e inglés fueron aprobados para ambos ambientes el
+2026-12-02. La consume el tutorial interactivo de la web (CHG-202), que
+localiza la oferta por `DefinitionCode`.
 
 El pipeline de despliegue solo sincroniza el catálogo de carreras; el
 intro se aplica manualmente por temporada en cada ambiente:
