@@ -89,6 +89,13 @@ grep -q 'AWS::ApiGatewayV2::Route' "$TEMPLATE" || fail "template missing ApiGate
 sed -n '/^  MissionsCurrentSeasonRoute:$/,+4p' "$TEMPLATE" |
   grep -Fxq '      RouteKey: GET /api/v1/missions/seasons/current' || fail 'template missing current-season GET route'
 
+# TEST-STG-MY-STANDING-ROUTE-001: Gateway exposes the authenticated caller-standing route.
+my_standing_route=$(sed -n '/^  MissionsMyStandingRoute:$/,+4p' "$TEMPLATE")
+grep -Fxq '    Type: AWS::ApiGatewayV2::Route' <<< "$my_standing_route" &&
+  grep -Fxq '      <<: *RouteProps' <<< "$my_standing_route" &&
+  grep -Fxq '      RouteKey: GET /api/v1/missions/seasons/{season_id}/leaderboards/{category}/me' <<< "$my_standing_route" ||
+  fail 'template missing my-standing GET route or shared integration'
+
 # TEST-STG-SEASON-STATISTICS-ROUTE-001: Gateway exposes the authenticated season statistics route.
 statistics_route=$(sed -n '/^  MissionsSeasonStatisticsRoute:$/,+4p' "$TEMPLATE")
 grep -Fxq '    Type: AWS::ApiGatewayV2::Route' <<< "$statistics_route" &&
