@@ -31,6 +31,7 @@ func NewServer(cfg Config) (http.Handler, error) {
 	meritStore := missiondynamo.NewMeritLedgerStore(cfg.DynamoDB, cfg.TableName)
 	overallCredits := missiondynamo.NewOverallCreditsReader(cfg.DynamoDB, cfg.TableName)
 	overallStandingsApp := application.NewGetOverallStandingsHandler(seasonStore, overallCredits)
+	recipientStandingApp := application.NewGetRecipientStandingHandler(seasonStore, overallCredits, meritStore)
 
 	policyStore := missiondynamo.NewPolicyStore(cfg.DynamoDB, cfg.TableName)
 
@@ -140,6 +141,7 @@ func NewServer(cfg Config) (http.Handler, error) {
 	mux.Handle("GET /api/v1/missions/seasons/{season_id}/leaderboards/{category}", auth.Authenticate(missionhttp.LeaderboardHandler(listLeaderboardApp)))
 	mux.Handle("GET /api/v1/missions/seasons/{season_id}/leaderboards/{category}/me", auth.Authenticate(missionhttp.GetMyStandingHandler(myStandingApp)))
 	mux.Handle("GET /api/v1/missions/seasons/{season_id}/standings/overall", auth.Authenticate(missionhttp.OverallStandingsHandler(overallStandingsApp)))
+	mux.Handle("GET /api/v1/missions/seasons/{season_id}/standings/recipients/{recipient_id}", auth.Authenticate(missionhttp.RecipientStandingHandler(recipientStandingApp)))
 	mux.Handle("GET /api/v1/missions/seasons/{season_id}/standings/history", auth.Authenticate(missionhttp.StandingsHistoryHandler(historyApp)))
 	mux.Handle("GET /api/v1/missions/seasons/{season_id}/statistics", auth.Authenticate(missionhttp.SeasonStatisticsHandler(statisticsApp)))
 	mux.Handle("POST /api/v1/missions/seasons/{id}/freeze", auth.Authenticate(adminOnly(missionhttp.FreezeSeasonHandler(freezeApp))))
