@@ -31,11 +31,15 @@ def main(argv=None):
                         help="destination table; default hbk-missions-preview-<scenario> on loopback")
     parser.add_argument("--users-table", default="hbk-users",
                         help="table read for the mid-season roster (default hbk-users)")
+    parser.add_argument("--users-remote", action="store_true",
+                        help="read --users-table from ambient AWS instead of the destination endpoint")
+    parser.add_argument("--users-region",
+                        help="region for --users-table; default: --region")
     parser.add_argument("--region", default="us-east-1")
     parser.add_argument("--endpoint-url",
                         help="DynamoDB endpoint; omit with --table to use ambient AWS")
     parser.add_argument("--users",
-                        help="comma-separated user ids forming the roster; "
+                        help="comma-separated active usernames forming the roster; "
                              "default: every active member of --users-table")
     parser.add_argument("--apply", action="store_true",
                         help="Delete stale preview-owned rows, insert missing rows and "
@@ -54,13 +58,16 @@ def main(argv=None):
     if table is None:
         parser.error("Only fixed preview tables on HTTP loopback, or an explicit "
                      "--table destination, are allowed")
+    users_endpoint = None if args.users_remote else endpoint
+    users_region = args.users_region or args.region
+    users_env = dict(os.environ) if users_endpoint is None else None
     if not remote:
         os.environ.update(AWS_ACCESS_KEY_ID="test", AWS_SECRET_ACCESS_KEY="test",
                           AWS_EC2_METADATA_DISABLED="true", AWS_DEFAULT_REGION="us-east-1")
         os.environ.pop("AWS_SESSION_TOKEN", None)
         os.environ.pop("AWS_PROFILE", None)
 
-    users_aws = AWS(args.users_table, args.region, endpoint)
+    users_aws = AWS(args.users_table, users_region, users_endpoint, env=users_env)
 
     def roster():
         if args.scenario != "mid-season":
@@ -70,7 +77,7 @@ def main(argv=None):
             return actives
         wanted = sorted({user.strip() for user in args.users.split(",") if user.strip()})
         if not set(wanted).issubset(actives):
-            raise ValueError("--users contains ids that are not active in the users table")
+            raise ValueError("--users contains usernames that are not active in the users table")
         return wanted
 
     definitions = catalog_definitions(ROOT)
