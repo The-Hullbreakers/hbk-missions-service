@@ -1,13 +1,16 @@
 """In-memory DynamoDB transport contract for local-only scenario loads."""
 
+import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
-from season_scenario_local import (ATTRIBUTES, INDEXES, KEYS, create_preview_table,
+from season_scenario_local import (ATTRIBUTES, INDEXES, KEYS, active_users, create_preview_table,
                                    delete_rows, insert_missing, scan_rows, table_exists)
+from seed_aws import AWS as SeedAWS
 from seed_values import av, item, key
 from season_scenario_calendar import CalendarUpdate
 
@@ -48,6 +51,41 @@ class ScenarioTransportTest(unittest.TestCase):
         # Assert
         self.assertEqual(rows, [first, second])
         self.assertEqual(aws.calls[1][1]["ExclusiveStartKey"], {"PK": first["PK"], "SK": first["SK"]})
+
+    def test_active_users_returns_real_handler_names_not_internal_ids(self):
+        # Arrange: active user metadata keyed by immutable internal ids
+        rows = [
+            {**key("USER#019e22cf-5e57-76ba-9447-c3d68079e717",
+                   "METADATA#019e22cf-5e57-76ba-9447-c3d68079e717"),
+             "Status": av("active"), "HandlerName": av("xChiro")},
+            {**key("USER#01a00685-f97a-75f3-a8da-717758a7036b",
+                   "METADATA#01a00685-f97a-75f3-a8da-717758a7036b"),
+             "Status": av("active"), "HandlerName": av("Sabu97")},
+            {**key("USER#missing", "METADATA#missing"), "Status": av("active")},
+        ]
+        aws = LocalAWSFake([{"Items": rows}])
+        # Act
+        users = active_users(aws)
+        # Assert
+        self.assertEqual(users, ["Sabu97", "xChiro"])
+        self.assertEqual(aws.calls[0][1]["ExpressionAttributeNames"]["#handler"], "HandlerName")
+        self.assertIn("#handler", aws.calls[0][1]["ProjectionExpression"])
+        self.assertNotIn("019e22cf", "".join(users))
+
+    def test_aws_transport_uses_credentials_captured_for_a_remote_users_table(self):
+        # Arrange: ambient remote credentials captured before loopback dummy credentials are installed
+        captured = {"AWS_ACCESS_KEY_ID": "remote-key", "AWS_SECRET_ACCESS_KEY": "remote-secret"}
+        aws = SeedAWS("hbk-users-staging", "us-east-2", env=captured)
+        completed = mock.Mock(returncode=0, stdout="{}", stderr="")
+        # Act
+        with mock.patch.dict(os.environ, {"AWS_ACCESS_KEY_ID": "test",
+                                          "AWS_SECRET_ACCESS_KEY": "test"}), \
+                mock.patch("seed_aws.subprocess.run", return_value=completed) as run:
+            aws.call("list-tables", {"Limit": 1})
+        # Assert
+        environment = run.call_args.kwargs["env"]
+        self.assertEqual(environment["AWS_ACCESS_KEY_ID"], "remote-key")
+        self.assertEqual(environment["AWS_SECRET_ACCESS_KEY"], "remote-secret")
 
     def test_create_table_uses_readers_schema_and_waits_until_active(self):
         # Arrange

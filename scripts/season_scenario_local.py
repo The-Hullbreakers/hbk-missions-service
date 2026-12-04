@@ -43,14 +43,16 @@ def scan_rows(aws, **extra):
 def active_users(aws):
     rows = scan_rows(aws, FilterExpression="begins_with(#pk, :prefix) AND "
                      "begins_with(#sk, :meta) AND #status = :active",
-                     ExpressionAttributeNames={"#pk": "PK", "#sk": "SK", "#status": "Status"},
+                     ExpressionAttributeNames={"#pk": "PK", "#sk": "SK", "#status": "Status",
+                                               "#handler": "HandlerName"},
                      ExpressionAttributeValues={":prefix": av("USER#"),
                                                 ":meta": av("METADATA#"),
                                                 ":active": av("active")},
-                     ProjectionExpression="#pk,#sk,#status")
-    return sorted({pk[5:] for row in rows
+                     ProjectionExpression="#pk,#sk,#status,#handler")
+    return sorted({handler for row in rows
                    if (pk := row.get("PK", {}).get("S", "")).startswith("USER#")
-                   and row.get("SK", {}).get("S") == "METADATA#" + pk[5:]})
+                   and row.get("SK", {}).get("S") == "METADATA#" + pk[5:]
+                   and (handler := row.get("HandlerName", {}).get("S", "").strip())})
 
 
 def validate_schema(aws):

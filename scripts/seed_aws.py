@@ -10,8 +10,9 @@ from seed_values import av
 
 
 class AWS:
-    def __init__(self, table, region, endpoint=None):
+    def __init__(self, table, region, endpoint=None, env=None):
         self.table = table
+        self.env = dict(env) if env is not None else None
         self.options = ["--region", region]
         if endpoint:
             self.options += ["--endpoint-url", endpoint]
@@ -25,7 +26,8 @@ class AWS:
                 response = subprocess.run(
                     ["aws", "dynamodb", operation, "--cli-input-json", f"file://{path}",
                      "--output", "json", "--no-cli-pager"] + self.options,
-                    capture_output=True, text=True, env={**os.environ, "AWS_PAGER": ""},
+                    capture_output=True, text=True,
+                    env={**(self.env if self.env is not None else os.environ), "AWS_PAGER": ""},
                     timeout=120,
                 )
             except subprocess.TimeoutExpired as error:

@@ -1,6 +1,6 @@
 # Escenarios locales de temporada
 
-Este cargador genera **datos de vista previa**, no capturas de imagen. Por defecto usa DynamoDB Local en HTTP loopback y tres tablas propias; con `--table` y `--confirm-remote` también puede escribir en una tabla remota existente como `hbk-missions-stg`. No escribe nunca en `hbk-users*` (solo lee IDs activos).
+Este cargador genera **datos de vista previa**, no capturas de imagen. Por defecto usa DynamoDB Local en HTTP loopback y tres tablas propias; con `--table` y `--confirm-remote` también puede escribir en una tabla remota existente como `hbk-missions-stg`. No escribe nunca en `hbk-users*` (solo lee los `HandlerName` activos).
 
 Los nombres de tabla destino están limitados por lista blanca: en AWS ambiental solo `hbk-missions-stg` y `hbk-missions-preview-*`; en loopback esos mismos nombres más `hbk-missions-local`. Cualquier otro nombre se rechaza antes de llamar a AWS. En loopback `--apply` solo crea tablas `hbk-missions-preview-*`; el resto debe existir ya, igual que en remoto.
 
@@ -23,14 +23,24 @@ python3 -B scripts/seed_season_scenarios.py --scenario mid-season --apply
 
 ## Competidores del mid-season
 
-El roster sale de `--users-table` (predeterminado `hbk-users`): sin `--users` toma todos los miembros `active`, hasta 12. En tablas que mezclan usuarios reales con cuentas generadas por pruebas, fija el roster explicito:
+El roster sale de `--users-table` (predeterminado `hbk-users`): sin `--users` toma los `HandlerName` de todos los miembros `active`, hasta 12, y los usa como recipientes del escenario. En tablas que mezclan usuarios reales con cuentas generadas por pruebas, fija el roster explicito por username:
 
 ```sh
 python3 -B scripts/seed_season_scenarios.py --scenario mid-season \
-  --users 019e22cf-5e57-76ba-9447-c3d68079e717 --apply
+  --users xChiro --apply
 ```
 
-Cada id listado debe existir y estar `active` en la tabla de usuarios o la carga se rechaza antes de escribir. Se exige al menos un competidor.
+Cada username listado debe existir como `HandlerName` de un miembro `active` en la tabla de usuarios o la carga se rechaza antes de escribir. Se exige al menos un competidor.
+
+Cuando el shared stack local usa `AUTH_MODE=staging`, la tabla local `hbk-users` no representa el roster real de autenticación. En ese caso lee el roster real de AWS sin escribir fuera de DynamoDB Local:
+
+```sh
+python3 -B scripts/seed_season_scenarios.py --scenario mid-season \
+  --endpoint-url http://localhost:8000 --table hbk-missions-local \
+  --users-table hbk-users-staging --users-remote --users-region us-east-2 --apply
+```
+
+`--users-remote` solo cambia la lectura de usuarios; el destino de contratos, ofertas, temporada y méritos sigue siendo `--endpoint-url`/`--table`.
 
 ## Destino remoto (staging)
 
