@@ -5,7 +5,7 @@ import json
 import os
 import sys
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
@@ -40,23 +40,26 @@ class MidSeasonCalendarCliTest(unittest.TestCase):
         FakeAWS.instances = []
         self.definition = item({"PK": "DEFINITION", "SK": "race-a", "DefinitionCode": "race-a"})
         self.desired = [self.definition, dict(BASE)]
-        self.insert_missing = mock.Mock()
+        self.create_table = mock.Mock()
 
-    def _run(self, scans, apply=False):
+    def _run(self, scans, apply=False, extra_argv=(), roster=None, exists=True,
+             dest_endswith="mid-season"):
         out = io.StringIO()
+        actives = mock.Mock(return_value=list(roster or ["u-1", "u-2", "u-3"]))
+        self.build = mock.Mock(return_value=[dict(r) for r in self.desired])
         patches = mock.patch.multiple(
             cli, AWS=FakeAWS, load_catalog=mock.Mock(return_value=[]),
             translated_definitions=mock.Mock(return_value=[self.definition]),
-            active_users=mock.Mock(return_value=["u-1", "u-2", "u-3"]),
-            build_scenario=mock.Mock(return_value=[dict(r) for r in self.desired]),
-            table_exists=mock.Mock(return_value=True), validate_schema=mock.Mock(),
-            scan_rows=mock.Mock(side_effect=[list(s) for s in scans]),
-            insert_missing=self.insert_missing)
-        argv = ["--scenario", "mid-season"] + (["--apply"] if apply else [])
+            active_users=actives,
+            build_scenario=self.build,
+            table_exists=mock.Mock(return_value=exists), validate_schema=mock.Mock(),
+            create_preview_table=self.create_table,
+            scan_rows=mock.Mock(side_effect=[list(s) for s in scans]))
+        argv = ["--scenario", "mid-season"] + (["--apply"] if apply else []) + list(extra_argv)
         with mock.patch.dict(os.environ), patches, mock.patch.object(cli, "datetime", create=True,
                 new=mock.Mock(now=lambda tz=None: FIXED)), redirect_stdout(out):
             cli.main(argv)
-        destination = next(a for a in FakeAWS.instances if a.table.endswith("mid-season"))
+        destination = next(a for a in FakeAWS.instances if a.table.endswith(dest_endswith))
         return json.loads(out.getvalue()), destination
 
     def test_dry_run_reports_calendar_pending_without_writes(self):
@@ -69,7 +72,6 @@ class MidSeasonCalendarCliTest(unittest.TestCase):
         self.assertFalse(report["applied"])
         self.assertEqual(report["pending"], 0)
         self.assertFalse(destination.calls)
-        self.insert_missing.assert_not_called()
 
     def test_apply_updates_calendar_then_verifies(self):
         # Arrange
@@ -81,7 +83,7 @@ class MidSeasonCalendarCliTest(unittest.TestCase):
         self.assertEqual(len(updates), 1)
         self.assertEqual(updates[0]["Key"], key("SEASON", "preview-mid-season"))
         self.assertIn("attribute_not_exists(#field", updates[0]["ConditionExpression"])
-        self.insert_missing.assert_called_once()
+        self.assertEqual((report["pending"], report["stale"]), (0, 0))
         self.assertTrue(report["applied"])
         self.assertFalse(report["calendar_pending"])
 
@@ -96,20 +98,127 @@ class MidSeasonCalendarCliTest(unittest.TestCase):
         self.assertFalse(destination.calls)
 
     def test_failed_insert_does_not_anchor_calendar(self):
-        self.insert_missing.side_effect = RuntimeError("insert failed")
-        with self.assertRaisesRegex(RuntimeError, "insert failed"):
-            self._run([[dict(BASE)]], apply=True)
+        with mock.patch.object(cli, "converge_rows",
+                               side_effect=RuntimeError("insert failed")):
+            with self.assertRaisesRegex(RuntimeError, "insert failed"):
+                self._run([[dict(BASE)]], apply=True)
         for aws in FakeAWS.instances:
             self.assertFalse(aws.calls)
 
-    def test_unexpected_existing_row_aborts_before_writes(self):
-        # Arrange
-        extra = item({"PK": "OFFER", "SK": "extra"})
+    def test_divergent_desired_row_aborts_before_writes(self):
+        # Arrange: same identity, foreign divergence on a non-preview row
+        bad = dict(self.definition, State=av("DRAFT"))
         # Act / Assert
         with self.assertRaises(ValueError):
-            self._run([[self.definition, dict(BASE), extra]])
+            self._run([[bad, dict(BASE)]])
         for aws in FakeAWS.instances:
             self.assertFalse(aws.calls)
+
+    def test_foreign_rows_are_preserved_and_stale_preview_rows_deleted(self):
+        # Arrange: real activity plus a stale preview contract
+        real_contract = item({"PK": "CONTRACT", "SK": "seed-offer:u-1:1"})
+        ack = item({"PK": "RANKED_ACK#u-1", "SK": "ranked-intro.v1"})
+        stale = item({"PK": "CONTRACT", "SK": "preview-contract-9-x"})
+        scans = [[self.definition, dict(SCHEDULED), real_contract, ack, stale],
+                 [self.definition, dict(SCHEDULED), real_contract, ack]]
+        # Act
+        report, destination = self._run(scans, apply=True)
+        # Assert
+        deletes = [a["Delete"]["Key"] for name, payload in destination.calls
+                   if name == "transact-write-items"
+                   for a in payload["TransactItems"] if "Delete" in a]
+        self.assertEqual(deletes, [{"PK": stale["PK"], "SK": stale["SK"]}])
+        self.assertEqual(report["stale"], 1)
+
+    def test_users_flag_restricts_the_roster_to_verified_actives(self):
+        # Act: only u-2 pinned out of three active members
+        self._run([[self.definition, dict(SCHEDULED)]], extra_argv=["--users", "u-2"])
+        # Assert
+        self.assertEqual(self.build.call_args[0][2], ["u-2"])
+
+    def test_users_flag_rejects_ids_not_active_in_the_users_table(self):
+        with self.assertRaises(ValueError):
+            self._run([[self.definition, dict(SCHEDULED)]], extra_argv=["--users", "ghost-9"])
+        for aws in FakeAWS.instances:
+            self.assertFalse(aws.calls)
+
+    def test_remote_apply_requires_confirm_remote_before_any_aws_call(self):
+        # Arrange
+        err = io.StringIO()
+        # Act / Assert
+        with self.assertRaises(SystemExit), redirect_stderr(err):
+            self._run([], apply=True, extra_argv=["--table", "hbk-missions-stg",
+                                                  "--region", "us-east-2"])
+        self.assertIn("--confirm-remote", err.getvalue())
+        self.assertFalse(FakeAWS.instances)
+
+    def test_remote_apply_rejects_a_non_allowlisted_table_before_aws(self):
+        # Arrange
+        err = io.StringIO()
+        # Act / Assert
+        with self.assertRaises(SystemExit), redirect_stderr(err):
+            self._run([], apply=True, extra_argv=["--table", "hbk-missions",
+                                                  "--region", "us-east-2",
+                                                  "--confirm-remote"])
+        self.assertFalse(FakeAWS.instances)
+
+    def test_remote_apply_rejects_a_missing_table_without_creating_it(self):
+        # Act / Assert
+        with self.assertRaisesRegex(ValueError, "does not exist"):
+            self._run([], apply=True, exists=False,
+                      extra_argv=["--table", "hbk-missions-stg", "--region", "us-east-2",
+                                  "--confirm-remote"], dest_endswith="stg")
+        self.create_table.assert_not_called()
+        for aws in FakeAWS.instances:
+            self.assertFalse(any(name == "create-table" for name, _ in aws.calls))
+
+    def test_remote_apply_with_confirm_remote_converges_on_stg(self):
+        # Arrange: only the definition exists; the season row is pending
+        scans = [[self.definition], [self.definition, dict(SCHEDULED)]]
+        # Act
+        report, destination = self._run(
+            scans, apply=True,
+            extra_argv=["--table", "hbk-missions-stg", "--region", "us-east-2",
+                        "--confirm-remote"], dest_endswith="stg")
+        # Assert
+        self.assertTrue(report["applied"])
+        self.assertEqual(report["pending"], 1)
+        self.assertEqual(destination.table, "hbk-missions-stg")
+        puts = [action["Put"] for name, payload in destination.calls
+                if name == "transact-write-items"
+                for action in payload["TransactItems"] if "Put" in action]
+        self.assertEqual(len(puts), 1)
+        self.assertEqual(puts[0]["Item"]["SK"]["S"], "preview-mid-season")
+        self.assertTrue(any(name == "update-item" for name, _ in destination.calls))
+        self.create_table.assert_not_called()
+
+    def test_apply_verify_divergence_is_a_runtime_error(self):
+        # Arrange: the post-apply scan still shows an unscheduled season row
+        scans = [[self.definition, dict(BASE)],
+                 [self.definition, dict(BASE),
+                  item({"PK": "CONTRACT", "SK": "preview-contract-9-x"})]]
+        # Act / Assert
+        with self.assertRaisesRegex(RuntimeError, "verification"):
+            self._run(scans, apply=True)
+
+    def test_loopback_apply_creates_a_missing_preview_table(self):
+        # Arrange: the post-create verify scan sees the fully desired state
+        scans = [[self.definition, dict(SCHEDULED)]]
+        # Act
+        report, _ = self._run(scans, apply=True, exists=False)
+        # Assert
+        self.assertTrue(report["applied"])
+        self.create_table.assert_called_once()
+
+    def test_loopback_apply_refuses_to_create_a_non_preview_table(self):
+        # Act / Assert
+        with self.assertRaisesRegex(ValueError, "does not exist"):
+            self._run([], apply=True, exists=False,
+                      extra_argv=["--endpoint-url", "http://localhost:8000",
+                                  "--table", "hbk-missions-local"])
+        self.create_table.assert_not_called()
+        for aws in FakeAWS.instances:
+            self.assertFalse(any(name == "create-table" for name, _ in aws.calls))
 
 
 if __name__ == "__main__":

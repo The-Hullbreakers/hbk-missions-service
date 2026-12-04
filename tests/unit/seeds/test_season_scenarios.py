@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from seed_values import item
-from season_scenario_model import build_scenario, missing_items, validate_target
+from season_scenario_model import build_scenario, plan_load, validate_target
 
 
 class PreviewSafetyTest(unittest.TestCase):
@@ -27,6 +27,59 @@ class PreviewSafetyTest(unittest.TestCase):
                 # Assert
                 self.assertIsNone(destination)
 
+    def test_explicit_table_targets_ambient_aws_without_endpoint(self):
+        # Arrange / Act
+        destination = validate_target(None, "mid-season", table="hbk-missions-stg")
+        # Assert
+        self.assertEqual(destination, "hbk-missions-stg")
+
+    def test_explicit_table_still_requires_a_table_or_loopback(self):
+        self.assertIsNone(validate_target(None, "mid-season"))
+        self.assertEqual(validate_target("http://localhost:8000", "mid-season",
+                                         table="hbk-missions-local"), "hbk-missions-local")
+
+    def test_remote_table_names_are_restricted_to_the_allowlist(self):
+        # Arrange / Act / Assert: staging and preview names pass remotely
+        for name in ("hbk-missions-stg", "hbk-missions-preview-mid-season",
+                     "hbk-missions-preview-custom"):
+            with self.subTest(name=name):
+                self.assertEqual(validate_target(None, "mid-season", table=name), name)
+        # Arrange / Act / Assert: everything else fails closed before AWS
+        for name in ("hbk-missions", "hbk-missions-local", "hbk-missions-evidence-stg",
+                     "hbk-missions-outbox", "hbk-missions-preview", "hbk-missions-preview-",
+                     "hbk-users-stg", "hbk-missions-STG", "typo-table",
+                     "hbk-missions-preview-x.evil", "hbk-missions-preview-foo_bar",
+                     "hbk-missions-stg\n", "hbk-missions-preview-x\n"):
+            with self.subTest(name=name):
+                self.assertIsNone(validate_target(None, "mid-season", table=name))
+
+    def test_loopback_table_names_allow_preview_stg_and_local_only(self):
+        # Arrange
+        endpoint = "http://localhost:8000"
+        # Act / Assert
+        for name in ("hbk-missions-local", "hbk-missions-stg",
+                     "hbk-missions-preview-mid-season"):
+            with self.subTest(name=name):
+                self.assertEqual(validate_target(endpoint, "mid-season", table=name), name)
+        for name in ("hbk-missions", "hbk-users", "hbk-missions-evidence-stg",
+                     "hbk-missions-preview-", "typo-table"):
+            with self.subTest(name=name):
+                self.assertIsNone(validate_target(endpoint, "mid-season", table=name))
+
+    def test_preview_owned_requires_the_contract_prefix(self):
+        # Arrange
+        from season_scenario_model import is_preview_owned
+        owned = [item({"PK": "CONTRACT", "SK": "preview-contract-1-race-a"}),
+                 item({"PK": "MERIT_CREDIT",
+                       "SK": "preview-contract-1-race-a~finish~unit-1~u-1"})]
+        foreign = [item({"PK": "CONTRACT", "SK": "preview-experiment-1"}),
+                   item({"PK": "CONTRACT", "SK": "seed-offer:u-1:1"}),
+                   item({"PK": "OFFER", "SK": "preview-contract-1-race-a"}),
+                   item({"PK": "CONTRACT"})]
+        # Act / Assert
+        self.assertTrue(all(is_preview_owned(row) for row in owned))
+        self.assertFalse(any(is_preview_owned(row) for row in foreign))
+
     def test_accepts_loopback_preview_destination(self):
         # Arrange
         endpoint, scenario = "http://127.0.0.1:8000", "mid-season"
@@ -40,35 +93,58 @@ class PreviewSafetyTest(unittest.TestCase):
         season = item({"PK": "SEASON", "SK": "preview", "State": "ACTIVE"})
         contract = item({"PK": "CONTRACT", "SK": "preview-1", "State": "COMPLETED"})
         # Act
-        pending = missing_items([season], [season, contract])
+        pending, stale = plan_load([season], [season, contract])
         # Assert
         self.assertEqual(pending, [contract])
+        self.assertEqual(stale, [])
 
     def test_repeat_load_does_not_duplicate_rows(self):
         # Arrange
         season = item({"PK": "SEASON", "SK": "preview", "State": "ACTIVE"})
         # Act
-        pending = missing_items([season], [season])
+        plan = plan_load([season], [season])
         # Assert
-        self.assertEqual(pending, [])
+        self.assertEqual(plan, ([], []))
 
     def test_changed_row_is_not_overwritten(self):
         # Arrange
         old = item({"PK": "SEASON", "SK": "preview", "State": "FINALIZED"})
         desired = item({"PK": "SEASON", "SK": "preview", "State": "ACTIVE"})
-        # Act
-        pending = missing_items([old], [desired])
-        # Assert
-        self.assertIsNone(pending)
+        # Act / Assert
+        self.assertIsNone(plan_load([old], [desired]))
 
-    def test_unknown_existing_row_is_not_overwritten(self):
-        # Arrange
-        old = item({"PK": "SEASON", "SK": "other", "State": "ACTIVE"})
+    def test_foreign_rows_are_tolerated_and_left_alone(self):
+        # Arrange: real contract, read-model and acknowledgement rows
+        foreign = [item({"PK": "SEASON", "SK": "other", "State": "ACTIVE"}),
+                   item({"PK": "CONTRACT", "SK": "seed-offer:user:1", "State": "IN_PROGRESS"}),
+                   item({"PK": "RANKED_ACK#u-1", "SK": "ranked-intro.v1"})]
         desired = item({"PK": "SEASON", "SK": "preview", "State": "ACTIVE"})
         # Act
-        pending = missing_items([old], [desired])
+        pending, stale = plan_load(foreign, [desired])
         # Assert
-        self.assertIsNone(pending)
+        self.assertEqual(pending, [desired])
+        self.assertEqual(stale, [])
+
+    def test_stale_preview_owned_rows_are_deleted(self):
+        # Arrange: preview rows whose identity is no longer desired
+        stale_contract = item({"PK": "CONTRACT", "SK": "preview-contract-9-x"})
+        stale_credit = item({"PK": "MERIT_CREDIT", "SK": "preview-contract-9-x~o~u~r"})
+        desired = item({"PK": "SEASON", "SK": "preview", "State": "ACTIVE"})
+        # Act
+        pending, stale = plan_load([stale_contract, stale_credit], [desired])
+        # Assert
+        self.assertEqual(pending, [desired])
+        self.assertEqual(stale, [stale_contract, stale_credit])
+
+    def test_divergent_preview_owned_row_is_replaced(self):
+        # Arrange
+        old = item({"PK": "CONTRACT", "SK": "preview-contract-1-x", "State": "IN_PROGRESS"})
+        desired = item({"PK": "CONTRACT", "SK": "preview-contract-1-x", "State": "COMPLETED"})
+        # Act
+        pending, stale = plan_load([old], [desired])
+        # Assert
+        self.assertEqual(stale, [old])
+        self.assertEqual(pending, [desired])
 
 
 class PreviewPhasesTest(unittest.TestCase):
@@ -129,11 +205,21 @@ class PreviewPhasesTest(unittest.TestCase):
         keys = [(r["PK"]["S"], r["SK"]["S"]) for r in rows]
         self.assertEqual(len(keys), len(set(keys)))
 
-    def test_mid_season_requires_three_active_users(self):
+    def test_mid_season_builds_with_a_single_real_user(self):
         # Arrange
-        definitions, users = self.definitions, self.users[:2]
+        definitions, users = self.definitions, self.users[:1]
         # Act
         rows = build_scenario("mid-season", definitions, users)
+        # Assert
+        self.assertEqual(len([r for r in rows if r["PK"]["S"] == "CONTRACT"]), 1)
+        self.assertTrue(all("player-1" == r["Roster"]["L"][0]["S"]
+                            for r in rows if r["PK"]["S"] == "CONTRACT"))
+
+    def test_mid_season_requires_at_least_one_user(self):
+        # Arrange
+        definitions = self.definitions
+        # Act
+        rows = build_scenario("mid-season", definitions, [])
         # Assert
         self.assertIsNone(rows)
 

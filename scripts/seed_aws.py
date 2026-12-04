@@ -21,12 +21,15 @@ class AWS:
         with tempfile.TemporaryDirectory(prefix="hbk-missions-seed-") as directory:
             path = Path(directory) / "request.json"
             path.write_text(json.dumps(payload), encoding="utf-8")
-            response = subprocess.run(
-                ["aws", "dynamodb", operation, "--cli-input-json", f"file://{path}",
-                 "--output", "json", "--no-cli-pager"] + self.options,
-                capture_output=True, text=True, env={**os.environ, "AWS_PAGER": ""},
-                timeout=120,
-            )
+            try:
+                response = subprocess.run(
+                    ["aws", "dynamodb", operation, "--cli-input-json", f"file://{path}",
+                     "--output", "json", "--no-cli-pager"] + self.options,
+                    capture_output=True, text=True, env={**os.environ, "AWS_PAGER": ""},
+                    timeout=120,
+                )
+            except subprocess.TimeoutExpired as error:
+                raise RuntimeError(f"AWS {operation} timed out") from error
         if response.returncode:
             raise RuntimeError(f"AWS {operation} failed: {response.stderr.strip()}")
         return json.loads(response.stdout or "{}")
