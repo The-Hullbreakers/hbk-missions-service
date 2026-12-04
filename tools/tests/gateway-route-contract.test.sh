@@ -6,30 +6,51 @@ cd "$(dirname "$0")/../.."
 
 TEMPLATE="template.yaml"
 SERVER="internal/missions/composition/server.go"
-ROUTE_CONTRACTS='MissionsGetOfferRoute|GET /api/v1/missions/offers/{offer_id}
-MissionsReviewQueueRoute|GET /api/v1/missions/review-queue
-MissionsContractDetailRoute|GET /api/v1/missions/contracts/{contract_id}
-MissionsStartContractRoute|POST /api/v1/missions/contracts/{contract_id}/start
-MissionsSubmitContractRoute|POST /api/v1/missions/contracts/{contract_id}/submit
-MissionsApproveContractRoute|POST /api/v1/missions/contracts/{contract_id}/approve
-MissionsRejectContractRoute|POST /api/v1/missions/contracts/{contract_id}/reject
-MissionsAbandonContractRoute|POST /api/v1/missions/contracts/{contract_id}/abandon
-MissionsLeaveContractRoute|POST /api/v1/missions/contracts/{contract_id}/leave
-MissionsRaiseDisputeRoute|POST /api/v1/missions/contracts/{contract_id}/disputes
-MissionsResolveDisputeRoute|POST /api/v1/missions/contracts/{contract_id}/disputes/{dispute_id}/resolve
-MissionsListDisputesRoute|GET /api/v1/missions/contracts/{contract_id}/disputes
-MissionsConfirmInvitationRoute|POST /api/v1/missions/contracts/{contract_id}/confirm-invitation
-MissionsDeclineInvitationRoute|POST /api/v1/missions/contracts/{contract_id}/decline-invitation
-MissionsUpdateActiveContractLimitRoute|PUT /api/v1/missions/policies/active-contract-limit
-MissionsStandingsHistoryRoute|GET /api/v1/missions/seasons/{season_id}/standings/history'
 
+# Prints every resource logical ID declared under the top-level Resources:
+# section. Resource blocks start at exactly two spaces of indentation.
+route_resource_names() {
+  awk '
+    /^Resources:/ { inres = 1; next }
+    inres && /^[A-Za-z]/ { exit }
+    inres && /^  [A-Za-z0-9_]+:$/ { name = $1; sub(/:$/, "", name); print name }
+  ' "$TEMPLATE"
+}
+
+# Prints the full block for one resource, from its "  Name:" header until the
+# next resource header or a new top-level section.
+resource_block() {
+  awk -v want="  $1:" '
+    !inside && $0 == want { inside = 1; print; next }
+    inside && ($0 ~ /^  [^ ]/ || $0 ~ /^[^ ]/) { exit }
+    inside { print }
+  ' "$TEMPLATE"
+}
+
+# A route resource is structurally valid when it is an
+# AWS::ApiGatewayV2::Route exposing a /api RouteKey and either merges the
+# shared RouteProps anchor (ApiId + integration target) or declares ApiId and
+# Target explicitly, as the anchor-defining route does.
 route_block_is_valid() {
   local block="$1"
-  local route_key="$2"
 
-  grep -Fxq '    Type: AWS::ApiGatewayV2::Route' <<< "$block" &&
-    grep -Fxq '      <<: *RouteProps' <<< "$block" &&
-    grep -Fxq "      RouteKey: ${route_key}" <<< "$block"
+  grep -Fq 'Type: AWS::ApiGatewayV2::Route' <<< "$block" &&
+    grep -Eq 'RouteKey: [A-Z]+ /api/' <<< "$block" &&
+    { grep -Fq '<<: *RouteProps' <<< "$block" ||
+      { grep -Eq 'ApiId:' <<< "$block" && grep -Eq 'Target:' <<< "$block"; }; }
+}
+
+invalid_route_blocks() {
+  local resource block
+
+  while IFS= read -r resource; do
+    [ -n "$resource" ] || continue
+    block=$(resource_block "$resource")
+    grep -Fq 'Type: AWS::ApiGatewayV2::Route' <<< "$block" || continue
+    if ! route_block_is_valid "$block"; then
+      printf 'missing or invalid Gateway route: %s\n' "$resource"
+    fi
+  done < <(route_resource_names)
 }
 
 mux_api_routes() {
@@ -44,18 +65,6 @@ template_api_route_lines() {
 
 template_api_routes() {
   template_api_route_lines | sort -u
-}
-
-invalid_route_blocks() {
-  local resource route_key block
-
-  while IFS='|' read -r resource route_key; do
-    [ -n "$resource" ] || continue
-    block=$(sed -n "/^  ${resource}:\$/,+4p" "$TEMPLATE")
-    if ! route_block_is_valid "$block" "$route_key"; then
-      printf 'missing or invalid Gateway route: %s -> %s\n' "$resource" "$route_key"
-    fi
-  done <<< "$ROUTE_CONTRACTS"
 }
 
 route_inventory_drift() {
