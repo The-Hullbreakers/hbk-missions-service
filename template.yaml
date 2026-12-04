@@ -269,6 +269,12 @@ Resources:
       <<: *RouteProps
       RouteKey: POST /api/v1/missions/offers/{offer_id}/accept
 
+  MissionsUpdateActiveContractLimitRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: PUT /api/v1/missions/policies/active-contract-limit
+
   MissionsListOffersRoute:
     Type: AWS::ApiGatewayV2::Route
     Properties:
@@ -281,11 +287,95 @@ Resources:
       <<: *RouteProps
       RouteKey: GET /api/v1/missions/offers/facets
 
+  MissionsGetOfferRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: GET /api/v1/missions/offers/{offer_id}
+
   MissionsListContractsRoute:
     Type: AWS::ApiGatewayV2::Route
     Properties:
       <<: *RouteProps
       RouteKey: GET /api/v1/missions/contracts
+
+  MissionsReviewQueueRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: GET /api/v1/missions/review-queue
+
+  MissionsContractDetailRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: GET /api/v1/missions/contracts/{contract_id}
+
+  MissionsStartContractRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: POST /api/v1/missions/contracts/{contract_id}/start
+
+  MissionsSubmitContractRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: POST /api/v1/missions/contracts/{contract_id}/submit
+
+  MissionsApproveContractRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: POST /api/v1/missions/contracts/{contract_id}/approve
+
+  MissionsRejectContractRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: POST /api/v1/missions/contracts/{contract_id}/reject
+
+  MissionsAbandonContractRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: POST /api/v1/missions/contracts/{contract_id}/abandon
+
+  MissionsLeaveContractRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: POST /api/v1/missions/contracts/{contract_id}/leave
+
+  MissionsRaiseDisputeRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: POST /api/v1/missions/contracts/{contract_id}/disputes
+
+  MissionsResolveDisputeRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: POST /api/v1/missions/contracts/{contract_id}/disputes/{dispute_id}/resolve
+
+  MissionsListDisputesRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: GET /api/v1/missions/contracts/{contract_id}/disputes
+
+  MissionsConfirmInvitationRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: POST /api/v1/missions/contracts/{contract_id}/confirm-invitation
+
+  MissionsDeclineInvitationRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: POST /api/v1/missions/contracts/{contract_id}/decline-invitation
 
   MissionsListSeasonsRoute:
     Type: AWS::ApiGatewayV2::Route
@@ -328,6 +418,12 @@ Resources:
     Properties:
       <<: *RouteProps
       RouteKey: GET /api/v1/missions/seasons/{season_id}/standings/recipients/{recipient_id}
+
+  MissionsStandingsHistoryRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: GET /api/v1/missions/seasons/{season_id}/standings/history
 
   MissionsSeasonStatisticsRoute:
     Type: AWS::ApiGatewayV2::Route
