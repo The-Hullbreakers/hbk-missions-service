@@ -2,6 +2,8 @@
 
 Este cargador genera **datos de vista previa**, no capturas de imagen. Por defecto usa DynamoDB Local en HTTP loopback y tres tablas propias; con `--table` y `--confirm-remote` también puede escribir en una tabla remota existente como `hbk-missions-stg`. No escribe nunca en `hbk-users*` (solo lee IDs activos).
 
+Los nombres de tabla destino están limitados por lista blanca: en AWS ambiental solo `hbk-missions-stg` y `hbk-missions-preview-*`; en loopback esos mismos nombres más `hbk-missions-local`. Cualquier otro nombre se rechaza antes de llamar a AWS. En loopback `--apply` solo crea tablas `hbk-missions-preview-*`; el resto debe existir ya, igual que en remoto.
+
 Requisitos: DynamoDB Local en `http://localhost:8000`, tabla `hbk-users` para `mid-season`, Python 3.9+ y AWS CLI v2. En loopback usa el par local fijo `test`/`test` (el mismo del servicio y las pruebas) para compartir la partición de credenciales en instancias sin `-sharedDb`; los destinos remotos usan las credenciales ambientales de AWS CLI y nunca las sobrescriben. El catálogo compartido de carreras, PvP e intro aporta 37 ofertas.
 
 ```sh
@@ -46,7 +48,7 @@ python3 -B scripts/seed_season_scenarios.py --scenario mid-season \
 
 ## Convergencia y preservacion
 
-El cargador es dueño solo de las filas preview: contratos y meritos cuyo `SK` empieza por `preview-`. Al aplicar borra las filas preview que ya no corresponden (competidores retirados o contenido divergente) e inserta las que faltan. Las filas ajenas — contratos `seed-*` aceptados por usuarios reales, read models `PLAYER_*`, `RANKED_ACK`, ofertas de otras temporadas — nunca se modifican ni bloquean la carga; una fila esperada con contenido divergente (temporada, oferta, definicion) sigue abortando sin escribir.
+El cargador es dueño solo de las filas preview: contratos y meritos cuyo `SK` empieza por `preview-contract-`. Al aplicar converge borrando las filas preview que ya no corresponden (competidores retirados o contenido divergente) e insertando las que faltan; los borrados divergentes de una misma clave confirman primero y el resto comparte transacciones `transact-write-items` de hasta 100 acciones, aunque cargas mayores siguen abarcando varias transacciones y una rerun converge cualquier estado parcial. Las filas ajenas — contratos `seed-*` aceptados por usuarios reales, read models `PLAYER_*`, `RANKED_ACK`, ofertas de otras temporadas, incluso identidades `preview-*` que no sean `preview-contract-` — nunca se modifican ni bloquean la carga; una fila esperada con contenido divergente (temporada, oferta, definicion) sigue abortando sin escribir.
 
 Para apuntar el servicio Go local a una vista previa (ejemplo mid-season):
 

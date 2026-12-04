@@ -13,9 +13,9 @@ from seed_aws import AWS
 from seed_catalog import load_catalog
 from seed_translations import translated_definitions
 from season_scenario_calendar import plan_mid_season_load
-from season_scenario_local import (active_users, create_preview_table, delete_rows,
-                                   insert_missing, scan_rows, table_exists,
-                                   update_mid_season_calendar, validate_schema)
+from season_scenario_local import (active_users, converge_rows, create_preview_table,
+                                   scan_rows, table_exists, update_mid_season_calendar,
+                                   validate_schema)
 from season_scenario_model import PROFILES, build_scenario, plan_load, validate_target
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,12 +96,14 @@ def main(argv=None):
         if not exists:
             if remote:
                 raise ValueError("Remote destination table does not exist; never created")
+            if not table.startswith("hbk-missions-preview-"):
+                raise ValueError("Local destination table does not exist; "
+                                 "only hbk-missions-preview-* tables are created")
             create_preview_table(destination)
         # An identity change during a load must fail before the first write.
         if args.scenario == "mid-season" and user_ids != roster():
             raise ValueError("Active members changed during preview generation")
-        delete_rows(destination, stale)
-        insert_missing(destination, pending)
+        converge_rows(destination, pending, stale)
         if calendar is not None:
             update_mid_season_calendar(destination, calendar, allowed_table=table)
         verify = plan_load(scan_rows(destination), desired)
@@ -118,7 +120,8 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, RuntimeError, OSError) as error:
-        print("Preview rejected; check destination, roster, schema, or conflicting rows",
-              file=sys.stderr)
+    except (ValueError, RuntimeError, OSError, KeyError, IndexError, TypeError,
+            StopIteration) as error:
+        print("Preview rejected; check destination, roster, schema, or conflicting "
+              f"rows ({error})", file=sys.stderr)
         sys.exit(1)

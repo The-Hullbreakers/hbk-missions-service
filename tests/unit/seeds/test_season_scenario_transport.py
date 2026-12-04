@@ -132,6 +132,67 @@ class ScenarioTransportTest(unittest.TestCase):
                             set(action["Delete"]["Key"]) == {"PK", "SK"}
                             for _, call in aws.calls for action in call["TransactItems"]))
 
+    def test_converge_rows_shares_batches_and_orders_divergent_deletes(self):
+        # Arrange
+        from season_scenario_local import converge_rows
+        aws = LocalAWSFake([{}, {}])
+        divergent = item({"PK": "CONTRACT", "SK": "preview-contract-9-x"})
+        removed = item({"PK": "MERIT_CREDIT", "SK": "preview-contract-8-y~o~u~r"})
+        pending = [item({"PK": "CONTRACT", "SK": "preview-contract-1-a"}),
+                   item({"PK": "CONTRACT", "SK": "preview-contract-9-x"})]
+        # Act
+        converge_rows(aws, pending, [divergent, removed])
+        # Assert: the same-key delete commits before the mixed batch
+        self.assertEqual(len(aws.calls), 2)
+        first = aws.calls[0][1]["TransactItems"]
+        self.assertEqual(first, [{"Delete": {"TableName": aws.table,
+                                              "Key": {"PK": divergent["PK"],
+                                                      "SK": divergent["SK"]}}}])
+        second = aws.calls[1][1]["TransactItems"]
+        self.assertEqual(len(second), 3)
+        self.assertEqual(second[0]["Delete"]["Key"], {"PK": removed["PK"], "SK": removed["SK"]})
+        puts = [action["Put"] for action in second if "Put" in action]
+        self.assertEqual(len(puts), 2)
+        self.assertTrue(all(action["ConditionExpression"] ==
+                            "attribute_not_exists(PK) AND attribute_not_exists(SK)"
+                            for action in puts))
+
+    def test_converge_rows_batches_mixed_actions_at_one_hundred(self):
+        # Arrange
+        from season_scenario_local import converge_rows
+        aws = LocalAWSFake([{}, {}])
+        pending = [item({"PK": "OFFER", "SK": f"preview-offer-{i}"}) for i in range(99)]
+        stale = [item({"PK": "CONTRACT", "SK": f"preview-contract-old-{i}"})
+                 for i in range(2)]
+        # Act
+        converge_rows(aws, pending, stale)
+        # Assert
+        self.assertEqual([len(call[1]["TransactItems"]) for call in aws.calls], [100, 1])
+        self.assertTrue(all(set(action) in ({"Delete"}, {"Put"})
+                            for _, call in aws.calls for action in call["TransactItems"]))
+
+    def test_converge_rows_without_stale_only_inserts(self):
+        # Arrange
+        from season_scenario_local import converge_rows
+        aws = LocalAWSFake([{}])
+        pending = [item({"PK": "OFFER", "SK": "preview-offer-1"})]
+        # Act
+        converge_rows(aws, pending, [])
+        # Assert
+        self.assertEqual(len(aws.calls), 1)
+        self.assertEqual(list(aws.calls[0][1]["TransactItems"][0]), ["Put"])
+
+    def test_converge_rows_without_pending_only_deletes(self):
+        # Arrange
+        from season_scenario_local import converge_rows
+        aws = LocalAWSFake([{}])
+        stale = [item({"PK": "CONTRACT", "SK": "preview-contract-old-1"})]
+        # Act
+        converge_rows(aws, [], stale)
+        # Assert
+        self.assertEqual(len(aws.calls), 1)
+        self.assertEqual(list(aws.calls[0][1]["TransactItems"][0]), ["Delete"])
+
     def test_update_mid_season_calendar_accepts_the_approved_remote_table(self):
         # Arrange
         from season_scenario_local import update_mid_season_calendar

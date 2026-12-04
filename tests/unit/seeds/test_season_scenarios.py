@@ -38,6 +38,48 @@ class PreviewSafetyTest(unittest.TestCase):
         self.assertEqual(validate_target("http://localhost:8000", "mid-season",
                                          table="hbk-missions-local"), "hbk-missions-local")
 
+    def test_remote_table_names_are_restricted_to_the_allowlist(self):
+        # Arrange / Act / Assert: staging and preview names pass remotely
+        for name in ("hbk-missions-stg", "hbk-missions-preview-mid-season",
+                     "hbk-missions-preview-custom"):
+            with self.subTest(name=name):
+                self.assertEqual(validate_target(None, "mid-season", table=name), name)
+        # Arrange / Act / Assert: everything else fails closed before AWS
+        for name in ("hbk-missions", "hbk-missions-local", "hbk-missions-evidence-stg",
+                     "hbk-missions-outbox", "hbk-missions-preview", "hbk-missions-preview-",
+                     "hbk-users-stg", "hbk-missions-STG", "typo-table",
+                     "hbk-missions-preview-x.evil", "hbk-missions-preview-foo_bar",
+                     "hbk-missions-stg\n", "hbk-missions-preview-x\n"):
+            with self.subTest(name=name):
+                self.assertIsNone(validate_target(None, "mid-season", table=name))
+
+    def test_loopback_table_names_allow_preview_stg_and_local_only(self):
+        # Arrange
+        endpoint = "http://localhost:8000"
+        # Act / Assert
+        for name in ("hbk-missions-local", "hbk-missions-stg",
+                     "hbk-missions-preview-mid-season"):
+            with self.subTest(name=name):
+                self.assertEqual(validate_target(endpoint, "mid-season", table=name), name)
+        for name in ("hbk-missions", "hbk-users", "hbk-missions-evidence-stg",
+                     "hbk-missions-preview-", "typo-table"):
+            with self.subTest(name=name):
+                self.assertIsNone(validate_target(endpoint, "mid-season", table=name))
+
+    def test_preview_owned_requires_the_contract_prefix(self):
+        # Arrange
+        from season_scenario_model import is_preview_owned
+        owned = [item({"PK": "CONTRACT", "SK": "preview-contract-1-race-a"}),
+                 item({"PK": "MERIT_CREDIT",
+                       "SK": "preview-contract-1-race-a~finish~unit-1~u-1"})]
+        foreign = [item({"PK": "CONTRACT", "SK": "preview-experiment-1"}),
+                   item({"PK": "CONTRACT", "SK": "seed-offer:u-1:1"}),
+                   item({"PK": "OFFER", "SK": "preview-contract-1-race-a"}),
+                   item({"PK": "CONTRACT"})]
+        # Act / Assert
+        self.assertTrue(all(is_preview_owned(row) for row in owned))
+        self.assertFalse(any(is_preview_owned(row) for row in foreign))
+
     def test_accepts_loopback_preview_destination(self):
         # Arrange
         endpoint, scenario = "http://127.0.0.1:8000", "mid-season"
@@ -96,8 +138,8 @@ class PreviewSafetyTest(unittest.TestCase):
 
     def test_divergent_preview_owned_row_is_replaced(self):
         # Arrange
-        old = item({"PK": "CONTRACT", "SK": "preview-1", "State": "IN_PROGRESS"})
-        desired = item({"PK": "CONTRACT", "SK": "preview-1", "State": "COMPLETED"})
+        old = item({"PK": "CONTRACT", "SK": "preview-contract-1-x", "State": "IN_PROGRESS"})
+        desired = item({"PK": "CONTRACT", "SK": "preview-contract-1-x", "State": "COMPLETED"})
         # Act
         pending, stale = plan_load([old], [desired])
         # Assert

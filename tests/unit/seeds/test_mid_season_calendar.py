@@ -77,6 +77,14 @@ class MidSeasonCalendarTest(unittest.TestCase):
                                         "PreviewEndsAt": av("2026-11-24T00:00:00Z")})
         self.assertEqual(plan_mid_season_load(planned, self.desired, later), (planned, [], [], None))
 
+    def test_missing_season_row_is_a_clean_rejection(self):
+        # Arrange: a desired set without the mid-season season row
+        desired = [definition()]
+        # Act / Assert
+        from season_scenario_calendar import plan_mid_season_load
+        with self.assertRaises(ValueError):
+            plan_mid_season_load([], desired, NOW)
+
     def test_divergent_or_unexpected_existing_data_fails_closed(self):
         # Arrange
         scheduled = {**BASE, "StartsAt": av(START), "ScheduleActiveDays": av(21),

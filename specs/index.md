@@ -19,6 +19,7 @@
 
 | Change | Canonical action | Risk | Archived |
 | --- | --- | --- | --- |
+| [CHG-0075-seed-loader-review-hardening](./changes/archive/2026/CHG-0075-seed-loader-review-hardening/change.md) | No canonical change — table allowlist, preview prefix, shared-transaction convergence and clean rejections for the season preview loader | L2 | 2026-12-03 |
 | [CHG-0072-recipient-standing-read](./changes/archive/2026/CHG-0072-recipient-standing-read/change.md) | Modify `seasonal-category-competition` | L2 | 2026-12-03 |
 | [BUG-0073-missing-my-standing-gateway-route](./changes/archive/2026/BUG-0073-missing-my-standing-gateway-route/change.md) | Not affected — restore staging wiring for the existing caller-standing contract | L2 | 2026-12-03 |
 | [CHG-0074-mid-season-real-roster-remote](./changes/archive/2026/CHG-0074-mid-season-real-roster-remote/change.md) | No canonical change — real rosters and guarded remote target for the mid-season preview loader | L2 | 2026-12-03 |

@@ -33,7 +33,9 @@ def plan_mid_season_load(existing, desired, now):
     def is_season(row):
         return all(row.get(field) == value for field, value in season_key.items())
 
-    base = next(row for row in desired if is_season(row))
+    base = next((row for row in desired if is_season(row)), None)
+    if base is None:
+        raise ValueError('Preview plan is missing its season row')
     saved = next((row for row in existing if is_season(row)), None)
     if saved is None or saved == base:
         start = (now.astimezone(timezone.utc) - timedelta(days=10)).date().isoformat() + 'T00:00:00Z'

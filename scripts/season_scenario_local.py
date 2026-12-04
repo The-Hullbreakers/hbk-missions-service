@@ -49,8 +49,8 @@ def active_users(aws):
                                                 ":active": av("active")},
                      ProjectionExpression="#pk,#sk,#status")
     return sorted({pk[5:] for row in rows
-                   if (pk := row["PK"]["S"]).startswith("USER#")
-                   and row["SK"]["S"] == "METADATA#" + pk[5:]})
+                   if (pk := row.get("PK", {}).get("S", "")).startswith("USER#")
+                   and row.get("SK", {}).get("S") == "METADATA#" + pk[5:]})
 
 
 def validate_schema(aws):
@@ -124,17 +124,37 @@ def update_mid_season_calendar(aws, update, allowed_table=MID_SEASON_TABLE):
     })
 
 
+def _delete_action(table, row):
+    return {"Delete": {"TableName": table,
+                       "Key": {field: row[field] for field in ("PK", "SK")}}}
+
+
+def _put_action(table, row):
+    return {"Put": {"TableName": table, "Item": row,
+                    "ConditionExpression": "attribute_not_exists(PK) AND attribute_not_exists(SK)"}}
+
+
+def _transact(aws, actions):
+    for start in range(0, len(actions), 100):
+        aws.call("transact-write-items", {"TransactItems": actions[start:start + 100]})
+
+
 def insert_missing(aws, rows):
-    for start in range(0, len(rows), 100):
-        actions = [{"Put": {"TableName": aws.table, "Item": row,
-                            "ConditionExpression": "attribute_not_exists(PK) AND attribute_not_exists(SK)"}}
-                   for row in rows[start:start + 100]]
-        aws.call("transact-write-items", {"TransactItems": actions})
+    _transact(aws, [_put_action(aws.table, row) for row in rows])
 
 
 def delete_rows(aws, rows):
-    for start in range(0, len(rows), 100):
-        actions = [{"Delete": {"TableName": aws.table,
-                               "Key": {field: row[field] for field in ("PK", "SK")}}}
-                   for row in rows[start:start + 100]]
-        aws.call("transact-write-items", {"TransactItems": actions})
+    _transact(aws, [_delete_action(aws.table, row) for row in rows])
+
+
+def converge_rows(aws, pending, stale):
+    """Converge preview rows; divergent same-key deletes commit first."""
+    pending_keys = {(row["PK"]["S"], row["SK"]["S"]) for row in pending}
+    replaced = [row for row in stale
+                if (row["PK"]["S"], row["SK"]["S"]) in pending_keys]
+    removed = [row for row in stale
+               if (row["PK"]["S"], row["SK"]["S"]) not in pending_keys]
+    # A Delete and a Put on the same key cannot share a transaction.
+    delete_rows(aws, replaced)
+    _transact(aws, [_delete_action(aws.table, row) for row in removed] +
+              [_put_action(aws.table, row) for row in pending])

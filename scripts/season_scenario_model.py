@@ -1,5 +1,6 @@
 """Deterministic, provider-free season preview model and safety guards."""
 
+import re
 from urllib.parse import urlsplit
 
 from seed_values import av, key, offer_item, versioned
@@ -8,6 +9,15 @@ from season_scenario_credits import credits_for
 
 PROFILES = ("off-season", "fresh-start", "mid-season")
 PREVIEW_OWNED_PKS = ("CONTRACT", "MERIT_CREDIT")
+# Allowlist, not denylist: unknown table names fail closed until admitted.
+TABLE_NAME = re.compile(r"hbk-missions-(?:stg|preview-[a-z0-9-]+)")
+LOCAL_TABLE_NAMES = frozenset({"hbk-missions-local"})
+
+
+def _allowed_table(name, remote):
+    if remote:
+        return bool(TABLE_NAME.fullmatch(name))
+    return bool(TABLE_NAME.fullmatch(name)) or name in LOCAL_TABLE_NAMES
 
 
 def validate_target(endpoint, scenario, table=None):
@@ -15,7 +25,7 @@ def validate_target(endpoint, scenario, table=None):
         return None
     if endpoint is None:
         # Ambient AWS destination; the caller enforces --confirm-remote.
-        return table
+        return table if table and _allowed_table(table, remote=True) else None
     try:
         url = urlsplit(endpoint)
         port = url.port
@@ -24,12 +34,14 @@ def validate_target(endpoint, scenario, table=None):
     if (url.scheme != "http" or url.hostname not in ("localhost", "127.0.0.1", "::1")
             or port is None or url.username is not None or url.password is not None or url.path or url.query or url.fragment):
         return None
-    return table or f"hbk-missions-preview-{scenario}"
+    name = table or f"hbk-missions-preview-{scenario}"
+    return name if _allowed_table(name, remote=False) else None
 
 
 def is_preview_owned(row):
-    return (row["PK"]["S"] in PREVIEW_OWNED_PKS and
-            row["SK"]["S"].startswith("preview-"))
+    pk = row.get("PK", {}).get("S")
+    sk = row.get("SK", {}).get("S", "")
+    return pk in PREVIEW_OWNED_PKS and sk.startswith("preview-contract-")
 
 
 def plan_load(existing, desired):
