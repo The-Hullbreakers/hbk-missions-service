@@ -9,13 +9,14 @@ import (
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
 )
 
-// mediaURLRequest carries the media reference a reviewer wants to read.
+// mediaURLRequest carries the media reference the caller wants to read.
 type mediaURLRequest struct {
 	MediaURI string `json:"media_uri"`
 }
 
-// RequestEvidenceReadHandler returns an HTTP handler for issuing
-// reviewer-only evidence read grants.
+// RequestEvidenceReadHandler returns an HTTP handler for issuing evidence
+// read grants: reviewers may read any contract media; members may read back
+// media staged under their own recipient.
 func RequestEvidenceReadHandler(app *application.RequestEvidenceReadHandler) nethttp.Handler {
 	mux := nethttp.NewServeMux()
 	mux.HandleFunc("POST /api/v1/missions/contracts/{contract_id}/evidence/media-url", func(w nethttp.ResponseWriter, r *nethttp.Request) {

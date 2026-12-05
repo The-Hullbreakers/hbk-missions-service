@@ -1,0 +1,18 @@
+=== Mutant A: member staged-credit gate removed ===
+--- FAIL: TestRequestEvidenceReadHandler_MemberDenied (0.00s)
+--- FAIL: TestRequestEvidenceReadHandler_MemberDeniedUnstagedPhantom (0.00s)
+--- FAIL: TestRequestEvidenceReadHandler_MemberDeniedForeignRecipientMedia (0.00s)
+--- FAIL: TestRequestEvidenceReadHandler_TeamMemberDeniedTeamMedia (0.00s)
+--- FAIL: TestRequestEvidenceReadHandler_MemberDeniedAfterAdjudication (0.00s)
+
+=== Mutant B: Exists before staged-credit gate (existence oracle) ===
+--- FAIL: TestRequestEvidenceReadHandler_MemberDeniedUnstagedPhantom (0.00s)
+
+=== Mutant C: member projection strips media_uri ===
+--- FAIL: TestContractDetail_MemberGetsMinimizedDetail (0.00s)
+
+=== Mutant D: recipient check dropped ===
+--- FAIL: TestCanReadOwnEvidence_ForeignRecipientDenied (0.00s)
+--- FAIL: TestCanReadOwnEvidence_TeamMemberDeniedTeamCredit (0.00s)
+--- FAIL: TestRequestEvidenceReadHandler_MemberDeniedForeignRecipientMedia (0.00s)
+--- FAIL: TestRequestEvidenceReadHandler_TeamMemberDeniedTeamMedia (0.00s)

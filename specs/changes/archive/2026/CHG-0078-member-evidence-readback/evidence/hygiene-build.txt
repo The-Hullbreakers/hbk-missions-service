@@ -1,0 +1,7 @@
+=== gofmt -l ===
+=== go vet -tags=integration ===
+vet clean
+=== git diff --check ===
+diff clean
+=== go build ===
+build ok

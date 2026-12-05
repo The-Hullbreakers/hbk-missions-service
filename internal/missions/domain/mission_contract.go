@@ -139,3 +139,23 @@ func (c *MissionContract) PendingCredits() []MeritCredit {
 	}
 	return credits
 }
+
+// CanReadOwnEvidence reports whether an active roster member may read back
+// the evidence media referenced by uri: the reference must be recorded on a
+// pending credit staged under the caller's own player recipient. Member
+// readback is solo-only — team credits accrue under the team recipient and
+// MeritCredit records no submitter, so no team member qualifies. Terminal
+// contracts have no pending work: credits already adjudicated away never
+// qualify. Privileged reviewer access is evaluated by the application layer
+// on top of this rule.
+func (c *MissionContract) CanReadOwnEvidence(identity CallerIdentity, uri MediaURI) bool {
+	if c == nil || c.State.IsTerminal() || !c.CanSubmitEvidence(identity) {
+		return false
+	}
+	for _, credit := range c.pendingCredits {
+		if credit.RecipientID == identity.PlayerID() && credit.MediaURI == uri {
+			return true
+		}
+	}
+	return false
+}

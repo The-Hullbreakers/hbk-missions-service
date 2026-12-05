@@ -1,0 +1,65 @@
+ Network hbk-missions-service-chg-0078_default Creating 
+ Network hbk-missions-service-chg-0078_default Creating 
+ Network hbk-missions-service-chg-0078_default Created 
+ Network hbk-missions-service-chg-0078_default Created 
+ Container hbk-missions-service-chg-0078-dynamodb-local-1 Creating 
+ Container hbk-missions-service-chg-0078-localstack-s3-1 Creating 
+ Container hbk-missions-service-chg-0078-dynamodb-local-1 Created 
+ Container hbk-missions-service-chg-0078-localstack-s3-1 Created 
+ Container hbk-missions-service-chg-0078-localstack-s3-1 Starting 
+ Container hbk-missions-service-chg-0078-dynamodb-local-1 Starting 
+ Container hbk-missions-service-chg-0078-localstack-s3-1 Started 
+ Container hbk-missions-service-chg-0078-dynamodb-local-1 Started 
+=== gofmt ===
+=== go vet ===
+=== unit tests ===
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/application	(cached)
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/domain	(cached)
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/dynamodb	(cached)
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/session	(cached)
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/interface/http	(cached)
+=== integration tests ===
+ok  	github.com/hbk/hbk-missions-service/tests/integration/composition	2.660s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/http	7.575s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure	(cached)
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	15.808s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/membership	(cached)
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/s3	0.204s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/session	(cached)
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/sns	(cached)
+?   	github.com/hbk/hbk-missions-service/tests/integration/testsupport/preview	[no test files]
+=== race detector ===
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/application	1.190s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/domain	1.184s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/dynamodb	(cached)
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/session	(cached)
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/interface/http	(cached)
+ok  	github.com/hbk/hbk-missions-service/tests/integration/composition	2.677s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/http	6.365s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure	(cached)
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	14.787s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/membership	(cached)
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/s3	1.262s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/session	(cached)
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/sns	(cached)
+?   	github.com/hbk/hbk-missions-service/tests/integration/testsupport/preview	[no test files]
+=== coverage (project >= 90%) ===
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/application	0.163s	coverage: 77.3% of statements in ./internal/...
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/domain	0.149s	coverage: 92.6% of statements in ./internal/...
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/dynamodb	0.175s	coverage: 2.4% of statements in ./internal/...
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/session	0.156s	coverage: 62.3% of statements in ./internal/...
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/interface/http	0.182s	coverage: 20.5% of statements in ./internal/...
+ok  	github.com/hbk/hbk-missions-service/tests/integration/composition	1.642s	coverage: 57.1% of statements in ./internal/...
+ok  	github.com/hbk/hbk-missions-service/tests/integration/http	6.626s	coverage: 50.3% of statements in ./internal/...
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure	0.138s	coverage: 1.4% of statements in ./internal/...
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	16.922s	coverage: 59.9% of statements in ./internal/...
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/membership	3.175s	coverage: 1.0% of statements in ./internal/...
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/s3	0.207s	coverage: 1.0% of statements in ./internal/...
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/session	0.188s	coverage: 42.6% of statements in ./internal/...
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/sns	0.179s	coverage: 0.7% of statements in ./internal/...
+?   	github.com/hbk/hbk-missions-service/tests/integration/testsupport/preview	[no test files]
+project coverage: 90.19% (4129/4578 statements)
+domain coverage: 95.50% (934/978 statements)
+application coverage: 93.41% (822/880 statements)
+dynamodb coverage: 87.00% (1318/1515 statements)
+=== SDD validation passed ===

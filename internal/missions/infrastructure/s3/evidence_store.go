@@ -39,6 +39,24 @@ func NewEvidenceStore(bucket string, client *awss3.Client) *EvidenceStore {
 	}
 }
 
+// NewEvidenceStoreForPresignEndpoint creates the adapter like
+// NewEvidenceStore, but signs presigned grants against endpointURL when it
+// is non-empty — for example a browser-reachable gateway in front of a
+// plain-HTTP S3 endpoint. Server-side operations always use the provided
+// client; an empty endpointURL preserves NewEvidenceStore behavior.
+func NewEvidenceStoreForPresignEndpoint(bucket string, client *awss3.Client, endpointURL string) *EvidenceStore {
+	if endpointURL == "" {
+		return NewEvidenceStore(bucket, client)
+	}
+	options := client.Options()
+	options.BaseEndpoint = aws.String(endpointURL)
+	return &EvidenceStore{
+		bucket:  bucket,
+		client:  client,
+		presign: awss3.NewPresignClient(awss3.New(options)),
+	}
+}
+
 // PresignUpload returns a presigned PUT URL bound to the server-generated
 // key and the declared content type, valid for five minutes.
 func (s *EvidenceStore) PresignUpload(key, contentType string, _ int64) (application.UploadGrant, error) {

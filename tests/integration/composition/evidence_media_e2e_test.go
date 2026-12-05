@@ -124,21 +124,126 @@ func TestEvidenceMediaJourney_EndToEnd(t *testing.T) {
 		require.Failf(t, "unexpected failure", "phantom media: expected 422, got %d %v", status, body)
 	}
 
-	// Reviewer gets a read grant; the roster member does not.
+	// Reviewer gets a read grant; the roster member reads back the media
+	// staged under their own recipient.
 	if status, body := post(reviewer, "/api/v1/missions/contracts/"+contractID+"/evidence/media-url",
 		`{"media_uri":"`+mediaURI+`"}`); status != http.StatusOK {
 		require.Failf(t, "unexpected failure", "media-url reviewer: expected 200, got %d %v", status, body)
 	}
-	if status, _ := post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/media-url",
-		`{"media_uri":"`+mediaURI+`"}`); status != http.StatusForbidden {
-		require.Failf(t, "unexpected failure", "media-url member: expected 403, got %d", status)
+	if status, body := post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/media-url",
+		`{"media_uri":"`+mediaURI+`"}`); status != http.StatusOK {
+		require.Failf(t, "unexpected failure", "media-url member own evidence: expected 200, got %d %v", status, body)
 	}
 
-	// The media-backed contract enters review and is adjudicated.
+	// A stored contract-prefix object that was never staged to the member is
+	// still denied to them; a foreign prefix stays invalid for everyone.
+	status, body = post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/upload-url",
+		`{"content_type":"image/png","content_length":1024}`)
+	require.Equal(t, http.StatusCreated, status)
+	unstagedURI, _ := body["media_uri"].(string)
+	require.False(t, unstagedURI == "" || unstagedURI == mediaURI)
+	if status, _ := post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/media-url",
+		`{"media_uri":"`+unstagedURI+`"}`); status != http.StatusForbidden {
+		require.Failf(t, "unexpected failure", "media-url member unstaged object: expected 403, got %d", status)
+	}
+	if status, body := post(reviewer, "/api/v1/missions/contracts/"+contractID+"/evidence/media-url",
+		`{"media_uri":"`+unstagedURI+`"}`); status != http.StatusOK {
+		require.Failf(t, "unexpected failure", "media-url reviewer unstaged object: expected 200, got %d %v", status, body)
+	}
+	if status, body := post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/media-url",
+		`{"media_uri":"evidence/other-contract/x"}`); status != http.StatusUnprocessableEntity || body["code"] != "EVIDENCE_MEDIA_INVALID" {
+		require.Failf(t, "unexpected failure", "media-url member foreign: expected 422 EVIDENCE_MEDIA_INVALID, got %d %v", status, body)
+	}
+
+	// The media-backed contract enters review; while the credit is still
+	// pending the member can reopen their evidence.
 	if status, body := post(player, "/api/v1/missions/contracts/"+contractID+"/submit", `{}`); status != http.StatusOK {
 		require.Failf(t, "unexpected failure", "submit: expected 200, got %d %v", status, body)
 	}
+	if status, body := post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/media-url",
+		`{"media_uri":"`+mediaURI+`"}`); status != http.StatusOK {
+		require.Failf(t, "unexpected failure", "media-url member pending review: expected 200, got %d %v", status, body)
+	}
+
+	// Once adjudicated, the credit is no longer pending: member readback is
+	// denied while the reviewer keeps access.
 	if status, body := post(reviewer, "/api/v1/missions/contracts/"+contractID+"/approve", `{}`); status != http.StatusOK {
 		require.Failf(t, "unexpected failure", "approve: expected 200, got %d %v", status, body)
+	}
+	if status, _ := post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/media-url",
+		`{"media_uri":"`+mediaURI+`"}`); status != http.StatusForbidden {
+		require.Failf(t, "unexpected failure", "media-url member adjudicated: expected 403, got %d", status)
+	}
+	if status, body := post(reviewer, "/api/v1/missions/contracts/"+contractID+"/evidence/media-url",
+		`{"media_uri":"`+mediaURI+`"}`); status != http.StatusOK {
+		require.Failf(t, "unexpected failure", "media-url reviewer adjudicated: expected 200, got %d %v", status, body)
+	}
+}
+
+// Member readback is solo-only: on a real team contract every staged credit
+// carries the team recipient, so no roster member obtains a read grant —
+// while reviewers keep full access.
+func TestEvidenceMediaJourney_TeamMemberDeniedReadback(t *testing.T) {
+	ctx := t.Context()
+	client, err := missiondynamo.NewDynamoDBClient(ctx, "us-east-1", dynamodbTestEndpoint())
+	require.NoError(t, err)
+	err = client.CreateMissionsTable(ctx, "hbk-missions-composition")
+	require.NoError(t, err)
+	clearMissionsTable(t, ctx, client, "hbk-missions-composition")
+
+	// Seed a live 2-member team contract whose staged credit carries media
+	// under the team recipient — HTTP accept always mints a solo roster, so
+	// the team shape is seeded directly.
+	seasonStore := missiondynamo.NewSeasonStore(client, "hbk-missions-composition")
+	require.NoError(t, seasonStore.Save(domain.NewSeason("season-1", domain.SeasonStateActive)))
+	contractStore := missiondynamo.NewContractStore(client, "hbk-missions-composition")
+	offer := domain.NewMissionOffer("offer-team", "BOUNTY_HUNTING", "season-1")
+	contract := domain.NewTeamMissionContract("contract-team", offer, []string{"player-1", "player-2"}, "team-9")
+	terms, _ := domain.NewContractTerms([]domain.Objective{
+		domain.NewObjectiveNamed("objective-1", "o1", "", "BOUNTY_HUNTING", 100, 0, 0),
+	})
+	contract.Terms = terms
+	member, _ := domain.NewCallerIdentity("player-1", nil, nil)
+	require.NoError(t, contract.Start(member))
+	media, err := domain.NewMediaURI("evidence/contract-team/e1", "contract-team")
+	require.NoError(t, err)
+	season := domain.NewSeason("season-1", domain.SeasonStateActive)
+	_, err = contract.ConfirmWithMedia("objective-1", "unit-1", media, season)
+	require.NoError(t, err)
+	require.NoError(t, contractStore.Save(contract))
+
+	server, err := missioncomposition.NewServer(missioncomposition.Config{
+		TableName:   "hbk-missions-composition",
+		DynamoDB:    client,
+		UserSession: tokenSession{},
+		Evidence:    &blobStoreFake{stored: map[string]bool{"evidence/contract-team/e1": true}},
+	})
+	require.NoError(t, err)
+	ts := httptest.NewServer(server)
+	defer ts.Close()
+
+	post := func(tok, body string) int {
+		req, _ := http.NewRequest(http.MethodPost,
+			ts.URL+"/api/v1/missions/contracts/contract-team/evidence/media-url",
+			bytes.NewReader([]byte(body)))
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Authorization", tok)
+		resp, err := http.DefaultClient.Do(req)
+		require.NoError(t, err)
+		defer resp.Body.Close()
+		return resp.StatusCode
+	}
+	mediaBody := `{"media_uri":"evidence/contract-team/e1"}`
+
+	// Both active team members are denied readback of the team-staged media.
+	if status := post(token("player-1"), mediaBody); status != http.StatusForbidden {
+		require.Failf(t, "unexpected failure", "media-url team member player-1: expected 403, got %d", status)
+	}
+	if status := post(token("player-2"), mediaBody); status != http.StatusForbidden {
+		require.Failf(t, "unexpected failure", "media-url team member player-2: expected 403, got %d", status)
+	}
+	// The reviewer still reads the same contract media.
+	if status := post(token("ops-1", "moderator"), mediaBody); status != http.StatusOK {
+		require.Failf(t, "unexpected failure", "media-url reviewer on team media: expected 200, got %d", status)
 	}
 }

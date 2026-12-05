@@ -127,7 +127,7 @@ Given an objective with `unit_limit: 2` and two confirmations recorded, when a t
 
 ### REQ-MCF-008 — Progress a contract through its lifecycle
 
-An `ACCEPTED` contract can be started by a roster member (`IN_PROGRESS`), submitted for review (`PENDING_VALIDATION`), adjudicated by a reviewer (`COMPLETED` or `DISQUALIFIED`), abandoned by the player (`ABANDONED`), or expired when the window closes (`EXPIRED`). Terminal states are irreversible and keep reason and evidence history. `PENDING_VALIDATION` is non-terminal but closed to evidence and media grants; `abandon` and `leave` still apply. A roster member may also **leave** a non-terminal contract individually without terminating it for the rest (see `REQ-MCF-013`). Member transitions (`start`, `submit`, `evidence`) are restricted to members still active on the contract — departures are excluded before the roster-member check passes.
+An `ACCEPTED` contract can be started by a roster member (`IN_PROGRESS`), submitted for review (`PENDING_VALIDATION`), adjudicated by a reviewer (`COMPLETED` or `DISQUALIFIED`), abandoned by the player (`ABANDONED`), or expired when the window closes (`EXPIRED`). Terminal states are irreversible and keep reason and evidence history. `PENDING_VALIDATION` is non-terminal but closed to evidence submission and media upload grants (read grants for staged pending credits still apply per `REQ-MCF-016`); `abandon` and `leave` still apply. A roster member may also **leave** a non-terminal contract individually without terminating it for the rest (see `REQ-MCF-013`). Member transitions (`start`, `submit`, `evidence`) are restricted to members still active on the contract — departures are excluded before the roster-member check passes.
 
 #### SCN-MCF-START — Start an accepted contract
 
@@ -282,7 +282,7 @@ The list accepts `lang` per REQ-MCF-026: each item's embedded `Offer` and its fr
 
 ### REQ-MCF-007 — Confirm evidence only within caller authority
 
-`POST /api/v1/missions/contracts/{contract_id}/evidence` resolves the player from the session. Submission — and evidence media upload grants — is authorized only when the session player is in the contract roster or the caller holds `admin`/`moderator`; otherwise the response is `403` with `FORBIDDEN`. Media read grants additionally require the `admin`/`moderator` role regardless of roster membership.
+`POST /api/v1/missions/contracts/{contract_id}/evidence` resolves the player from the session. Submission — and evidence media upload grants — is authorized only when the session player is in the contract roster or the caller holds `admin`/`moderator`; otherwise the response is `403` with `FORBIDDEN`. Media read grants additionally require either the `admin`/`moderator` role or an active roster member reading a `media_uri` recorded on a pending credit staged under their own player `recipient_id` — see `REQ-MCF-016`.
 
 #### SCN-SEC-EVIDENCE-ROSTER — Roster member confirms
 
@@ -318,19 +318,31 @@ Given a member requests an upload grant with `content_type: application/x-msdown
 
 ### REQ-MCF-016 — Read grant for stored evidence media
 
-`POST /api/v1/missions/contracts/{contract_id}/evidence/media-url` accepts `{"media_uri": "..."}` and returns `200` with `{"download_url"}` — a presigned GET with ~15-minute expiry — when the caller holds `admin` or `moderator` and the `media_uri` belongs to this contract and exists. A roster member without a privileged role receives `403 FORBIDDEN`; an unknown or foreign `media_uri` resolves `422` with `EVIDENCE_MEDIA_INVALID`.
+`POST /api/v1/missions/contracts/{contract_id}/evidence/media-url` accepts `{"media_uri": "..."}` and returns `200` with `{"download_url"}` — a presigned GET with ~15-minute expiry — when either the caller holds `admin` or `moderator` and the `media_uri` belongs to this contract and exists, or the caller is an active roster member and the `media_uri` is recorded on a pending credit of that contract staged under the caller's own player `recipient_id` and the object exists. Member readback is solo-only: team contract credits are staged under the team `recipient_id` and `MeritCredit` has no submitter field, so no team member qualifies. A roster member requesting media not staged under their own player recipient — including media staged under a teammate's recipient, any team-staged media, or any contract-prefix object that was never staged to them — receives `403 FORBIDDEN`; a caller outside the roster without a privileged role receives `403 FORBIDDEN`; an unknown or foreign `media_uri` resolves `422` with `EVIDENCE_MEDIA_INVALID` for every caller class. A `media_uri` left behind by adjudication is no longer pending, so member readback of it is denied.
 
 #### SCN-MCF-MEDIA-READ-REVIEWER — Moderator opens the media
 
 Given a credit recorded `media_uri` for `contract-1`, when a moderator requests a media read grant for it, then the response is `200` with a short-lived `download_url`.
 
-#### SCN-MCF-MEDIA-READ-DENIED — Member cannot read reviewer media
+#### SCN-0078-MEDIA-READ-OWN — Member reads back own staged media
 
-Given a roster member without a privileged role requests a media read grant, when it is evaluated, then the response is `403 FORBIDDEN`.
+Given `player-1` staged evidence whose `media_uri` is recorded on their own pending credit, when `player-1` requests a media read grant for it, then the response is `200` with a `download_url`.
+
+#### SCN-0078-MEDIA-READ-FOREIGN-CREDIT — Member cannot read another member's media
+
+Given a roster member requests a `media_uri` that is not recorded on a pending credit staged under their own player `recipient_id` — including media staged under a teammate's recipient, any media staged under a team recipient, or any contract-prefix object that was never staged to them — when the request is evaluated, then the response is `403` `FORBIDDEN`.
+
+#### SCN-0078-MEDIA-READ-INVALID — Invalid reference unchanged
+
+Given a `media_uri` under a foreign contract prefix, or one that resolves to no stored object, when any caller requests a read grant, then the response is `422` `EVIDENCE_MEDIA_INVALID`.
+
+#### SCN-0078-MEDIA-READ-TEAM-DENIED — No member readback on team contracts
+
+Given an active member of a team contract whose staged credits all carry the team `recipient_id`, when that member requests a media read grant, then the response is `403` `FORBIDDEN`; a moderator requesting the same reference still receives `200`.
 
 ### REQ-MCF-017 — Browser clients can execute the upload grant
 
-The evidence bucket allows cross-origin `PUT` and `HEAD` (and `GET` for reviewer read grants) only from the configured application origins via bucket CORS configuration. Credentials and object keys stay unchanged; CORS governs browser enforcement, not authorization.
+The evidence bucket allows cross-origin `PUT` and `HEAD` (and `GET` for evidence read grants) only from the configured application origins via bucket CORS configuration. Credentials and object keys stay unchanged; CORS governs browser enforcement, not authorization.
 
 #### SCN-MCF-CORS-UPLOAD — Webapp PUT reaches S3
 
@@ -458,11 +470,15 @@ Given an invitee never responds, when the confirmation window lapses, then the p
 
 ### REQ-MCF-022 — Read own contract detail
 
-`GET /api/v1/missions/contracts/{contract_id}` is readable by adjudicators and by active roster members. Reviewers receive the full projection; members receive a minimized view whose `pending_credits` are filtered to their own `recipient_id` and never carry `media_uri` — evidence media stays reachable only through the reviewer read-grant flow. The projection also exposes `rejected_units` — `{objective_id, unit_id, recipient_id}` entries recorded by the adjudicating approve; reviewers see all of them, members only those staged under their own recipient. The embedded offer exposes the same frozen `objectives` and `merit_summary` as the list projection. Departed members and outsiders receive `403 FORBIDDEN`; unknown ids return `404`.
+`GET /api/v1/missions/contracts/{contract_id}` is readable by adjudicators and by active roster members. Reviewers receive the full projection; members receive a minimized view whose `pending_credits` are filtered to their own `recipient_id` and keep `media_uri` so the member can open the evidence read-grant flow (`REQ-MCF-016`) — credits staged under other recipients still surface no `media_uri` and are scoped out entirely. The projection also exposes `rejected_units` — `{objective_id, unit_id, recipient_id}` entries recorded by the adjudicating approve; reviewers see all of them, members only those staged under their own recipient. The embedded offer exposes the same frozen `objectives` and `merit_summary` as the list projection. Departed members and outsiders receive `403 FORBIDDEN`; unknown ids return `404`.
 
 #### SCN-MCF-DETAIL-MEMBER — Member reads own contract
 
-Given a contract with roster [`player-1`], when `player-1` requests `GET /contracts/{id}`, then it returns `200` with the member projection — their own staged credits without media references.
+Given a contract with roster [`player-1`], when `player-1` requests `GET /contracts/{id}`, then it returns `200` with the member projection — their own staged credits including their media references.
+
+#### SCN-0078-DETAIL-OWN-MEDIA — Member sees own evidence reference
+
+Given a contract whose pending credit is staged under `player-1`, when `player-1` requests `GET /contracts/{id}`, then the member projection lists that pending credit WITH its `media_uri`; credits staged under other recipients still arrive without `media_uri`, and the reviewer projection is unchanged.
 
 #### SCN-MCF-DETAIL-OUTSIDER — Non-member denied
 
@@ -528,7 +544,7 @@ Authorization is unchanged — roster membership, adjudicator role, and member-v
 Given a contract accepted from a bilingual offer version, when the member reviews their contracts in English, then the embedded offer and frozen objectives render English declared as English with identical ids and merit figures.
 
 #### SCN-MCF-LANG-DETAIL — Contract detail renders the selected language
-Given a bilingual contract, when an active member or an adjudicator opens it in English, then the title and each frozen objective's name and description render English — while a member still sees only their own staged credits without media references and an adjudicator sees the full view.
+Given a bilingual contract, when an active member or an adjudicator opens it in English, then the title and each frozen objective's name and description render English — while a member still sees only their own staged credits (now including their media references) and an adjudicator sees the full view.
 
 #### SCN-MCF-LANG-QUEUE — Reviewer queue titles localize without loosening access
 Given a bilingual contract awaits adjudication, when a moderator reads the review queue in English, then its title renders English — while a caller without the adjudicator role is still refused regardless of language.
@@ -566,7 +582,7 @@ Given the reviewer selects the local mid-season dataset, when a participating me
 - `POST /api/v1/missions/contracts/{contract_id}/evidence`
 - Request body: `objective_id`, `unit_id`, `season_id`, required `media_uri`.
 - `POST /api/v1/missions/contracts/{contract_id}/evidence/upload-url` — `201 {upload_url, media_uri}`; `400` disallowed type/oversize; `403` outsider; `422` not-in-progress.
-- `POST /api/v1/missions/contracts/{contract_id}/evidence/media-url` — `200 {download_url}`; `403` non-reviewer; `422` `EVIDENCE_MEDIA_INVALID`.
+- `POST /api/v1/missions/contracts/{contract_id}/evidence/media-url` — `200 {download_url}` for a reviewer on any contract media or for an active roster member reading media staged under their own player `recipient_id`; `403` for media not staged to the caller (including all team-staged media) or non-member non-reviewer callers; `422` `EVIDENCE_MEDIA_INVALID`.
 - `POST /api/v1/missions/contracts/{contract_id}/start` — roster member transitions `ACCEPTED` to `IN_PROGRESS`.
 - `POST /api/v1/missions/contracts/{contract_id}/submit` — roster member transitions `IN_PROGRESS` to `PENDING_VALIDATION` when at least one staged credit is media-backed; otherwise `422` `EVIDENCE_REQUIRED`; the active slot is released.
 - `POST /api/v1/missions/contracts/{contract_id}/approve` — `admin`/`moderator` transitions `PENDING_VALIDATION` to `COMPLETED`; one atomic write materializes the staged credits plus the frozen `completion_reward` credit (`objective_id` `COMPLETION`) when non-zero and fully confirmed; `200` returns the written credits.
@@ -641,7 +657,7 @@ Given the reviewer selects the local mid-season dataset, when a participating me
 ## Implementation Notes
 
 - `MissionContract.Confirm` owns the confirmation policy against the frozen `ContractTerms` and stages the computed `MeritCredit` in the contract's `pendingCredits` map; `ConfirmWithMedia` attaches a validated `MediaURI` on the staged credit.
-- Evidence media uses presigned S3 URLs: `EvidenceUploadPresigner` issues contract-prefixed PUT grants (key + content-type bound, ~5min); `EvidenceObjectReader` performs `HeadObject` existence checks and issues reviewer-only GET grants (~15min). The `media_uri` attribute on the `MeritCredit` item is optional and additive — no migration.
+- Evidence media uses presigned S3 URLs: `EvidenceUploadPresigner` issues contract-prefixed PUT grants (key + content-type bound, ~5min); `EvidenceObjectReader` performs `HeadObject` existence checks and issues GET grants (~15min) — reviewer-scoped for any contract media, member-scoped only to media on pending credits under the caller's own player `recipient_id` (`MissionContract.CanReadOwnEvidence`, solo-only). The `media_uri` attribute on the `MeritCredit` item is optional and additive — no migration.
 - `ConfirmObjectiveHandler` persists the contract with its staged credits via `ContractWriter.Save`; `ApproveContractHandler` commits the adjudicated contract plus every materialized credit via `ContractCreditsWriter.SaveApproved`, and the DynamoDB adapter runs one `TransactWriteItems` whose conditional credit puts map `TransactionCanceledException/ConditionalCheckFailed` to `ErrDuplicateConfirmation`.
 - Lifecycle transitions live in `MissionContract` (`Start`, `Submit`, `Approve`, `Reject`, `Abandon`, `Expire`) — `Submit` guarded by roster membership, adjudication guarded by the `admin`/`moderator` role at the application boundary plus the `adminOrModerator` route middleware.
 - `ConfirmationID` centralizes the `contract~objective~unit~recipient` identity using a `~` delimiter that cannot collide with colon-containing contract ids.

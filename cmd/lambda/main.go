@@ -60,7 +60,7 @@ func newHandler() (http.Handler, error) {
 		if err != nil {
 			return nil, fmt.Errorf("failed to create S3 client: %w", err)
 		}
-		evidence = missions3.NewEvidenceStore(bucket, s3Client)
+		evidence = missions3.NewEvidenceStoreForPresignEndpoint(bucket, s3Client, os.Getenv("S3_PRESIGN_ENDPOINT_URL"))
 	}
 
 	var domainEvents application.DomainEventPublisher
