@@ -108,3 +108,42 @@ func TestListDisputes_MemberRejected(t *testing.T) {
 	// Assert
 	require.ErrorIs(t, err, domain.ErrCallerNotAuthorized)
 }
+
+type disputeWriteSpy struct {
+	saved       *domain.MissionContract
+	disputeID   string
+	saveCalls   int
+	createCalls int
+}
+
+func (s *disputeWriteSpy) Save(c *domain.MissionContract) error {
+	s.saved = c
+	s.saveCalls++
+	return nil
+}
+
+func (s *disputeWriteSpy) SaveNewDispute(c *domain.MissionContract, disputeID string) error {
+	s.saved = c
+	s.disputeID = disputeID
+	s.createCalls++
+	return nil
+}
+
+// TEST-APP-MCF-024-001: dispute creation commits through a focused write so
+// persistence can enforce one dispute per contract/objective/member atomically.
+func TestRaiseDispute_UsesFocusedCreationWriter(t *testing.T) {
+	// Arrange
+	contract := inProgressContract(t)
+	reader := &reviewStore{contract: contract}
+	writer := &disputeWriteSpy{}
+	handler := application.NewRaiseDisputeHandler(reader, writer)
+
+	// Act
+	dispute, err := handler.Handle(lifecycleMember(t), contract.ContractID, "obj-a", "wrongly rejected")
+
+	// Assert
+	require.NoError(t, err)
+	require.Equal(t, 1, writer.createCalls)
+	require.Equal(t, dispute.DisputeID, writer.disputeID)
+	require.Zero(t, writer.saveCalls, "creation must not use the overwrite-prone generic save")
+}

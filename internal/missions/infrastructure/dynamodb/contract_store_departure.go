@@ -76,6 +76,6 @@ func departureWriteCondition(contract *domain.MissionContract, departingPlayerID
 	values := map[string]types.AttributeValue{
 		":state": &types.AttributeValueMemberS{Value: string(previousState)},
 	}
-	condition := "attribute_exists(PK) AND #state = :state AND " + departedSetMatch(prior, names, values)
+	condition := "attribute_exists(PK) AND #state = :state AND " + departedSetMatch(prior, names, values) + " AND " + disputeSetMatch(contract.Disputes(), names, values)
 	return condition, names, values
 }

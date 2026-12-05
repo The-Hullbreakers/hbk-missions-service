@@ -1,0 +1,35 @@
+SDK 2026/12/04 16:51:35 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_DisputeCreateAfterVerdictPreservesCommittedVerdict (0.08s)
+    contract_dispute_immutability_test.go:79: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go:79
+        	Error:      	Not equal: 
+        	            	expected: "COMPLETED"
+        	            	actual  : "PENDING_VALIDATION"
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,2 +1,2 @@
+        	            	-(domain.ContractState) (len=9) "COMPLETED"
+        	            	+(domain.ContractState) (len=18) "PENDING_VALIDATION"
+        	            	 
+        	Test:       	TestContractStore_DisputeCreateAfterVerdictPreservesCommittedVerdict
+SDK 2026/12/04 16:51:35 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_DisputeCreatePreservesOtherResolvedDispute (0.05s)
+    contract_dispute_immutability_test.go:128: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go:128
+        	Error:      	Not equal: 
+        	            	expected: "RESOLVED"
+        	            	actual  : "OPEN"
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1,2 +1,2 @@
+        	            	-(domain.DisputeState) (len=8) "RESOLVED"
+        	            	+(domain.DisputeState) (len=4) "OPEN"
+        	            	 
+        	Test:       	TestContractStore_DisputeCreatePreservesOtherResolvedDispute
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	0.451s
+FAIL

@@ -1,0 +1,9 @@
+SDK 2026/12/04 17:29:26 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_StaleWritesCannotRegressCommittedVerdict (0.10s)
+    contract_verdict_race_test.go:109: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_verdict_race_test.go:109
+        	Error:      	An error is expected but got nil.
+        	Test:       	TestContractStore_StaleWritesCannotRegressCommittedVerdict
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	0.777s
+FAIL

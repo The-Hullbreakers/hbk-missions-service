@@ -1,0 +1,5 @@
+Independent review results — 2026-12-05
+
+Security review: no blocking, high, or medium findings. Reviewed credential exposure, shell safety, CI permissions/trust boundaries, Go 1.27.4 supply-chain/toolchain implications, authN/authZ weakening, production behavior, and evidence integrity. Confirmed no production code or workflow/IAM/dependency change. Informational notes only: future Go patch bumps must move go.mod and the workflow contract together; historical raw coverage profiles are large but consistent with existing evidence practice.
+
+PR review: no blocking, high, or medium findings. Confirmed internal/ is untouched, tests characterize real public-boundary behavior rather than padding, assertions match production error mappings, evidence is coherent, and the 4119-statement probe is clearly labeled as an estimate versus the final 4118/4570 validator result. Low observations were a dead SetPathValue setup line and documentation nuance; the dead line was removed and the documentation was corrected before finalizing this evidence.

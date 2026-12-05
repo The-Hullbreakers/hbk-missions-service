@@ -1,0 +1,18 @@
+$ go test -count=1 ./tests/unit/missions/application -run ^^(TestRejectContract_UsesFocusedRejectionWriter|TestRaiseDispute_UsesFocusedCreationWriter)$
+--- FAIL: TestRejectContract_UsesFocusedRejectionWriter (0.00s)
+    contract_reject_test.go:87: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/unit/missions/application/contract_reject_test.go:87
+        	Error:      	Not equal: 
+        	            	expected: 1
+        	            	actual  : 0
+        	Test:       	TestRejectContract_UsesFocusedRejectionWriter
+--- FAIL: TestRaiseDispute_UsesFocusedCreationWriter (0.00s)
+    dispute_test.go:146: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/unit/missions/application/dispute_test.go:146
+        	Error:      	Not equal: 
+        	            	expected: 1
+        	            	actual  : 0
+        	Test:       	TestRaiseDispute_UsesFocusedCreationWriter
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/unit/missions/application	0.163s
+FAIL

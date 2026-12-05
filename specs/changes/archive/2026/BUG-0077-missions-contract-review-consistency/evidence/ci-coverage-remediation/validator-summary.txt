@@ -1,0 +1,17 @@
+Full validator result — 2026-12-05
+
+command: DYNAMODB_TEST_PORT=18100 S3_TEST_PORT=14567 DYNAMODB_TEST_ENDPOINT=http://localhost:18100 S3_TEST_ENDPOINT=http://localhost:14567 bash tools/validate-sdd-change.sh
+toolchain: go1.27.4 (selected automatically from go.mod)
+result: PASS, exit 0
+
+gofmt: clean
+go vet -tags=integration ./...: PASS
+unit tests: PASS
+integration tests with -tags=integration: PASS
+race detector over unit+integration tagged scopes: PASS
+project coverage: 90.11% (4118/4570 statements) >= 90%
+domain coverage: 95.47% (928/972 statements)
+application coverage: 93.27% (818/877 statements)
+dynamodb coverage: 86.93% (1317/1515 statements)
+
+Ports were overridden only to avoid colliding with pre-existing local test containers; the validator commands and coverage scope are unchanged. Raw output: validator.log. The generated raw coverage profile is intentionally not committed because coverage-*.out files are repository-local artifacts.

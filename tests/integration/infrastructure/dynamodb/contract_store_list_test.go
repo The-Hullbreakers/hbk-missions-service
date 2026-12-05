@@ -21,7 +21,7 @@ func newContractStoreForList(t *testing.T, table string) *missiondynamo.Contract
 
 func TestContractStore_ListByPlayer_FiltersRosterSeasonAndStatus(t *testing.T) {
 	// Arrange
-	store := newContractStoreForList(t, "hbk-missions-contract-list-1")
+	store := newContractStoreForList(t, uniqueChg0053Table("list-filter"))
 	offer := domain.NewMissionOffer("offer-1", "BOUNTY", "season-1")
 	mine := domain.NewMissionContract("c1", offer, []string{"player-1"})
 	otherPlayer := domain.NewMissionContract("c2", offer, []string{"player-2"})
@@ -44,7 +44,7 @@ func TestContractStore_ListByPlayer_FiltersRosterSeasonAndStatus(t *testing.T) {
 
 func TestContractStore_ListByPlayer_StatusAllReturnsTerminal(t *testing.T) {
 	// Arrange
-	store := newContractStoreForList(t, "hbk-missions-contract-list-2")
+	store := newContractStoreForList(t, uniqueChg0053Table("list-all"))
 	offer := domain.NewMissionOffer("offer-1", "BOUNTY", "season-1")
 	active := domain.NewMissionContract("c1", offer, []string{"player-1"})
 	done := domain.NewMissionContractFromState("c2", offer, []string{"player-1"}, domain.ContractCompleted, true, "", "season-1", nil, nil, nil)

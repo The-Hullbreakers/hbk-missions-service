@@ -1,0 +1,38 @@
+$ gofmt -l .
+gofmt_exit:0
+$ go vet ./...
+vet_exit:0
+$ go build ./...
+build_exit:0
+$ go test -count=1 ./tests/unit/...
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/application	0.204s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/domain	0.246s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/dynamodb	0.166s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/session	0.173s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/interface/http	0.180s
+unit_exit:0
+$ go test -count=1 -p=1 ./tests/integration/...
+ok  	github.com/hbk/hbk-missions-service/tests/integration/composition	5.206s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/http	0.197s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure	0.132s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	24.309s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/membership	3.170s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/s3	0.212s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/session	0.186s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/sns	0.171s
+integration_exit:0
+$ go test -count=1 -race -p=1 ./tests/unit/... ./tests/integration/...
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/application	1.194s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/domain	1.186s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/dynamodb	1.195s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/session	1.189s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/interface/http	1.203s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/composition	6.431s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/http	1.235s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure	1.156s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	25.728s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/membership	4.161s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/s3	1.219s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/session	1.276s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/sns	1.178s
+race_exit:0

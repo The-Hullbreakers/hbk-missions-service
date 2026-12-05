@@ -1,0 +1,20 @@
+$ gofmt -l .
+$ go vet ./...
+vet_exit:0
+$ go test -count=1 ./tests/unit/...
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/application	0.146s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/domain	0.143s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/dynamodb	0.140s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/session	0.134s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/interface/http	0.142s
+unit_exit:0
+$ go test -count=1 -p=1 ./tests/integration/...
+ok  	github.com/hbk/hbk-missions-service/tests/integration/composition	0.975s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/http	0.152s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure	0.139s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	5.240s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/membership	3.148s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/s3	0.370s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/session	0.284s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/sns	0.156s
+integration_exit:0

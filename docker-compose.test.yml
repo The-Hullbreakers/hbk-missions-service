@@ -1,7 +1,6 @@
 services:
   dynamodb-local:
     image: amazon/dynamodb-local:latest
-    container_name: hbk-missions-dynamodb-test
     ports:
       - "${DYNAMODB_TEST_PORT:-18000}:8000"
     environment:
@@ -11,7 +10,6 @@ services:
     command: "-jar DynamoDBLocal.jar -sharedDb -inMemory"
   localstack-s3:
     image: localstack/localstack:3.0.2
-    container_name: hbk-missions-s3-test
     ports:
       - "${S3_TEST_PORT:-14566}:4566"
     environment:

@@ -29,6 +29,7 @@ var (
 	ErrPhaseNotUnlocked               = errors.New("objective belongs to a phase not yet unlocked")
 	ErrDisputesPending                = errors.New("open disputes block exit")
 	ErrDisputeStateInvalid            = errors.New("dispute is already resolved")
+	ErrDisputeAlreadyExists           = errors.New("dispute already exists")
 	ErrDisputeNotFound                = errors.New("dispute not found")
 	ErrNoActiveSeason                 = errors.New("no active season")
 	ErrSeasonMismatch                 = errors.New("season mismatch")

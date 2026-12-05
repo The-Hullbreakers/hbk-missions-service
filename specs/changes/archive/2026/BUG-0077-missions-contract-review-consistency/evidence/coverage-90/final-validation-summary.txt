@@ -1,0 +1,24 @@
+SUPERSEDED 2026-12-05: this measurement was produced with Go 1.27.0, whose coverage instrumentation duplicates statement counts (golang/go#80974). Do not use it as gate evidence; see the post-archive CI remediation evidence and corrected Go 1.27.4 measurement.
+
+Final post-restoration validation — 2026-12-04
+
+static/unit validation: PASS
+gofmt clean; go vet -tags=integration ./... PASS; go build ./... PASS;
+go test ./tests/unit/... PASS; workflow contract PASS;
+python3 -m unittest discover -s tests/unit/seeds -v PASS (73 tests).
+
+integration tagged suite: PASS, exit 0
+command: AWS_EC2_METADATA_DISABLED=true go test -count=1 -tags=integration -p=1 ./tests/integration/...
+
+race tagged suite: PASS, exit 0
+command: AWS_EC2_METADATA_DISABLED=true go test -race -count=1 -tags=integration -p=1 ./tests/unit/... ./tests/integration/...
+
+coverage tagged suite: PASS, exit 0
+command: AWS_EC2_METADATA_DISABLED=true go test -count=1 -tags=integration -p=1 -coverpkg=./internal/... -coverprofile=coverage-project.out ./tests/unit/... ./tests/integration/...
+project coverage: 90.14% (4669/5180 unique statements) >= 90%
+affected BUG-0077 production scope: 93.26% (636/682)
+
+mid-season preview script: PASS, exit 0
+bash tools/test-mid-season-preview.sh http://127.0.0.1:18000
+
+post-review low-finding fixes: focused verdict/dispute integration tests PASS; focused race PASS; full uncached tagged race PASS; full tagged coverage PASS; mid-season preview script PASS.

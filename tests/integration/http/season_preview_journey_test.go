@@ -8,6 +8,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"testing"
 	"time"
 
@@ -19,6 +20,7 @@ import (
 
 	"github.com/hbk/hbk-missions-service/internal/missions/composition"
 	missiondynamo "github.com/hbk/hbk-missions-service/internal/missions/infrastructure/dynamodb"
+	preview "github.com/hbk/hbk-missions-service/tests/integration/testsupport/preview"
 )
 
 type previewJourneySession struct{ userID string }
@@ -34,10 +36,16 @@ func (previewJourneySession) HasRole(map[string]any, string) bool { return false
 
 // TEST-0055-006: public routes render the preview through real composition.
 func TestSeasonPreviewJourney(t *testing.T) {
-	runSeasonPreviewJourney(t, "http://localhost:8000", false)
+	endpoint := os.Getenv("DYNAMODB_TEST_ENDPOINT")
+	if endpoint == "" {
+		endpoint = "http://localhost:18000"
+	}
+	table := "hbk-missions-preview-mid-season-http"
+	preview.SeedMidSeason(t, endpoint, table)
+	runSeasonPreviewJourney(t, endpoint, table, false)
 }
 
-func runSeasonPreviewJourney(t *testing.T, endpoint string, calendar bool) {
+func runSeasonPreviewJourney(t *testing.T, endpoint, table string, calendar bool) {
 	t.Helper()
 	// Arrange
 	ctx, cancel := context.WithCancel(context.Background())
@@ -45,7 +53,7 @@ func runSeasonPreviewJourney(t *testing.T, endpoint string, calendar bool) {
 	db, err := missiondynamo.NewDynamoDBClient(ctx, "us-east-1", endpoint)
 	require.NoError(t, err)
 	result, err := db.Client().Query(ctx, &dynamodb.QueryInput{
-		TableName:              aws.String("hbk-missions-preview-mid-season"),
+		TableName:              aws.String(table),
 		ConsistentRead:         aws.Bool(true),
 		KeyConditionExpression: aws.String("PK = :pk"),
 		ExpressionAttributeValues: map[string]types.AttributeValue{
@@ -59,7 +67,7 @@ func runSeasonPreviewJourney(t *testing.T, endpoint string, calendar bool) {
 	require.NotEmpty(t, roster)
 	member := roster[0].(*types.AttributeValueMemberS).Value
 	handler, err := composition.NewServer(composition.Config{
-		TableName: "hbk-missions-preview-mid-season", DynamoDB: db,
+		TableName: table, DynamoDB: db,
 		UserSession:     previewJourneySession{userID: member},
 		ShutdownContext: ctx, SchedulerTick: time.Hour,
 	})

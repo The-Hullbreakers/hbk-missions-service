@@ -1,0 +1,20 @@
+{"applied": true, "calendar_pending": false, "counts": {"CONTRACT": 4, "DEFINITION": 74, "MERIT_CREDIT": 20, "OFFER": 37, "SEASON": 1}, "pending": 0, "scenario": "mid-season", "stale": 0, "table": "hbk-missions-preview-mid-season"}
+=== RUN   TestMidSeasonPreviewCalendar
+SDK 2026/12/05 08:38:27 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+=== RUN   TestMidSeasonPreviewCalendar/current-season
+=== RUN   TestMidSeasonPreviewCalendar/offers
+=== RUN   TestMidSeasonPreviewCalendar/statistics
+=== RUN   TestMidSeasonPreviewCalendar/leaderboard
+=== RUN   TestMidSeasonPreviewCalendar/my-contracts
+=== RUN   TestMidSeasonPreviewCalendar/missing-auth
+=== RUN   TestMidSeasonPreviewCalendar/no-rollover-after-break
+--- PASS: TestMidSeasonPreviewCalendar (0.04s)
+    --- PASS: TestMidSeasonPreviewCalendar/current-season (0.00s)
+    --- PASS: TestMidSeasonPreviewCalendar/offers (0.01s)
+    --- PASS: TestMidSeasonPreviewCalendar/statistics (0.01s)
+    --- PASS: TestMidSeasonPreviewCalendar/leaderboard (0.00s)
+    --- PASS: TestMidSeasonPreviewCalendar/my-contracts (0.00s)
+    --- PASS: TestMidSeasonPreviewCalendar/missing-auth (0.00s)
+    --- PASS: TestMidSeasonPreviewCalendar/no-rollover-after-break (0.00s)
+PASS
+ok  	github.com/hbk/hbk-missions-service/tests/integration/http	0.369s

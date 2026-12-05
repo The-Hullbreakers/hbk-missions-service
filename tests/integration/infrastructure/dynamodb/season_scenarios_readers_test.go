@@ -4,10 +4,6 @@ package dynamodb_test
 
 import (
 	"context"
-	"os"
-	"os/exec"
-	"path/filepath"
-	"runtime"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -16,24 +12,15 @@ import (
 	"github.com/hbk/hbk-missions-service/internal/missions/application"
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
 	missiondynamo "github.com/hbk/hbk-missions-service/internal/missions/infrastructure/dynamodb"
+	preview "github.com/hbk/hbk-missions-service/tests/integration/testsupport/preview"
 )
 
 // TEST-0055-005: the existing use cases can read the persistent local preview.
 func TestSeasonScenarioReaders(t *testing.T) {
 	// Arrange
-	_, source, _, _ := runtime.Caller(0)
-	root := filepath.Join(filepath.Dir(source), "../../../..")
-	endpoint := "http://localhost:8000"
-	table := "hbk-missions-preview-mid-season"
-	command := exec.Command("python3", "-B", filepath.Join(root, "scripts/seed_season_scenarios.py"),
-		"--scenario", "mid-season", "--endpoint-url", endpoint, "--apply")
-	command.Dir = root
-	command.Env = append(os.Environ(), "AWS_ACCESS_KEY_ID=dummy", "AWS_SECRET_ACCESS_KEY=dummy",
-		"AWS_EC2_METADATA_DISABLED=true", "AWS_DEFAULT_REGION=us-east-1", "AWS_SESSION_TOKEN=")
-	// Act
-	output, runErr := command.CombinedOutput()
-	// Assert
-	require.NoError(t, runErr, string(output))
+	endpoint := dynamodbTestEndpoint()
+	table := "hbk-missions-preview-mid-season-readers"
+	preview.SeedMidSeason(t, endpoint, table)
 	client, err := missiondynamo.NewDynamoDBClient(context.Background(), "us-east-1", endpoint)
 	require.NoError(t, err)
 	seasons := missiondynamo.NewSeasonStore(client, table)

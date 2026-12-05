@@ -41,20 +41,48 @@ echo "=== gofmt ==="
 gofmt -l .
 
 echo "=== go vet ==="
-go vet ./...
+go vet -tags=integration ./...
 
 echo "=== unit tests ==="
 go test ./tests/unit/...
 
 echo "=== integration tests ==="
-go test -p=1 ./tests/integration/...
+go test -tags=integration -p=1 ./tests/integration/...
 
 echo "=== race detector ==="
-go test -race -p=1 ./tests/unit/... ./tests/integration/...
+go test -race -tags=integration -p=1 ./tests/unit/... ./tests/integration/...
 
-echo "=== coverage (domain, application, affected infrastructure) ==="
-go test -coverpkg=./internal/missions/domain -coverprofile=coverage-domain.out ./tests/unit/missions/domain
-go test -coverpkg=./internal/missions/application -coverprofile=coverage-app.out ./tests/unit/missions/application
-go test -coverpkg=./internal/missions/infrastructure/dynamodb -coverprofile=coverage-infra.out ./tests/integration/infrastructure/dynamodb
+echo "=== coverage (project >= 90%) ==="
+go test -count=1 -tags=integration -p=1 -coverpkg=./internal/... -coverprofile=coverage-project.out ./tests/unit/... ./tests/integration/...
+python3 - <<'PY'
+from pathlib import Path
+
+rows = {}
+for line in Path("coverage-project.out").read_text().splitlines()[1:]:
+    location, statements, count = line.rsplit(" ", 2)
+    key = (location, int(statements))
+    rows[key] = rows.get(key, False) or int(count) > 0
+
+
+def coverage(prefix):
+    selected = [(statements, covered) for (location, statements), covered in rows.items() if location.startswith(prefix)]
+    total = sum(statements for statements, _ in selected)
+    covered = sum(statements for statements, covered in selected if covered)
+    return covered, total, (covered / total * 100) if total else 0.0
+
+
+def report(label, prefix):
+    covered, total, percent = coverage(prefix)
+    print(f"{label}: {percent:.2f}% ({covered}/{total} statements)")
+    return percent
+
+
+project = report("project coverage", "github.com/hbk/hbk-missions-service/internal/")
+report("domain coverage", "github.com/hbk/hbk-missions-service/internal/missions/domain/")
+report("application coverage", "github.com/hbk/hbk-missions-service/internal/missions/application/")
+report("dynamodb coverage", "github.com/hbk/hbk-missions-service/internal/missions/infrastructure/dynamodb/")
+if project < 90.0:
+    raise SystemExit("project coverage is below the required 90% or the coverage scope is empty")
+PY
 
 echo "=== SDD validation passed ==="

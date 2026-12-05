@@ -59,20 +59,25 @@ func phasesFromItem(item map[string]types.AttributeValue, key string) []domain.P
 	return phases
 }
 
-// disputesToAttribute serializes each dispute as a map so the opened/resolved
+// disputeToAttribute serializes one dispute as a map so the opened/resolved
 // lifecycle round-trips on the contract item.
+func disputeToAttribute(d domain.Dispute) types.AttributeValue {
+	return &types.AttributeValueMemberM{Value: map[string]types.AttributeValue{
+		"DisputeID":   &types.AttributeValueMemberS{Value: d.DisputeID},
+		"ContractID":  &types.AttributeValueMemberS{Value: d.ContractID},
+		"ObjectiveID": &types.AttributeValueMemberS{Value: d.ObjectiveID},
+		"RaisedBy":    &types.AttributeValueMemberS{Value: d.RaisedBy},
+		"Reason":      &types.AttributeValueMemberS{Value: d.Reason},
+		"State":       &types.AttributeValueMemberS{Value: string(d.State)},
+		"ResolvedBy":  &types.AttributeValueMemberS{Value: d.ResolvedBy},
+	}}
+}
+
+// disputesToAttribute serializes disputes in list form.
 func disputesToAttribute(disputes []domain.Dispute) types.AttributeValue {
 	members := make([]types.AttributeValue, 0, len(disputes))
 	for _, d := range disputes {
-		members = append(members, &types.AttributeValueMemberM{Value: map[string]types.AttributeValue{
-			"DisputeID":   &types.AttributeValueMemberS{Value: d.DisputeID},
-			"ContractID":  &types.AttributeValueMemberS{Value: d.ContractID},
-			"ObjectiveID": &types.AttributeValueMemberS{Value: d.ObjectiveID},
-			"RaisedBy":    &types.AttributeValueMemberS{Value: d.RaisedBy},
-			"Reason":      &types.AttributeValueMemberS{Value: d.Reason},
-			"State":       &types.AttributeValueMemberS{Value: string(d.State)},
-			"ResolvedBy":  &types.AttributeValueMemberS{Value: d.ResolvedBy},
-		}})
+		members = append(members, disputeToAttribute(d))
 	}
 	return &types.AttributeValueMemberL{Value: members}
 }

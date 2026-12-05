@@ -2,6 +2,7 @@ package dynamodb
 
 import (
 	"context"
+	"slices"
 	"strconv"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
@@ -22,9 +23,11 @@ import (
 func (s *ContractStore) SaveApproved(contract *domain.MissionContract, credits []domain.MeritCredit) error {
 	ctx := context.Background()
 
-	names := map[string]string{}
-	values := map[string]types.AttributeValue{}
-	condition := "attribute_exists(PK) AND " + departedSetMatch(contract.Departures(), names, values)
+	names := map[string]string{"#state": "State"}
+	values := map[string]types.AttributeValue{
+		":pending_validation": &types.AttributeValueMemberS{Value: string(domain.ContractPendingValidation)},
+	}
+	condition := "attribute_exists(PK) AND #state = :pending_validation AND " + departedSetMatch(contract.Departures(), names, values) + " AND " + disputeSetMatch(contract.Disputes(), names, values)
 	items := []types.TransactWriteItem{
 		{Put: &types.Put{
 			TableName:                 aws.String(s.tableName),
@@ -49,10 +52,37 @@ func (s *ContractStore) SaveApproved(contract *domain.MissionContract, credits [
 	// contract, and completed-contract count is a standing tie-break input.
 	// Approval therefore always carries the season adjudication fence.
 	err := s.saveCreditBearing(ctx, contract.SeasonID, items)
+	if conditionalCheckFailedAt(err, 1) {
+		return s.approvalStateConflict(contract)
+	}
 	if dup := duplicateOnConditionalFail(err, creditStart+1, len(items)+1); dup != nil {
 		return dup
 	}
 	return err
+}
+
+// approvalStateConflict preserves the existing exactly-once signal for a true
+// retry of the same verdict, while any different or opposite verdict is a
+// stale-review conflict because the stored row is no longer pending.
+func (s *ContractStore) approvalStateConflict(contract *domain.MissionContract) error {
+	stored, err := s.get(contract.ContractID, true)
+	if err != nil {
+		return domain.ErrContractNotPendingValidation
+	}
+	if stored.State == domain.ContractCompleted && slices.Equal(stored.RejectedUnits(), contract.RejectedUnits()) {
+		return domain.ErrDuplicateConfirmation
+	}
+	return verdictFenceConflict(contract, stored)
+}
+
+// verdictFenceConflict distinguishes a verdict written against a non-pending
+// contract from a pending contract whose departure/dispute fence moved after
+// the reviewer read it.
+func verdictFenceConflict(candidate, stored *domain.MissionContract) error {
+	if stored.State != domain.ContractPendingValidation {
+		return domain.ErrContractNotPendingValidation
+	}
+	return domain.ErrContractStateInvalid
 }
 
 // rosterReleaseTx removes the contract id from each roster member's active set;

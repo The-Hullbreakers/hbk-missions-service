@@ -1,0 +1,8 @@
+SUPERSEDED 2026-12-05: produced with Go 1.27.0 coverage instrumentation affected by golang/go#80974; not valid absolute coverage-gate evidence.
+
+project coverage: 90.14% (4669/5180 statements)
+domain coverage: 95.66% (969/1013 statements)
+application coverage: 93.13% (841/903 statements)
+dynamodb coverage: 88.76% (1659/1869 statements)
+required project coverage: >= 90.00%
+result: PASS

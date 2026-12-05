@@ -18,7 +18,8 @@ func TestContractStore_DisputesRoundTrip(t *testing.T) {
 	require.NoError(t, err)
 	clearMissionsTable(t, ctx, client, "hbk-missions")
 
-	// Arrange — contract carrying one open + one resolved dispute
+	// Arrange — contract persisted, then one open + one resolved dispute
+	// committed through the focused dispute writers.
 	store := missiondynamo.NewContractStore(client, "hbk-missions")
 	offer := domain.NewMissionOffer("offer-1", "BOUNTY", "season-1")
 	contract := domain.NewMissionContract("contract-d1", offer, []string{"player-1"})
@@ -26,18 +27,27 @@ func TestContractStore_DisputesRoundTrip(t *testing.T) {
 	objB := domain.NewObjectiveNamed("obj-b", "b", "", "BOUNTY", 20, 0, 0)
 	terms, _ := domain.NewContractTerms([]domain.Objective{objA, objB})
 	contract.Terms = terms
+	require.NoError(t, store.Save(contract))
 	member, _ := domain.NewCallerIdentity("player-1", nil, nil)
 
-	open, err := contract.RaiseDispute(member, "obj-a", "still contested")
+	openSnapshot, err := store.Get("contract-d1")
 	require.NoError(t, err)
-	resolved, err := contract.RaiseDispute(member, "obj-b", "was contested")
+	open, err := openSnapshot.RaiseDispute(member, "obj-a", "still contested")
 	require.NoError(t, err)
-	err = contract.ResolveDispute(resolved.DisputeID, "mod-1")
+	require.NoError(t, store.SaveNewDispute(openSnapshot, open.DisputeID))
+
+	resolvedSnapshot, err := store.Get("contract-d1")
 	require.NoError(t, err)
+	resolved, err := resolvedSnapshot.RaiseDispute(member, "obj-b", "was contested")
+	require.NoError(t, err)
+	require.NoError(t, store.SaveNewDispute(resolvedSnapshot, resolved.DisputeID))
+
+	resolveSnapshot, err := store.Get("contract-d1")
+	require.NoError(t, err)
+	require.NoError(t, resolveSnapshot.ResolveDispute(resolved.DisputeID, "mod-1"))
+	require.NoError(t, store.SaveResolvedDispute(resolveSnapshot, resolved.DisputeID, "mod-1"))
 
 	// Act
-	err = store.Save(contract)
-	require.NoError(t, err)
 	loaded, err := store.Get("contract-d1")
 
 	// Assert

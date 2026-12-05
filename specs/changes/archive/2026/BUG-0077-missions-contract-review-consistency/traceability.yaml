@@ -1,0 +1,234 @@
+---
+change_id: BUG-0077
+artifact: traceability
+status: implemented
+updated: 2026-12-05
+---
+
+canonical:
+  - capability: mission-contract-fulfillment
+    path: specs/capabilities/mission-contract-fulfillment/spec.md
+    action: modify
+
+defects:
+  - bug_id: BUG-0077-01
+    title: Competing verdicts can corrupt adjudication
+    classification: production_defect_concurrency
+    reg_id: REG-0077-01
+    requirements: [REQ-MCF-020]
+    stories: [US-0077-01]
+  - bug_id: BUG-0077-02
+    title: Submission keeps active slots occupied
+    classification: production_defect
+    reg_id: REG-0077-02
+    requirements: [REQ-MCF-019]
+    stories: [US-0077-02]
+  - bug_id: BUG-0077-03
+    title: Review queue silently stops at the first DynamoDB page
+    classification: production_defect
+    reg_id: REG-0077-03
+    requirements: [REQ-MCF-021]
+    stories: [US-0077-03]
+  - bug_id: BUG-0077-04
+    title: Re-raising a dispute can erase moderator resolution
+    classification: production_defect_security_cwe_863
+    reg_id: REG-0077-04
+    requirements: [REQ-MCF-024]
+    stories: [US-0077-04]
+
+requirements:
+  - req_id: REQ-MCF-019
+    title: Submit a contract for review — atomic active-slot release
+    scenarios: [SCN-MCF-SUBMIT-SLOT-RELEASED]
+    tasks: [T-6, T-12]
+    tests: [TEST-INF-MCF-019-001, TEST-INF-MCF-019-002, TEST-E2E-MB-003-002]
+    production_files:
+      - internal/missions/infrastructure/dynamodb/contract_store.go
+    gates: [Gate 3-BOUNDARY]
+  - req_id: REQ-MCF-020
+    title: Adjudicate a pending contract — exclusive verdict writes
+    scenarios: [SCN-MCF-VERDICT-REJECT-AFTER-APPROVE, SCN-MCF-VERDICT-APPROVE-AFTER-REJECT]
+    tasks: [T-1, T-4, T-5, T-11]
+    tests: [TEST-APP-MCF-020-001, TEST-INF-MCF-020-001, TEST-INF-MCF-020-002, TEST-INF-MCF-020-004, TEST-INF-MCF-020-005, TEST-E2E-MCF-020-003]
+    production_files:
+      - internal/missions/application/review_contract.go
+      - internal/missions/infrastructure/dynamodb/contract_store_review.go
+      - internal/missions/infrastructure/dynamodb/contract_store_reject.go
+    gates: [Gate 3-APPLICATION, Gate 3-BOUNDARY]
+  - req_id: REQ-MCF-021
+    title: List the pending review queue — complete pagination
+    scenarios: [SCN-MCF-QUEUE-PAGED]
+    tasks: [T-7, T-13]
+    tests: [TEST-INF-MCF-021-001]
+    production_files:
+      - internal/missions/infrastructure/dynamodb/contract_store_list.go
+    gates: [Gate 3-BOUNDARY]
+  - req_id: REQ-MCF-024
+    title: Dispute an adjudication outcome — unique immutable creation
+    scenarios: [SCN-MCF-DISPUTE-DUPLICATE, SCN-MCF-DISPUTE-RESOLUTION-IMMUTABLE]
+    tasks: [T-2, T-3, T-4, T-8, T-9, T-14]
+    tests: [TEST-APP-MCF-024-001, TEST-APP-MCF-024-002, TEST-DOM-MCF-024-001, TEST-INF-MCF-024-001, TEST-INF-MCF-024-002, TEST-INF-MCF-024-003, TEST-INF-MCF-024-004, TEST-INF-MCF-024-005, TEST-INF-MCF-024-006, TEST-INF-MCF-024-007, TEST-HTTP-MCF-024-001, TEST-E2E-MCF-024-001]
+    production_files:
+      - internal/missions/application/dispute.go
+      - internal/missions/domain/dispute.go
+      - internal/missions/domain/errors.go
+      - internal/missions/infrastructure/dynamodb/contract_store_dispute.go
+      - internal/missions/infrastructure/dynamodb/contract_store_dispute_resolution.go
+      - internal/missions/interface/http/errors.go
+    gates: [Gate 3-APPLICATION, Gate 3-DOMAIN, Gate 3-BOUNDARY]
+
+tests:
+  - test_id: TEST-APP-MCF-020-001
+    title: Rejection uses the focused verdict write
+    layer: application
+    task: T-1
+    path: tests/unit/missions/application/contract_reject_test.go
+    command: go test -count=1 ./tests/unit/missions/application -run '^TestRejectContract_UsesFocusedRejectionWriter$'
+    expected_red: rejection writer is never invoked
+  - test_id: TEST-APP-MCF-024-001
+    title: Raising a new dispute uses the focused creation write
+    layer: application
+    task: T-2
+    path: tests/unit/missions/application/dispute_test.go
+    command: go test -count=1 ./tests/unit/missions/application -run '^TestRaiseDispute_UsesFocusedCreationWriter$'
+    expected_red: creation writer is never invoked
+  - test_id: TEST-DOM-MCF-024-001
+    title: Duplicate dispute identity is rejected
+    layer: domain
+    task: T-3
+    path: tests/unit/missions/domain/contract_dispute_immutability_test.go
+    command: go test -count=1 ./tests/unit/missions/domain -run '^TestRaiseDispute_Duplicate'
+    expected_red: second create succeeds or erases resolution
+  - test_id: TEST-INF-MCF-020-001
+    title: Rejection cannot overwrite committed approval
+    layer: infrastructure
+    task: T-5
+    path: tests/integration/infrastructure/dynamodb/contract_verdict_race_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_RejectionCannotOverwriteCommittedApproval$'
+    expected_red: stale rejection commits and leaves disqualified contract plus credits
+  - test_id: TEST-INF-MCF-020-002
+    title: Approval cannot overwrite committed rejection
+    layer: infrastructure
+    task: T-5
+    path: tests/integration/infrastructure/dynamodb/contract_verdict_race_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_ApprovalCannotOverwriteCommittedRejection$'
+    expected_red: stale approval commits credits after rejection
+  - test_id: TEST-INF-MCF-019-001
+    title: Submit releases active slots and keeps definition reservation
+    layer: infrastructure
+    task: T-6
+    path: tests/integration/infrastructure/dynamodb/contract_store_submit_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_SubmitReleasesActiveSlotsAndKeepsDefinitionReservation$'
+    expected_red: active slot remains occupied
+  - test_id: TEST-INF-MCF-021-001
+    title: Review queue reads all DynamoDB pages
+    layer: infrastructure
+    task: T-7
+    path: tests/integration/infrastructure/dynamodb/contract_store_list_pagination_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_ListPendingReviewReadsAllPages$'
+    expected_red: later-page pending contract is omitted
+  - test_id: TEST-INF-MCF-024-001
+    title: Stale dispute create cannot overwrite resolution
+    layer: infrastructure
+    task: T-8
+    path: tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_StaleDisputeCreateCannotOverwriteResolution$'
+    expected_red: resolution is overwritten or creation port is missing
+  - test_id: TEST-HTTP-MCF-024-001
+    title: Re-raising a resolved dispute returns DISPUTE_ALREADY_EXISTS
+    layer: http
+    task: T-9
+    path: tests/integration/http/contract_disputes_test.go
+    command: go test -count=1 ./tests/integration/http -run '^TestDisputeEndpoint_ReraiseResolvedDisputeRejected$'
+    expected_red: endpoint returns 201 and replaces the resolution
+  - test_id: TEST-APP-MCF-024-002
+    title: Resolution uses the focused entry write
+    layer: application
+    task: T-14
+    path: tests/unit/missions/application/dispute_resolution_test.go
+    command: go test -count=1 ./tests/unit/missions/application -run '^TestResolveDispute_UsesFocusedResolutionWriter$'
+    expected_red: characterization — added during independent-review hardening; creation overwrite risk already RED in infrastructure
+  - test_id: TEST-INF-MCF-024-002
+    title: Dispute create after verdict preserves committed verdict
+    layer: infrastructure
+    task: T-14
+    path: tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_DisputeCreateAfterVerdictPreservesCommittedVerdict$'
+    expected_red: stale aggregate put restores PENDING_VALIDATION
+  - test_id: TEST-INF-MCF-024-003
+    title: Dispute create preserves another resolved dispute
+    layer: infrastructure
+    task: T-14
+    path: tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_DisputeCreatePreservesOtherResolvedDispute$'
+    expected_red: stale aggregate put reopens the other dispute
+  - test_id: TEST-INF-MCF-024-004
+    title: Dispute resolution after verdict preserves committed verdict
+    layer: infrastructure
+    task: T-14
+    path: tests/integration/infrastructure/dynamodb/contract_dispute_resolution_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_DisputeResolutionAfterVerdictPreservesCommittedVerdict$'
+    expected_red: compile RED on missing SaveResolvedDispute
+  - test_id: TEST-INF-MCF-024-005
+    title: Second dispute resolution write conflicts
+    layer: infrastructure
+    task: T-14
+    path: tests/integration/infrastructure/dynamodb/contract_dispute_resolution_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_DisputeResolutionRejectsSecondWrite$'
+    expected_red: characterization for the new conditional resolution write
+  - test_id: TEST-INF-MCF-019-002
+    title: Stale pre-submit write cannot regress pending review
+    layer: infrastructure
+    task: T-12
+    path: tests/integration/infrastructure/dynamodb/contract_store_submit_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_StaleInProgressWriteCannotRegressPendingReview$'
+    expected_red: stale write commits and regresses review state
+  - test_id: TEST-INF-MCF-024-006
+    title: Stale verdict cannot erase a committed dispute
+    layer: infrastructure
+    task: T-14
+    path: tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_StaleVerdictCannotEraseCommittedDispute$'
+    expected_red: stale verdict commits and erases the dispute
+  - test_id: TEST-INF-MCF-024-007
+    title: Stale aggregate write cannot erase a committed dispute
+    layer: infrastructure
+    task: T-14
+    path: tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_StaleAggregateWriteCannotEraseCommittedDispute$'
+    expected_red: stale aggregate write commits and erases the dispute
+  - test_id: TEST-INF-MCF-020-005
+    title: Stale aggregate writes cannot regress committed verdict state
+    layer: infrastructure
+    task: T-11
+    path: tests/integration/infrastructure/dynamodb/contract_verdict_race_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_StaleWritesCannotRegressCommittedVerdict$'
+    expected_red: stale non-terminal or terminal write commits over completed verdict
+  - test_id: TEST-INF-MCF-020-004
+    title: Exact approval retry remains the duplicate signal
+    layer: infrastructure
+    task: T-11
+    path: tests/integration/infrastructure/dynamodb/contract_verdict_race_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_ExactApprovalRetryIsDuplicate$'
+    expected_red: characterization preserving exact-retry duplicate semantics while stale verdicts conflict
+  - test_id: TEST-E2E-MB-003-002
+    title: Submit journey frees capacity but keeps the definition blocked
+    layer: composition-e2e
+    task: T-15
+    path: tests/integration/composition/submit_frees_slot_e2e_test.go
+    command: go test -count=1 ./tests/integration/composition -run '^TestSubmitJourney_FreesActiveSlotButKeepsDefinitionBlocked$'
+    expected_red: public submit does not free capacity or incorrectly frees the same-definition reservation
+  - test_id: TEST-E2E-MCF-020-003
+    title: Opposite verdict race commits exactly once
+    layer: composition-e2e
+    task: T-15
+    path: tests/integration/composition/verdict_race_e2e_test.go
+    command: go test -count=1 ./tests/integration/composition -run '^TestVerdictRaceJourney_OppositeVerdictsCommitExactlyOnce$'
+    expected_red: both public verdicts can commit or a disqualified contract retains credits
+  - test_id: TEST-E2E-MCF-024-001
+    title: Public re-raise cannot erase moderator resolution
+    layer: composition-e2e
+    task: T-15
+    path: tests/integration/composition/dispute_resolution_e2e_test.go
+    command: go test -count=1 ./tests/integration/composition -run '^TestDisputeResolutionJourney_ReraiseCannotEraseModeration$'
+    expected_red: public duplicate dispute succeeds or erases the moderator resolution

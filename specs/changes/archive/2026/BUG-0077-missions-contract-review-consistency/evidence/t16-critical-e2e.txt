@@ -1,0 +1,9 @@
+$ go test -count=3 ./tests/integration/composition -run <critical-review-journeys>
+ok  	github.com/hbk/hbk-missions-service/tests/integration/composition	0.592s
+composition_exit:0
+$ go test -count=3 ./tests/integration/http -run ^TestDisputeEndpoint_ReraiseResolvedDisputeRejected$
+ok  	github.com/hbk/hbk-missions-service/tests/integration/http	0.180s
+http_exit:0
+$ go test -count=3 ./tests/integration/infrastructure/dynamodb -run <critical-consistency-invariants>
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	0.900s
+infrastructure_exit:0

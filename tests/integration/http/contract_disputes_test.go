@@ -85,3 +85,35 @@ func TestDisputeEndpoint_ResolveAndDoubleResolve(t *testing.T) {
 	_ = json.NewDecoder(resp2.Body).Decode(&body)
 	require.Equal(t, "DISPUTE_STATE_INVALID", body["code"])
 }
+
+// TEST-HTTP-MCF-024-001: re-raising a resolved dispute is rejected and the
+// moderator resolution remains intact.
+func TestDisputeEndpoint_ReraiseResolvedDisputeRejected(t *testing.T) {
+	// Arrange
+	contract := disputedContractFixture()
+	member, _ := domain.NewCallerIdentity("player-1", nil, nil)
+	dispute, err := contract.RaiseDispute(member, "obj-a", "first reason")
+	require.NoError(t, err)
+	require.NoError(t, contract.ResolveDispute(dispute.DisputeID, "mod-1"))
+	store := &disputeStore{contract: contract}
+	app := application.NewRaiseDisputeHandler(store, store)
+	auth := missionhttp.NewAuthMiddleware(memberSession{})
+	server := httptest.NewServer(auth.Authenticate(missionhttp.RaiseDisputeHandler(app)))
+	defer server.Close()
+
+	// Act
+	resp := postJSON(t, server, "/api/v1/missions/contracts/contract-1/disputes",
+		`{"objective_id":"obj-a","reason":"replacement reason"}`)
+	defer resp.Body.Close()
+
+	// Assert
+	require.Equal(t, http.StatusUnprocessableEntity, resp.StatusCode)
+	var body map[string]string
+	require.NoError(t, json.NewDecoder(resp.Body).Decode(&body))
+	require.Equal(t, "DISPUTE_ALREADY_EXISTS", body["code"])
+	disputes := store.contract.Disputes()
+	require.Len(t, disputes, 1)
+	require.Equal(t, domain.DisputeResolved, disputes[0].State)
+	require.Equal(t, "mod-1", disputes[0].ResolvedBy)
+	require.Equal(t, "first reason", disputes[0].Reason)
+}

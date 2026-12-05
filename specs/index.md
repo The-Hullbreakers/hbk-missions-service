@@ -5,7 +5,7 @@
 | Capability | Path | Last consolidated change | Status |
 | --- | --- | --- | --- |
 | Mission Board | [specs/capabilities/mission-board/spec.md](./capabilities/mission-board/spec.md) | [CHG-0055-local-season-preview-scenarios](./changes/archive/2026/CHG-0055-local-season-preview-scenarios/change.md) | current |
-| Mission Contract Fulfillment | [specs/capabilities/mission-contract-fulfillment/spec.md](./capabilities/mission-contract-fulfillment/spec.md) | [CHG-0063-required-mission-evidence](./changes/archive/2026/CHG-0063-required-mission-evidence/change.md) | current |
+| Mission Contract Fulfillment | [specs/capabilities/mission-contract-fulfillment/spec.md](./capabilities/mission-contract-fulfillment/spec.md) | [BUG-0077-missions-contract-review-consistency](./changes/archive/2026/BUG-0077-missions-contract-review-consistency/change.md) | current |
 | Seasonal Category Competition | [specs/capabilities/seasonal-category-competition/spec.md](./capabilities/seasonal-category-competition/spec.md) | [CHG-0072-recipient-standing-read](./changes/archive/2026/CHG-0072-recipient-standing-read/change.md) | current |
 
 ## Active Changes
@@ -19,6 +19,8 @@
 
 | Change | Canonical action | Risk | Archived |
 | --- | --- | --- | --- |
+| [BUG-0077-missions-contract-review-consistency](./changes/archive/2026/BUG-0077-missions-contract-review-consistency/change.md) | Modify `mission-contract-fulfillment` | L3 | 2026-12-05 |
+| [BUG-0076-missions-gateway-route-reconciliation](./changes/archive/2026/BUG-0076-missions-gateway-route-reconciliation/change.md) | Not affected — reconcile existing documented missions routes at the shared Gateway | L2 | 2026-12-04 |
 | [CHG-0075-seed-loader-review-hardening](./changes/archive/2026/CHG-0075-seed-loader-review-hardening/change.md) | No canonical change — table allowlist, preview prefix, shared-transaction convergence and clean rejections for the season preview loader | L2 | 2026-12-03 |
 | [CHG-0072-recipient-standing-read](./changes/archive/2026/CHG-0072-recipient-standing-read/change.md) | Modify `seasonal-category-competition` | L2 | 2026-12-03 |
 | [BUG-0073-missing-my-standing-gateway-route](./changes/archive/2026/BUG-0073-missing-my-standing-gateway-route/change.md) | Not affected — restore staging wiring for the existing caller-standing contract | L2 | 2026-12-03 |

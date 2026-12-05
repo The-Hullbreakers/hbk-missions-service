@@ -1,5 +1,7 @@
 package domain
 
+import "sort"
+
 // DisputeState is the lifecycle of a raised dispute.
 type DisputeState string
 
@@ -37,8 +39,12 @@ func (c *MissionContract) RaiseDispute(identity CallerIdentity, objectiveID, rea
 	if c.disputes == nil {
 		c.disputes = map[string]Dispute{}
 	}
+	disputeID := c.ContractID + "~DISPUTE~" + objectiveID + "~" + identity.PlayerID()
+	if _, exists := c.disputes[disputeID]; exists {
+		return Dispute{}, ErrDisputeAlreadyExists
+	}
 	dispute := Dispute{
-		DisputeID:   c.ContractID + "~DISPUTE~" + objectiveID + "~" + identity.PlayerID(),
+		DisputeID:   disputeID,
 		ContractID:  c.ContractID,
 		ObjectiveID: objectiveID,
 		RaisedBy:    identity.PlayerID(),
@@ -71,6 +77,7 @@ func (c *MissionContract) Disputes() []Dispute {
 	for _, d := range c.disputes {
 		out = append(out, d)
 	}
+	sort.Slice(out, func(i, j int) bool { return out[i].DisputeID < out[j].DisputeID })
 	return out
 }
 

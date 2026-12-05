@@ -18,10 +18,7 @@ require() {
 }
 
 # Triggers
-require 'pull_request:'
-require 'staging'
-require 'main'
-require 'workflow_dispatch:'
+for trigger in 'pull_request:' 'staging' 'main' 'workflow_dispatch:'; do require "$trigger"; done
 
 # Safety defaults
 require 'contents: read'
@@ -29,12 +26,11 @@ require 'cancel-in-progress: true'
 require 'persist-credentials: false'
 
 # Canonical jobs
-require 'sdd-policy:'
-require 'unit-tests:'
-require 'integration-tests:'
+for job in 'sdd-policy:' 'unit-tests:' 'integration-tests:'; do require "$job"; done
 require 'tools/validate-sdd-change.sh'
+grep -Fxq 'go 1.27.4' go.mod || fail 'go.mod must use patched Go 1.27.4 so coverage instrumentation is correct and reproducible'
 require 'go test ./tests/unit/...'
-require 'go test -p=1 ./tests/integration/...'
+require 'go test -tags=integration -p=1 ./tests/integration/...'
 require 'docker-compose.test.yml'
 require 'DYNAMODB_TEST_ENDPOINT'
 
@@ -146,5 +142,7 @@ failure=$(bash -ec "$staging_deploy" 2>&1) || status=$?
 # Assert
 [ "$status" -eq 1 ] && [ "$failure" = 'Missing or invalid staging events topic export' ] ||
   fail 'staging must stop before SAM when the events topic export is missing'
+
+bash tools/tests/gateway-route-contract.test.sh
 
 echo "Workflow contract OK"

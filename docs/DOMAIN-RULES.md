@@ -70,7 +70,15 @@ count toward fulfillment. The completion reward pays only when every
 mandatory objective reached its `unit_limit` in approved (not rejected)
 units; an unlimited objective needs at least one. Adjudication is a
 single decision per contract — a partial verdict pays the accepted units
-and closes the contract as COMPLETED without the bonus.
+and closes the contract as COMPLETED without the bonus. Approval and rejection
+are exclusive: each verdict write must find the stored contract still
+`PENDING_VALIDATION`, so a stale competing verdict conflicts without changing
+the first verdict or its ledger effect.
+
+A member may dispute an adjudicated objective once per contract/objective/author.
+The first dispute identity is unique even across retries and races. Moderator
+resolution is immutable; re-raising the same dispute is rejected rather than
+reopening or replacing the resolution.
 ## Season Merits
 
 - A credit is positive and references its confirmation.

@@ -1,0 +1,1 @@
+The absolute coverage percentages and statement totals in this directory were produced with Go 1.27.0, which is affected by golang/go#80974 and duplicates statement counts in split coverage blocks. They are retained only as historical context and must not be used as coverage-gate evidence. Corrected Go 1.27.4 evidence is in ../ci-coverage-remediation/.
