@@ -67,3 +67,17 @@ Final independent PR review found no blocking or high-severity findings. It conf
 Independent security review of the coverage-restoration delta found no blocking, high, or medium issue. It verified that preview seeding validates loopback HTTP endpoints before writes, invokes the seed script without shell interpolation, strips the main ambient AWS profile/session variables, forces test credentials, disables EC2 metadata use, and benefits from a second loopback/table validation layer in the seed scripts. It also verified that the coverage gate cannot pass vacuously on an empty profile.
 
 Follow-up fixes applied after this review: the seed subprocess now uses an environment allowlist, the calendar test shares loopback endpoint validation, verdict fence conflicts map pending-state fence movement to `CONTRACT_STATE_INVALID`, dispute projection is deterministic with one bounded resolution retry, compose container names are project-scoped, and the SDD policy timeout is 30 minutes. Residual non-blocking items for explicit human disposition remain the previously recorded intra-stage aggregate versioning, opaque-error, and dispute-hardening limitations.
+
+## Post-archive CI/toolchain correction review (2026-12-05)
+
+Scoped review of the coverage remediation diff: `go.mod` moves the build/test
+toolchain pin to Go 1.27.4, `tools/test-workflow-contract.sh` enforces that
+pin, documentation records the coverage-toolchain requirement, and the added
+tests exercise existing public-boundary error behavior with in-memory doubles.
+No production service code, IAM, deployment permission, secret, credential,
+network egress, dependency, public contract, authentication, authorization, or
+data-exposure behavior changed. CI remains read-only for pull requests
+(`contents: read`, `persist-credentials: false`). Security role: `none`;
+no new findings.
+
+Independent portfolio-security review of the final remediation diff returned no blocking, high, or medium findings. It confirmed no production, workflow, IAM, dependency, credential, or trust-boundary regression; additive tests remain fail-closed for missing identity and reviewer authorization. Informational coupling between the exact Go pin and the workflow contract is intentional drift protection. Evidence: `evidence/ci-coverage-remediation/independent-reviews.txt`.

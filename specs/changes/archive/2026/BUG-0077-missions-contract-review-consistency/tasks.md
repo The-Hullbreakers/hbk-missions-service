@@ -117,3 +117,16 @@ updated: 2026-12-05
 - [x] **T-18 — Final review, consolidation, archive, PR update.** Final human
   approval received; canonical spec merged, `specs/index.md` updated, change
   archived, and delivery committed on the PR #14 branch.
+## Post-archive CI correction (2026-12-05)
+
+- [x] **T-19 — Correct the coverage toolchain and close the true project gap.**
+  CI run `47534962890` exposed that the earlier 90.14%/90.30% measurements were
+  inflated by Go 1.27.0 coverage defect golang/go#80974. The user approved the
+  correction scope: focused public-boundary tests plus a patched toolchain pin.
+  `tools/test-workflow-contract.sh` RED: missing `go 1.27.4`; GREEN after the
+  `go.mod` pin. Dispute listing/error mapping and approval/lifecycle error
+  mapping tests were added without production service changes. Corrected
+  pre-remediation measurement: 89.10% (4072/4570); focused probe after the
+  tests: 90.13% estimate (4119/4570, +47 covered statements). Final full
+  validator: PASS, project coverage 90.11% (4118/4570), race and tagged
+  integration suites green. Evidence: `evidence/ci-coverage-remediation/`.

@@ -1,3 +1,5 @@
+SUPERSEDED 2026-12-05: this measurement was produced with Go 1.27.0, whose coverage instrumentation duplicates statement counts (golang/go#80974). Do not use it as gate evidence; see the post-archive CI remediation evidence and corrected Go 1.27.4 measurement.
+
 project coverage: 90.14% (4669/5180 statements)
 domain coverage: 95.66% (969/1013 statements)
 application coverage: 93.13% (841/903 statements)

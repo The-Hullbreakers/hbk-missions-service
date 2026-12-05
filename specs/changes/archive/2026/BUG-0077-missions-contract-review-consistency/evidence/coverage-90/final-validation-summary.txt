@@ -1,3 +1,5 @@
+SUPERSEDED 2026-12-05: this measurement was produced with Go 1.27.0, whose coverage instrumentation duplicates statement counts (golang/go#80974). Do not use it as gate evidence; see the post-archive CI remediation evidence and corrected Go 1.27.4 measurement.
+
 Final post-restoration validation — 2026-12-04
 
 static/unit validation: PASS

@@ -143,7 +143,7 @@ RED: `evidence/t5-terminal-state-red.txt` showed a stale pending snapshot could 
 
 ## Terminal Regression Final Evidence
 
-Independent security verification confirms the medium terminal-state regression is fixed and reports no new blocking/high issue. Mutation evidence now includes the terminal-state fence: 15/15 mutants killed. The pre-restoration coverage measurement after the terminal/dispute hardening was 85.24% project-wide versus 84.89% baseline; affected BUG-0077 production files were 94.66% covered before the low-finding follow-up; the current affected scope is 93.26% (636/682) (`evidence/t17-coverage-measurement.txt`). The final post-restoration measurement is 90.14% and passes the 90% gate (`evidence/coverage-90/measurement.txt`).
+Independent security verification confirms the medium terminal-state regression is fixed and reports no new blocking/high issue. Mutation evidence now includes the terminal-state fence: 15/15 mutants killed. The pre-restoration coverage measurement after the terminal/dispute hardening was 85.24% project-wide versus 84.89% baseline; affected BUG-0077 production files were 94.66% covered before the low-finding follow-up; the current affected scope is 93.26% (636/682) (`evidence/t17-coverage-measurement.txt`). The final post-restoration measurement was recorded as 90.14% and a 90% gate pass, but that absolute measurement is superseded: it was produced with defective Go 1.27.0 coverage instrumentation. See the post-archive CI correction below (`evidence/coverage-90/measurement.txt`).
 
 ## Final Independent Reviews
 
@@ -177,8 +177,8 @@ GREEN/final evidence:
 - `evidence/coverage-90/integration-tags.log` — `go test -tags=integration -p=1 ./tests/integration/...` passes all integration packages.
 - `evidence/coverage-90/race-tags.log` — `go test -race -count=1 -tags=integration -p=1 ./tests/unit/... ./tests/integration/...` passes all unit and integration packages without cache.
 - `evidence/coverage-90/suite.log` and `coverage-project.out` — full tagged unit+integration coverage run passes.
-- `evidence/coverage-90/measurement.txt` — block-wise unique-statement measurement: **project 90.14% (4669/5180), domain 95.66%, application 93.13%, DynamoDB 88.76%; required project gate >=90%: PASS**.
-- `evidence/coverage-90/validator-coverage-check.log` — the exact Python coverage-gate logic embedded in `tools/validate-sdd-change.sh` reproduces the 90.14% pass.
+- `evidence/coverage-90/measurement.txt` — block-wise unique-statement measurement: **project 90.14% (4669/5180), domain 95.66%, application 93.13%, DynamoDB 88.76%; required project gate >=90%: PASS — SUPERSEDED on 2026-12-05 because Go 1.27.0 coverage defect golang/go#80974 inflated this measurement; see the CI correction below**.
+- `evidence/coverage-90/validator-coverage-check.log` — the exact Python coverage-gate logic embedded in `tools/validate-sdd-change.sh` reproduced the 90.14% pass; this result is likewise superseded by the Go 1.27.0 instrumentation defect.
 - `evidence/coverage-90/static-unit-validation.log` — gofmt, `go vet -tags=integration ./...`, build, unit tests, Python seed unit tests, and workflow contract all pass.
 - `evidence/coverage-90/final-validation-summary.txt` — consolidated exit-code summary for static, tagged integration, uncached tagged race, coverage, and preview-script validation.
 - `evidence/coverage-90/mid-season-preview-green.log` — the idempotent mid-season preview regression passes after the `hbk-users` setup fix.
@@ -195,6 +195,46 @@ Evidence:
 
 - `evidence/dispute-set-fence/suite.log` — full tagged unit+integration coverage run passes.
 - `evidence/dispute-set-fence/race.log` — uncached race-enabled unit+integration suite.
-- `evidence/dispute-set-fence/measurement.txt` — project coverage 90.30% (4663/5164), domain 95.65%, application 93.13%, DynamoDB 89.22%; project gate >=90%: PASS.
+- `evidence/dispute-set-fence/measurement.txt` — project coverage 90.30% (4663/5164), domain 95.65%, application 93.13%, DynamoDB 89.22%; project gate >=90%: PASS — SUPERSEDED on 2026-12-05 because Go 1.27.0 coverage defect golang/go#80974 inflated this measurement; see the CI correction below.
 - `evidence/mutation-results.txt` — 15/15 mutants killed; the two dispute fence mutants were rewritten for the dispute-set condition (`aggregate-write-dispute-set-fence`, `verdict-dispute-set-fence`).
 - `contract_disputes_test.go` now commits disputes through `SaveNewDispute`/`SaveResolvedDispute`; `contract_dispute_immutability_test.go` resolves through `SaveResolvedDispute`, matching the production writer ports.
+
+## Post-archive CI coverage correction (2026-12-05)
+
+GitHub Actions run `47534962890` correctly failed the `SDD policy` job at
+project coverage **89.10% (4072/4570)**, below the required 90%. Investigation
+showed that the earlier local `90.14%`/`90.30%` evidence had been produced with
+Go 1.27.0, which is affected by golang/go#80974: split coverage blocks repeat
+statement counts and inflate coverage. Go 1.26.x and patched Go 1.27.4 agree on
+the corrected 4570-statement scope, so the CI failure was legitimate rather
+than a test or environment flake.
+
+Approved correction scope: no production service behavior change; pin the
+corrected toolchain and add focused public-boundary characterization tests.
+`go.mod` now pins **Go 1.27.4**, and `tools/test-workflow-contract.sh` rejects
+unpatched coverage-toolchain drift. RED evidence:
+`evidence/ci-coverage-remediation/toolchain-contract-red.txt`; GREEN evidence:
+`evidence/ci-coverage-remediation/toolchain-contract-green.txt`.
+
+Added boundary evidence covers dispute listing success/forbidden/not-found,
+dispute raise malformed JSON/outsider/not-found, dispute resolve
+forbidden/not-found, missing caller identity, approval malformed verdict JSON,
+incomplete rejected-unit references, missing contract, and transition missing
+identity. Focused command:
+`GOTOOLCHAIN=go1.27.4 go test ./tests/integration/http -run 'Test(Dispute|ContractReview)' -count=1 -v` — PASS
+(`evidence/ci-coverage-remediation/focused-boundary-tests.log`).
+
+Coverage probe before the full rerun: the focused tests cover 47 additional
+corrected statements; block-wise estimate **90.13% (4119/4570)** versus
+**89.10% (4072/4570)** before remediation. `interface/http/dispute.go` improved
+from 30/60 to 60/60 and `interface/http/contract_lifecycle.go` from 36/50 to
+49/50 (`evidence/ci-coverage-remediation/coverage-probe.txt`). Final full
+validator evidence: PASS, project coverage **90.11% (4118/4570)** with unit,
+tagged integration, race, vet, and formatting green (`evidence/ci-coverage-remediation/validator-summary.txt`).
+
+Security impact: scoped CI/toolchain review only; `security_role: none`. The
+workflow keeps `contents: read` and `persist-credentials: false`; the pin adds
+no credentials, deployment permission, secret, or runtime trust-boundary
+change. Go toolchain resolution uses the upstream Go toolchain mechanism.
+
+Independent final reviews of the remediation diff both report no blocking, high, or medium findings. Security review confirmed no production, workflow, IAM, dependency, credential, or trust-boundary regression. PR review confirmed the tests characterize real boundary behavior, `internal/` is untouched, and evidence is coherent. Their low documentation/test-setup observations were corrected before finalization (`evidence/ci-coverage-remediation/independent-reviews.txt`).

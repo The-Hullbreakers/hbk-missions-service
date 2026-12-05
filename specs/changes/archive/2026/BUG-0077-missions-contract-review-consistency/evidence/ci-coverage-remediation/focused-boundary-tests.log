@@ -1,0 +1,66 @@
+=== RUN   TestDisputeEndpoint_ListReturnsDisputes
+--- PASS: TestDisputeEndpoint_ListReturnsDisputes (0.00s)
+=== RUN   TestDisputeEndpoint_ListRejectsMember
+--- PASS: TestDisputeEndpoint_ListRejectsMember (0.00s)
+=== RUN   TestDisputeEndpoint_ListMissingContractReturns404
+--- PASS: TestDisputeEndpoint_ListMissingContractReturns404 (0.00s)
+=== RUN   TestDisputeEndpoint_RaiseRejectsMalformedJSON
+--- PASS: TestDisputeEndpoint_RaiseRejectsMalformedJSON (0.00s)
+=== RUN   TestDisputeEndpoint_RaiseRejectsOutsider
+--- PASS: TestDisputeEndpoint_RaiseRejectsOutsider (0.00s)
+=== RUN   TestDisputeEndpoint_RaiseMissingContractReturns404
+--- PASS: TestDisputeEndpoint_RaiseMissingContractReturns404 (0.00s)
+=== RUN   TestDisputeEndpoint_ResolveRejectsMember
+--- PASS: TestDisputeEndpoint_ResolveRejectsMember (0.00s)
+=== RUN   TestDisputeEndpoint_ResolveMissingDisputeReturns404
+--- PASS: TestDisputeEndpoint_ResolveMissingDisputeReturns404 (0.00s)
+=== RUN   TestDisputeHandlers_MissingCallerIdentityReturn401
+=== RUN   TestDisputeHandlers_MissingCallerIdentityReturn401/raise
+=== RUN   TestDisputeHandlers_MissingCallerIdentityReturn401/resolve
+=== RUN   TestDisputeHandlers_MissingCallerIdentityReturn401/list
+--- PASS: TestDisputeHandlers_MissingCallerIdentityReturn401 (0.00s)
+    --- PASS: TestDisputeHandlers_MissingCallerIdentityReturn401/raise (0.00s)
+    --- PASS: TestDisputeHandlers_MissingCallerIdentityReturn401/resolve (0.00s)
+    --- PASS: TestDisputeHandlers_MissingCallerIdentityReturn401/list (0.00s)
+=== RUN   TestDisputeEndpoint_RaiseReturns201
+--- PASS: TestDisputeEndpoint_RaiseReturns201 (0.00s)
+=== RUN   TestDisputeEndpoint_LeaveBlockedByPendingDispute
+--- PASS: TestDisputeEndpoint_LeaveBlockedByPendingDispute (0.00s)
+=== RUN   TestDisputeEndpoint_ResolveAndDoubleResolve
+--- PASS: TestDisputeEndpoint_ResolveAndDoubleResolve (0.00s)
+=== RUN   TestDisputeEndpoint_ReraiseResolvedDisputeRejected
+--- PASS: TestDisputeEndpoint_ReraiseResolvedDisputeRejected (0.00s)
+=== RUN   TestContractReview_ApproveEndpointRejectsMalformedJSON
+--- PASS: TestContractReview_ApproveEndpointRejectsMalformedJSON (0.00s)
+=== RUN   TestContractReview_ApproveEndpointRejectsIncompleteUnitReference
+--- PASS: TestContractReview_ApproveEndpointRejectsIncompleteUnitReference (0.00s)
+=== RUN   TestContractReview_ApproveEndpointMissingContractReturns404
+--- PASS: TestContractReview_ApproveEndpointMissingContractReturns404 (0.00s)
+=== RUN   TestContractReviewHandlers_MissingCallerIdentityReturn401
+=== RUN   TestContractReviewHandlers_MissingCallerIdentityReturn401/approve
+=== RUN   TestContractReviewHandlers_MissingCallerIdentityReturn401/transition
+--- PASS: TestContractReviewHandlers_MissingCallerIdentityReturn401 (0.00s)
+    --- PASS: TestContractReviewHandlers_MissingCallerIdentityReturn401/approve (0.00s)
+    --- PASS: TestContractReviewHandlers_MissingCallerIdentityReturn401/transition (0.00s)
+=== RUN   TestContractReview_SubmitEndpointMovesToPending
+--- PASS: TestContractReview_SubmitEndpointMovesToPending (0.00s)
+=== RUN   TestContractReview_SubmitEndpointRejectsWithoutEvidence
+--- PASS: TestContractReview_SubmitEndpointRejectsWithoutEvidence (0.00s)
+=== RUN   TestContractReview_SubmitEndpointRejectsOutsider
+--- PASS: TestContractReview_SubmitEndpointRejectsOutsider (0.00s)
+=== RUN   TestContractReview_ApproveEndpointReturnsCommittedCredits
+--- PASS: TestContractReview_ApproveEndpointReturnsCommittedCredits (0.00s)
+=== RUN   TestContractReview_ApproveEndpointRejectsMember
+--- PASS: TestContractReview_ApproveEndpointRejectsMember (0.00s)
+=== RUN   TestContractReview_RejectEndpointDisqualifies
+--- PASS: TestContractReview_RejectEndpointDisqualifies (0.00s)
+=== RUN   TestContractReview_ApproveWithRejectedUnitsCommitsSubset
+--- PASS: TestContractReview_ApproveWithRejectedUnitsCommitsSubset (0.00s)
+=== RUN   TestContractReview_ApproveUnknownRejectedUnitReturns422
+--- PASS: TestContractReview_ApproveUnknownRejectedUnitReturns422 (0.00s)
+=== RUN   TestContractReview_ApproveNoBodyApprovesAll
+--- PASS: TestContractReview_ApproveNoBodyApprovesAll (0.00s)
+=== RUN   TestContractReview_DetailExposesRejectedUnits
+--- PASS: TestContractReview_DetailExposesRejectedUnits (0.00s)
+PASS
+ok  	github.com/hbk/hbk-missions-service/tests/integration/http	0.341s

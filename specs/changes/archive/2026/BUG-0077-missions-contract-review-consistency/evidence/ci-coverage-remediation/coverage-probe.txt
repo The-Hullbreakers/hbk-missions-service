@@ -1,0 +1,8 @@
+$ GOTOOLCHAIN=go1.27.4 go test -count=1 -coverpkg=./internal/... -coverprofile=/tmp/coverage-boundary-remediation.out ./tests/integration/http -run <focused-boundary-tests>
+ok  	github.com/hbk/hbk-missions-service/tests/integration/http	0.190s	coverage: 9.2% of statements in ./internal/...
+$ block-wise merge with pre-remediation accurate coverage profile
+before: 4072/4570 = 89.10%
+after_merge_estimate: 4119/4570 = 90.13%
+additional covered statements: 47
+interface/http/dispute.go: before 30/60 = 50.00%, after 60/60 = 100.00%
+interface/http/contract_lifecycle.go: before 36/50 = 72.00%, after 49/50 = 98.00%

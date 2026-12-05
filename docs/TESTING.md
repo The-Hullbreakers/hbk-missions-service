@@ -37,6 +37,8 @@ Domain tests limits, statuses, roster, objectives, credits, adjustments, tiebrea
 
 Each scope runs from a clean state and independently. The canonical integration suite is `go test -tags=integration -p=1 ./tests/integration/...`; omitting the tag is only a partial suite. CI and `tools/validate-sdd-change.sh` run the tagged suite, including race validation, and the validator fails when project-wide production coverage is below 90%.
 
+The module pins Go 1.27.4 in `go.mod`; CI reads that version through `go-version-file`. Go 1.27.0 and 1.27.1 must not be used for coverage evidence because their coverage instrumentation can duplicate statement counts and inflate the result. If the local `go` command is older, Go toolchain resolution uses the pinned module version automatically when commands run inside this module.
+
 ## Critical E2E
 
 Minimum journey:

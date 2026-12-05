@@ -1,0 +1,1 @@
+CONTRACT FAIL: go.mod must use patched Go 1.27.4 so coverage instrumentation is correct and reproducible

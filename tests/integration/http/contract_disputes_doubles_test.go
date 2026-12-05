@@ -27,9 +27,15 @@ func disputedContractFixture() *domain.MissionContract {
 
 type disputeStore struct {
 	contract *domain.MissionContract
+	getErr   error
 }
 
-func (s *disputeStore) Get(string) (*domain.MissionContract, error) { return s.contract, nil }
+func (s *disputeStore) Get(string) (*domain.MissionContract, error) {
+	if s.getErr != nil {
+		return nil, s.getErr
+	}
+	return s.contract, nil
+}
 func (s *disputeStore) Save(c *domain.MissionContract) error {
 	s.contract = c
 	return nil
@@ -69,6 +75,16 @@ func (moderatorSession) HasRole(claims map[string]any, role string) bool {
 		}
 	}
 	return false
+}
+
+func getAuthorized(t *testing.T, server *httptest.Server, path string) *http.Response {
+	t.Helper()
+	req, err := http.NewRequest(http.MethodGet, server.URL+path, nil)
+	require.NoError(t, err)
+	req.Header.Set("Authorization", "Bearer any")
+	resp, err := http.DefaultClient.Do(req)
+	require.NoError(t, err)
+	return resp
 }
 
 func postJSON(t *testing.T, server *httptest.Server, path, body string) *http.Response {

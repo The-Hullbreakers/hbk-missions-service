@@ -28,6 +28,7 @@ require 'persist-credentials: false'
 # Canonical jobs
 for job in 'sdd-policy:' 'unit-tests:' 'integration-tests:'; do require "$job"; done
 require 'tools/validate-sdd-change.sh'
+grep -Fxq 'go 1.27.4' go.mod || fail 'go.mod must use patched Go 1.27.4 so coverage instrumentation is correct and reproducible'
 require 'go test ./tests/unit/...'
 require 'go test -tags=integration -p=1 ./tests/integration/...'
 require 'docker-compose.test.yml'
