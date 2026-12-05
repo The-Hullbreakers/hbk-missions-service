@@ -1,0 +1,150 @@
+{
+  "environments": [
+    "staging"
+  ],
+  "missions": [
+    {
+      "DefinitionCode": "hbk-fps-hostile",
+      "Title": "Tierra hostil",
+      "Description": "Elimina un adversario humano hostil distinto en FPS.",
+      "Category": "PVP_FPS",
+      "Mode": "SOLO",
+      "CompletionReward": 60,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Elimina un adversario humano hostil distinto en FPS.",
+          "Category": "PVP_FPS",
+          "MeritPerUnit": 80,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-fps-ghost",
+      "Title": "Fantasma de Pyro",
+      "Description": "Elimina un adversario humano hostil en una Contested Zone y extrae con vida.",
+      "Category": "PVP_FPS",
+      "Mode": "SOLO",
+      "CompletionReward": 101,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Elimina un adversario humano hostil en una Contested Zone y extrae con vida.",
+          "Category": "PVP_FPS",
+          "MeritPerUnit": 133,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-fps-rescue",
+      "Title": "No dejamos a nadie",
+      "Description": "Recuperen un compañero incapacitado durante PvP y extráiganlo.",
+      "Category": "PVP_FPS",
+      "Mode": "TEAM",
+      "CompletionReward": 130,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Recuperen un compañero incapacitado durante PvP y extráiganlo. Deben participar activamente al menos 3 miembros confirmados.",
+          "Category": "PVP_FPS",
+          "MeritPerUnit": 520,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-fps-loot",
+      "Title": "Saqueadores del vacío",
+      "Description": "Recuperen botín de una Contested Zone y extráiganlo tras combate PvP.",
+      "Category": "PVP_FPS",
+      "Mode": "TEAM",
+      "CompletionReward": 180,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Recuperen botín de una Contested Zone y extráiganlo tras combate PvP. Deben participar activamente al menos 3 miembros confirmados.",
+          "Category": "PVP_FPS",
+          "MeritPerUnit": 720,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-fps-bastion",
+      "Title": "Bastión de acero",
+      "Description": "Completen una operación FPS PvP con extracción de todos los supervivientes.",
+      "Category": "PVP_FPS",
+      "Mode": "TEAM",
+      "CompletionReward": 240,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completen una operación FPS PvP con extracción de todos los supervivientes. Deben participar activamente al menos 4 miembros confirmados.",
+          "Category": "PVP_FPS",
+          "MeritPerUnit": 480,
+          "Bonus": 0,
+          "UnitLimit": 2
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    }
+  ]
+}

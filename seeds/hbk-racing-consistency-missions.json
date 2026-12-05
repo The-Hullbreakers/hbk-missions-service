@@ -1,0 +1,427 @@
+{
+  "environments": [
+    "staging"
+  ],
+  "missions": [
+    {
+      "DefinitionCode": "hbk-consistency-gladius-lorville",
+      "Title": "Precisión mecánica — Gladius / Lorville Outskirts",
+      "Description": "Completa una serie de tres sprints en Lorville Outskirts con Gladius, cada uno en 2:24.204 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en Lorville Outskirts con Gladius, cada uno en 2:24.204 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-consistency-gladius-icebreaker",
+      "Title": "Precisión mecánica — Gladius / The Icebreaker",
+      "Description": "Completa una serie de tres sprints en The Icebreaker con Gladius, cada uno en 2:24.355 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en The Icebreaker con Gladius, cada uno en 2:24.355 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-consistency-gladius-skyscraper",
+      "Title": "Precisión mecánica — Gladius / The Sky Scraper",
+      "Description": "Completa una serie de tres sprints en The Sky Scraper con Gladius, cada uno en 1:57.807 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en The Sky Scraper con Gladius, cada uno en 1:57.807 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-consistency-gladius-snake-pit",
+      "Title": "Precisión mecánica — Gladius / The Snake Pit",
+      "Description": "Completa una serie de tres sprints en The Snake Pit con Gladius, cada uno en 1:35.407 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en The Snake Pit con Gladius, cada uno en 1:35.407 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-consistency-gladius-caplan",
+      "Title": "Precisión mecánica — Gladius / Caplan Circuit",
+      "Description": "Completa una serie de tres sprints en Caplan Circuit con Gladius, cada uno en 3:46.091 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en Caplan Circuit con Gladius, cada uno en 3:46.091 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-consistency-gladius-yadar",
+      "Title": "Precisión mecánica — Gladius / Yadar Valley",
+      "Description": "Completa una serie de tres sprints en Yadar Valley con Gladius, cada uno en 2:12.631 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en Yadar Valley con Gladius, cada uno en 2:12.631 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-consistency-gladius-miners-lament",
+      "Title": "Precisión mecánica — Gladius / Miner's Lament",
+      "Description": "Completa una serie de tres sprints en Miner's Lament con Gladius, cada uno en 4:41.744 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en Miner's Lament con Gladius, cada uno en 4:41.744 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-consistency-arrow-lorville",
+      "Title": "Precisión mecánica — Arrow / Lorville Outskirts",
+      "Description": "Completa una serie de tres sprints en Lorville Outskirts con Arrow, cada uno en 2:24.204 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en Lorville Outskirts con Arrow, cada uno en 2:24.204 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-consistency-arrow-icebreaker",
+      "Title": "Precisión mecánica — Arrow / The Icebreaker",
+      "Description": "Completa una serie de tres sprints en The Icebreaker con Arrow, cada uno en 2:24.355 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en The Icebreaker con Arrow, cada uno en 2:24.355 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-consistency-arrow-skyscraper",
+      "Title": "Precisión mecánica — Arrow / The Sky Scraper",
+      "Description": "Completa una serie de tres sprints en The Sky Scraper con Arrow, cada uno en 1:57.807 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en The Sky Scraper con Arrow, cada uno en 1:57.807 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-consistency-arrow-snake-pit",
+      "Title": "Precisión mecánica — Arrow / The Snake Pit",
+      "Description": "Completa una serie de tres sprints en The Snake Pit con Arrow, cada uno en 1:35.407 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en The Snake Pit con Arrow, cada uno en 1:35.407 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-consistency-arrow-caplan",
+      "Title": "Precisión mecánica — Arrow / Caplan Circuit",
+      "Description": "Completa una serie de tres sprints en Caplan Circuit con Arrow, cada uno en 3:46.091 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en Caplan Circuit con Arrow, cada uno en 3:46.091 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-consistency-arrow-yadar",
+      "Title": "Precisión mecánica — Arrow / Yadar Valley",
+      "Description": "Completa una serie de tres sprints en Yadar Valley con Arrow, cada uno en 2:12.631 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en Yadar Valley con Arrow, cada uno en 2:12.631 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-consistency-arrow-miners-lament",
+      "Title": "Precisión mecánica — Arrow / Miner's Lament",
+      "Description": "Completa una serie de tres sprints en Miner's Lament con Arrow, cada uno en 4:41.744 o menos, con variación máxima de 1.5%.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie de tres sprints en Miner's Lament con Arrow, cada uno en 4:41.744 o menos, con variación máxima de 1.5%.",
+          "Category": "RACING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    }
+  ]
+}

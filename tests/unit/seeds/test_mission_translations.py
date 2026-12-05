@@ -6,29 +6,24 @@ import tempfile
 import unittest
 
 from translation_fixture import (
-    ROOT, capture_error, one_pvp_mission, reviewed_record, seed, write_manifest,
+    ROOT, capture_error, one_hbk_mission, reviewed_record, seed, write_manifest,
 )
 
 
 class TranslatedCatalogTest(unittest.TestCase):
     def test_all_published_source_versions_have_complete_english_without_economic_changes(self):
         # Arrange
-        catalogs = (("racing-missions.json", 24), ("pvp-missions.json", 12),
-                    ("intro-missions.json", 1))
+        groups = seed.mission_catalogs(ROOT, "staging")
+        self.assertEqual(len(groups), 19)
+        self.assertEqual(sum(len(rows) for _, rows in groups), 204)
 
-        for filename, count in catalogs:
+        for filename, translated in groups:
             with self.subTest(catalog=filename):
                 catalog = seed.load_catalog(ROOT / "seeds" / filename)
                 spanish = seed.definitions(catalog, "staging")
 
-                # Act
-                translated = seed.translated_definitions(catalog, "staging", ROOT / "seeds/translations")
-
-                # Assert
-                self.assertEqual(len(spanish), count)
-                self.assertEqual(len(translated), count)
-                self.assertEqual({row["DefinitionCode"]["S"] for row in translated},
-                                 {row["DefinitionCode"]["S"] for row in spanish})
+                # Act / Assert: the loader output is the same Spanish plus complete English.
+                self.assertEqual(len(translated), len(spanish))
                 for original, bilingual in zip(spanish, translated):
                     self.assertEqual({k: v for k, v in bilingual.items() if k != "ContentEn"}, original)
                     english = bilingual["ContentEn"]["M"]
@@ -42,23 +37,18 @@ class TranslatedCatalogTest(unittest.TestCase):
                     self.assertTrue(all(o["Name"]["S"].strip() and o["Description"]["S"].strip()
                                         for o in objectives))
 
-    def test_production_racing_keeps_its_eight_existing_mission_ids(self):
-        # Arrange
-        catalog = seed.load_catalog(ROOT / "seeds/racing-missions.json")
-        spanish = seed.definitions(catalog, "production")
-
-        # Act
-        translated = seed.translated_definitions(catalog, "production", ROOT / "seeds/translations")
+    def test_production_default_contains_only_first_blood(self):
+        # Arrange / Act
+        groups = seed.mission_catalogs(ROOT, "production")
 
         # Assert
-        self.assertEqual(len(spanish), 8)
-        self.assertEqual(len(translated), 8)
-        self.assertEqual([r["DefinitionCode"] for r in translated],
-                         [r["DefinitionCode"] for r in spanish])
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(groups[0][0], "intro-missions.json")
+        self.assertEqual(groups[0][1][0]["DefinitionCode"]["S"], "intro-first-contact")
 
     def test_invalid_source_identity_or_incomplete_english_never_renders(self):
         # Arrange
-        catalog = one_pvp_mission()
+        catalog = one_hbk_mission()
         row = seed.definitions(catalog, "staging")[0]
         valid = reviewed_record(row)
         cases = {

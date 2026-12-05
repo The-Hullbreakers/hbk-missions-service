@@ -1,0 +1,450 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "hbk-cargo-first",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Primer manifiesto",
+        "Description": "Completa un contrato distinto de hauling.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa un contrato distinto de hauling."
+          }
+        ]
+      },
+      "English": {
+        "Title": "First manifest",
+        "Description": "Complete a distinct hauling contract.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show manifest, cargo, destination and contract confirmation; internal transfers and reused crates do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a distinct hauling contract."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-cargo-carrier",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "El transportista",
+        "Description": "Entrega 64 SCU de carga contractual en contratos completados.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Entrega 64 SCU de carga contractual en contratos completados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The carrier",
+        "Description": "Deliver 64 SCU of contract cargo through completed contracts.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show manifest, cargo, destination and contract confirmation; internal transfers and reused crates do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Deliver 64 SCU of contract cargo through completed contracts."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-cargo-routes",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rutas comerciales",
+        "Description": "Completa un contrato de entrega en un destino distinto.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa un contrato de entrega en un destino distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Trade routes",
+        "Description": "Complete a delivery contract to a distinct destination.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show manifest, cargo, destination and contract confirmation; internal transfers and reused crates do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a delivery contract to a distinct destination."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-cargo-clock",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Contrarreloj",
+        "Description": "Completa un contrato local distinto en 20 minutos o menos desde su aceptación.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa un contrato local distinto en 20 minutos o menos desde su aceptación."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Against the clock",
+        "Description": "Complete a distinct local contract within 20 minutes of acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show manifest, cargo, destination and contract confirmation; internal transfers and reused crates do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a distinct local contract within 20 minutes of acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-cargo-perfect",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Manifiesto perfecto",
+        "Description": "Completa un contrato distinto entregando toda la carga requerida.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa un contrato distinto entregando toda la carga requerida."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Perfect manifest",
+        "Description": "Complete a distinct contract delivering all required cargo.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show manifest, cargo, destination and contract confirmation; internal transfers and reused crates do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a distinct contract delivering all required cargo."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-cargo-stanton",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Más allá de Stanton",
+        "Description": "Completa un contrato distinto de transporte entre sistemas.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa un contrato distinto de transporte entre sistemas."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Beyond Stanton",
+        "Description": "Complete a distinct intersystem transport contract.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show manifest, cargo, destination and contract confirmation; internal transfers and reused crates do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a distinct intersystem transport contract."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-cargo-pyro",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "La ruta peligrosa",
+        "Description": "Completa un contrato distinto con origen o destino en Pyro.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa un contrato distinto con origen o destino en Pyro."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Dangerous route",
+        "Description": "Complete a distinct contract originating or ending in Pyro.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show manifest, cargo, destination and contract confirmation; internal transfers and reused crates do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a distinct contract originating or ending in Pyro."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-cargo-heavy",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Operador pesado",
+        "Description": "Entrega 256 SCU mediante contratos completados.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Entrega 256 SCU mediante contratos completados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Heavy operator",
+        "Description": "Deliver 256 SCU through completed contracts.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show manifest, cargo, destination and contract confirmation; internal transfers and reused crates do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Deliver 256 SCU through completed contracts."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-cargo-convoy",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Convoy industrial",
+        "Description": "Entreguen 256 SCU en una operación coordinada.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Entreguen 256 SCU en una operación coordinada. Deben participar activamente al menos 3 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Industrial convoy",
+        "Description": "Deliver 256 SCU in a coordinated operation.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 3 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "Show manifest, cargo, destination and contract confirmation; internal transfers and reused crates do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Deliver 256 SCU in a coordinated operation. At least 3 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-cargo-artery",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "La arteria del vacío",
+        "Description": "Completen un contrato logístico distinto con transporte y escolta activa.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completen un contrato logístico distinto con transporte y escolta activa. Deben participar activamente al menos 4 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Artery of the void",
+        "Description": "Complete a distinct logistics contract with transport and active escort.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 4 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "Show manifest, cargo, destination and contract confirmation; internal transfers and reused crates do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a distinct logistics contract with transport and active escort. At least 4 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-cargo-fleet",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Flota mercante",
+        "Description": "Entreguen 512 SCU de carga contractual en una operación coordinada.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Entreguen 512 SCU de carga contractual en una operación coordinada. Deben participar activamente al menos 4 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Merchant fleet",
+        "Description": "Deliver 512 SCU of contract cargo in a coordinated operation.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 4 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "Show manifest, cargo, destination and contract confirmation; internal transfers and reused crates do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Deliver 512 SCU of contract cargo in a coordinated operation. At least 4 confirmed members must actively participate."
+          }
+        ]
+      }
+    }
+  ]
+}

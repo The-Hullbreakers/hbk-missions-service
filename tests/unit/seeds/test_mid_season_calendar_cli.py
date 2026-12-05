@@ -48,8 +48,7 @@ class MidSeasonCalendarCliTest(unittest.TestCase):
         actives = mock.Mock(return_value=list(roster or ["u-1", "u-2", "u-3"]))
         self.build = mock.Mock(return_value=[dict(r) for r in self.desired])
         patches = mock.patch.multiple(
-            cli, AWS=FakeAWS, load_catalog=mock.Mock(return_value=[]),
-            translated_definitions=mock.Mock(return_value=[self.definition]),
+            cli, AWS=FakeAWS, catalog_definitions=mock.Mock(return_value=[self.definition]),
             active_users=actives,
             build_scenario=self.build,
             table_exists=mock.Mock(return_value=exists), validate_schema=mock.Mock(),

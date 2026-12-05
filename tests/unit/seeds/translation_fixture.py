@@ -10,8 +10,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import seed_missions as seed  # noqa: E402
 
 
-def one_pvp_mission():
-    catalog = copy.deepcopy(seed.load_catalog(ROOT / "seeds/pvp-missions.json"))
+def one_hbk_mission():
+    catalog = copy.deepcopy(seed.load_catalog(ROOT / "seeds/hbk-bounty-missions.json"))
     catalog["missions"] = catalog["missions"][:1]
     return catalog
 

@@ -4,7 +4,7 @@ from seed_actions import definition_actions, offer_action
 from seed_values import av, key, offer_item, versioned
 
 
-def synchronize(aws, selected, apply=False, require_active=False):
+def plan_synchronization(aws, selected, require_active=False):
     seasons = [row for row in aws.partition("SEASON") if row.get("State") == av("ACTIVE")]
     if len(seasons) > 1:
         raise ValueError("More than one active season; no catalog writes performed")
@@ -37,8 +37,15 @@ def synchronize(aws, selected, apply=False, require_active=False):
             actions.append(offer_action(aws.table, candidate, stored_offer, previous))
     if len(actions) > 100:
         raise ValueError("Catalog exceeds 100 transaction operations; split into explicit catalogs")
+    result = {"applied": False, "table": aws.table, "season_id": season,
+              "definitions": len(selected), "offers": len(selected) if season else 0,
+              "status": "synchronized" if season else "definitions_only_no_active_season"}
+    return result, actions
+
+
+def synchronize(aws, selected, apply=False, require_active=False):
+    result, actions = plan_synchronization(aws, selected, require_active)
     if apply:
         aws.call("transact-write-items", {"TransactItems": actions})
-    return {"applied": apply, "table": aws.table, "season_id": season,
-            "definitions": len(selected), "offers": len(selected) if season else 0,
-            "status": "synchronized" if season else "definitions_only_no_active_season"}
+        result["applied"] = True
+    return result

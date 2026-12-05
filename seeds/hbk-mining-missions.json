@@ -1,0 +1,318 @@
+{
+  "environments": [
+    "staging"
+  ],
+  "missions": [
+    {
+      "DefinitionCode": "hbk-mining-crystals",
+      "Title": "Fiebre de cristales",
+      "Description": "Extrae gemas de un depósito distinto mediante minería manual.",
+      "Category": "MINING",
+      "Mode": "SOLO",
+      "CompletionReward": 30,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Extrae gemas de un depósito distinto mediante minería manual.",
+          "Category": "MINING",
+          "MeritPerUnit": 24,
+          "Bonus": 0,
+          "UnitLimit": 5
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-mining-novice",
+      "Title": "Prospector novato",
+      "Description": "Fractura y extrae mineral de una roca distinta.",
+      "Category": "MINING",
+      "Mode": "SOLO",
+      "CompletionReward": 30,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Fractura y extrae mineral de una roca distinta.",
+          "Category": "MINING",
+          "MeritPerUnit": 24,
+          "Bonus": 0,
+          "UnitLimit": 5
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-mining-heart",
+      "Title": "Corazón de piedra",
+      "Description": "Fractura y extrae un depósito sin sobrecarga destructiva.",
+      "Category": "MINING",
+      "Mode": "SOLO",
+      "CompletionReward": 60,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Fractura y extrae un depósito sin sobrecarga destructiva.",
+          "Category": "MINING",
+          "MeritPerUnit": 80,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-mining-pure",
+      "Title": "La veta perfecta",
+      "Description": "Extrae un lote distinto con pureza media verificable de al menos 80%.",
+      "Category": "MINING",
+      "Mode": "SOLO",
+      "CompletionReward": 101,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Extrae un lote distinto con pureza media verificable de al menos 80%.",
+          "Category": "MINING",
+          "MeritPerUnit": 133,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-mining-taranite",
+      "Title": "Cazador de Taranite",
+      "Description": "Extrae un total de 8 SCU de Taranite.",
+      "Category": "MINING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Extrae un total de 8 SCU de Taranite.",
+          "Category": "MINING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-mining-quantanium",
+      "Title": "Fiebre de Quantanium",
+      "Description": "Extrae 4 SCU de Quantanium y entrégalos para refinación.",
+      "Category": "MINING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Extrae 4 SCU de Quantanium y entrégalos para refinación.",
+          "Category": "MINING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-mining-refinery",
+      "Title": "Maestro de refinería",
+      "Description": "Completa y recoge una orden de refinación distinta de mineral propio.",
+      "Category": "MINING",
+      "Mode": "SOLO",
+      "CompletionReward": 101,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa y recoge una orden de refinación distinta de mineral propio.",
+          "Category": "MINING",
+          "MeritPerUnit": 133,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-mining-geology",
+      "Title": "Geólogo del vacío",
+      "Description": "Extrae mineral de una ubicación planetaria o cinturón distinto.",
+      "Category": "MINING",
+      "Mode": "SOLO",
+      "CompletionReward": 82,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Extrae mineral de una ubicación planetaria o cinturón distinto.",
+          "Category": "MINING",
+          "MeritPerUnit": 106,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-mining-giants",
+      "Title": "Gigantes industriales",
+      "Description": "Extraigan 64 SCU de mineral en una operación coordinada.",
+      "Category": "MINING",
+      "Mode": "TEAM",
+      "CompletionReward": 130,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Extraigan 64 SCU de mineral en una operación coordinada. Deben participar activamente al menos 3 miembros confirmados.",
+          "Category": "MINING",
+          "MeritPerUnit": 520,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-mining-deep",
+      "Title": "Operación núcleo profundo",
+      "Description": "Completen una operación distinta de extracción, refinación y transporte.",
+      "Category": "MINING",
+      "Mode": "TEAM",
+      "CompletionReward": 200,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completen una operación distinta de extracción, refinación y transporte. Deben participar activamente al menos 3 miembros confirmados.",
+          "Category": "MINING",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 2
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-mining-grand",
+      "Title": "La gran extracción",
+      "Description": "Extraigan, refinen y vendan 128 SCU de mineral de la operación.",
+      "Category": "MINING",
+      "Mode": "TEAM",
+      "CompletionReward": 300,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Extraigan, refinen y vendan 128 SCU de mineral de la operación. Deben participar activamente al menos 4 miembros confirmados.",
+          "Category": "MINING",
+          "MeritPerUnit": 1200,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+      ]
+    }
+  ]
+}

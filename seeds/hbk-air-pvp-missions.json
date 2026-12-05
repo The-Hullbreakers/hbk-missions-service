@@ -1,0 +1,293 @@
+{
+  "environments": [
+    "staging"
+  ],
+  "missions": [
+    {
+      "DefinitionCode": "hbk-air-gladius",
+      "Title": "Sin miedo",
+      "Description": "Derrota a un piloto humano hostil distinto con Gladius.",
+      "Category": "PVP_AIR",
+      "Mode": "SOLO",
+      "CompletionReward": 101,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Derrota a un piloto humano hostil distinto con Gladius.",
+          "Category": "PVP_AIR",
+          "MeritPerUnit": 133,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-air-arrow",
+      "Title": "Aguijón mortal",
+      "Description": "Derrota a un piloto humano hostil distinto con Arrow.",
+      "Category": "PVP_AIR",
+      "Mode": "SOLO",
+      "CompletionReward": 101,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Derrota a un piloto humano hostil distinto con Arrow.",
+          "Category": "PVP_AIR",
+          "MeritPerUnit": 133,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-air-giant",
+      "Title": "Cazador de gigantes",
+      "Description": "Derrota una nave multicrew hostil con tripulación humana verificada.",
+      "Category": "PVP_AIR",
+      "Mode": "SOLO",
+      "CompletionReward": 180,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Derrota una nave multicrew hostil con tripulación humana verificada.",
+          "Category": "PVP_AIR",
+          "MeritPerUnit": 360,
+          "Bonus": 0,
+          "UnitLimit": 2
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-air-double",
+      "Title": "Doble amenaza",
+      "Description": "Sobrevive y vence a dos o más pilotos hostiles en un enfrentamiento.",
+      "Category": "PVP_AIR",
+      "Mode": "SOLO",
+      "CompletionReward": 200,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Sobrevive y vence a dos o más pilotos hostiles en un enfrentamiento.",
+          "Category": "PVP_AIR",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 2
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-air-interdict",
+      "Title": "Dientes de acero",
+      "Description": "Completen una interdicción de objetivo hostil con neutralización verificable.",
+      "Category": "PVP_AIR",
+      "Mode": "TEAM",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completen una interdicción de objetivo hostil con neutralización verificable. Deben participar activamente al menos 2 miembros confirmados.",
+          "Category": "PVP_AIR",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 2 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-air-pack",
+      "Title": "La manada",
+      "Description": "Venzan un enfrentamiento PvP coordinado contra adversarios hostiles.",
+      "Category": "PVP_AIR",
+      "Mode": "TEAM",
+      "CompletionReward": 131,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Venzan un enfrentamiento PvP coordinado contra adversarios hostiles. Deben participar activamente al menos 3 miembros confirmados.",
+          "Category": "PVP_AIR",
+          "MeritPerUnit": 173,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-air-board",
+      "Title": "Rompe el casco",
+      "Description": "Neutralicen y aborden una nave enemiga tripulada y recuperen botín.",
+      "Category": "PVP_AIR",
+      "Mode": "TEAM",
+      "CompletionReward": 200,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Neutralicen y aborden una nave enemiga tripulada y recuperen botín. Deben participar activamente al menos 4 miembros confirmados.",
+          "Category": "PVP_AIR",
+          "MeritPerUnit": 800,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-air-dominion",
+      "Title": "Dominio del vacío",
+      "Description": "Venzan un enfrentamiento contra un grupo hostil distinto.",
+      "Category": "PVP_AIR",
+      "Mode": "TEAM",
+      "CompletionReward": 240,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Venzan un enfrentamiento contra un grupo hostil distinto. Deben participar activamente al menos 4 miembros confirmados.",
+          "Category": "PVP_AIR",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-air-convoy",
+      "Title": "Protector del convoy",
+      "Description": "Defiendan un transporte ante una amenaza PvP real y completen su entrega.",
+      "Category": "PVP_AIR",
+      "Mode": "TEAM",
+      "CompletionReward": 180,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Defiendan un transporte ante una amenaza PvP real y completen su entrega. Deben participar activamente al menos 3 miembros confirmados.",
+          "Category": "PVP_AIR",
+          "MeritPerUnit": 720,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-air-capital",
+      "Title": "Cazadores de capitales",
+      "Description": "Neutralicen una nave capital hostil con tripulación humana verificada.",
+      "Category": "PVP_AIR",
+      "Mode": "TEAM",
+      "CompletionReward": 300,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Neutralicen una nave capital hostil con tripulación humana verificada. Deben participar activamente al menos 5 miembros confirmados.",
+          "Category": "PVP_AIR",
+          "MeritPerUnit": 1200,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 5 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+      ]
+    }
+  ]
+}

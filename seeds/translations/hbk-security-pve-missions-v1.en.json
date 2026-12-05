@@ -1,0 +1,198 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "hbk-security-cadet",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Guardia de frontera",
+        "Description": "Completa un contrato PvE distinto de seguridad terrestre.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa un contrato PvE distinto de seguridad terrestre."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Border guard",
+        "Description": "Complete a distinct ground security PvE contract.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a distinct ground security PvE contract."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-security-precision",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Cirujano de cubierta",
+        "Description": "Completa un contrato FPS PvE sin incapacitación propia ni daño a aliados.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa un contrato FPS PvE sin incapacitación propia ni daño a aliados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Deck surgeon",
+        "Description": "Complete an FPS PvE contract without personal incapacitation or friendly damage.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete an FPS PvE contract without personal incapacitation or friendly damage."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-security-vanduul",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Centinela de Nyx",
+        "Description": "Completa un contrato distinto contra amenazas Vanduul.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa un contrato distinto contra amenazas Vanduul."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Sentinel of Nyx",
+        "Description": "Complete a distinct contract against Vanduul threats.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a distinct contract against Vanduul threats."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-security-team",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Unidad de intervención",
+        "Description": "Completen un contrato distinto de seguridad PvE con participación activa del equipo.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completen un contrato distinto de seguridad PvE con participación activa del equipo. Deben participar activamente al menos 3 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Response unit",
+        "Description": "Complete a distinct PvE security contract with active team participation.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 3 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a distinct PvE security contract with active team participation. At least 3 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-security-asset",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Escudo de Nyx",
+        "Description": "Completen un contrato distinto de protección de activos contra NPC.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completen un contrato distinto de protección de activos contra NPC. Deben participar activamente al menos 4 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Shield of Nyx",
+        "Description": "Complete a distinct asset protection contract against NPCs.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 4 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a distinct asset protection contract against NPCs. At least 4 confirmed members must actively participate."
+          }
+        ]
+      }
+    }
+  ]
+}

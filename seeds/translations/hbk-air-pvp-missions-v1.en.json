@@ -1,0 +1,416 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "hbk-air-gladius",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Sin miedo",
+        "Description": "Derrota a un piloto humano hostil distinto con Gladius.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Derrota a un piloto humano hostil distinto con Gladius."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Fearless",
+        "Description": "Defeat a distinct hostile human pilot in a Gladius.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Defeat a distinct hostile human pilot in a Gladius."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-air-arrow",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Aguijón mortal",
+        "Description": "Derrota a un piloto humano hostil distinto con Arrow.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Derrota a un piloto humano hostil distinto con Arrow."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Deadly sting",
+        "Description": "Defeat a distinct hostile human pilot in an Arrow.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Defeat a distinct hostile human pilot in an Arrow."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-air-giant",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Cazador de gigantes",
+        "Description": "Derrota una nave multicrew hostil con tripulación humana verificada.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Derrota una nave multicrew hostil con tripulación humana verificada."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Giant hunter",
+        "Description": "Defeat a hostile multicrew ship with verified human crew.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Defeat a hostile multicrew ship with verified human crew."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-air-double",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Doble amenaza",
+        "Description": "Sobrevive y vence a dos o más pilotos hostiles en un enfrentamiento.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Sobrevive y vence a dos o más pilotos hostiles en un enfrentamiento."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Double threat",
+        "Description": "Survive and defeat two or more hostile pilots in one engagement.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Survive and defeat two or more hostile pilots in one engagement."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-air-interdict",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Dientes de acero",
+        "Description": "Completen una interdicción de objetivo hostil con neutralización verificable.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 2 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completen una interdicción de objetivo hostil con neutralización verificable. Deben participar activamente al menos 2 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Steel teeth",
+        "Description": "Complete an interdiction of a hostile target with verified neutralization.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 2 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete an interdiction of a hostile target with verified neutralization. At least 2 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-air-pack",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "La manada",
+        "Description": "Venzan un enfrentamiento PvP coordinado contra adversarios hostiles.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Venzan un enfrentamiento PvP coordinado contra adversarios hostiles. Deben participar activamente al menos 3 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The pack",
+        "Description": "Win a coordinated PvP engagement against hostile opponents.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 3 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win a coordinated PvP engagement against hostile opponents. At least 3 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-air-board",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el casco",
+        "Description": "Neutralicen y aborden una nave enemiga tripulada y recuperen botín.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Neutralicen y aborden una nave enemiga tripulada y recuperen botín. Deben participar activamente al menos 4 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the hull",
+        "Description": "Disable and board a crewed hostile ship and recover loot.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 4 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Disable and board a crewed hostile ship and recover loot. At least 4 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-air-dominion",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Dominio del vacío",
+        "Description": "Venzan un enfrentamiento contra un grupo hostil distinto.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Venzan un enfrentamiento contra un grupo hostil distinto. Deben participar activamente al menos 4 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Void dominance",
+        "Description": "Win an engagement against a distinct hostile group.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 4 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win an engagement against a distinct hostile group. At least 4 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-air-convoy",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Protector del convoy",
+        "Description": "Defiendan un transporte ante una amenaza PvP real y completen su entrega.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Defiendan un transporte ante una amenaza PvP real y completen su entrega. Deben participar activamente al menos 3 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Convoy protector",
+        "Description": "Defend a transport against a real PvP threat and complete its delivery.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 3 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Defend a transport against a real PvP threat and complete its delivery. At least 3 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-air-capital",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Cazadores de capitales",
+        "Description": "Neutralicen una nave capital hostil con tripulación humana verificada.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 5 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Neutralicen una nave capital hostil con tripulación humana verificada. Deben participar activamente al menos 5 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Capital hunters",
+        "Description": "Neutralize a hostile capital ship with verified human crew.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 5 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Neutralize a hostile capital ship with verified human crew. At least 5 confirmed members must actively participate."
+          }
+        ]
+      }
+    }
+  ]
+}

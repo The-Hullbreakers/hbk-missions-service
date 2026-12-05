@@ -26,4 +26,4 @@ seed-tests:
 
 seed-integration-tests:
 	@test -n "$(DYNAMODB_SEED_TEST_ENDPOINT)" || (echo 'Set DYNAMODB_SEED_TEST_ENDPOINT to DynamoDB Local'; exit 1)
-	DYNAMODB_SEED_TEST_ENDPOINT="$(DYNAMODB_SEED_TEST_ENDPOINT)" python3 -m unittest discover -s tests/seeds -p 'test_seed_integration.py' -v
+	DYNAMODB_SEED_TEST_ENDPOINT="$(DYNAMODB_SEED_TEST_ENDPOINT)" python3 -m unittest discover -s tests/seeds -p 'test_seed_*integration.py' -v

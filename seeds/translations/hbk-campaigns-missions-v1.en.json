@@ -1,0 +1,308 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "hbk-campaign-echoes",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Operación: Ecos del vacío",
+        "Description": "Un carguero HBK desapareció. Reconstruye su última ruta y recupera lo que queda. Lore original HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "Completar las fases en el orden indicado y demostrar continuidad narrativa mediante evidencia cronológica. Cada fase debe tener un resultado distinto."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "fase-1",
+            "Name": "La última señal",
+            "Description": "Completen un contrato de investigación de nave desaparecida. Deben participar activamente al menos 3 miembros confirmados."
+          },
+          {
+            "ObjectiveID": "fase-2",
+            "Name": "El silencio de los muertos",
+            "Description": "Completen un contrato de seguridad PvE en la región de operaciones. Deben participar activamente al menos 3 miembros confirmados."
+          },
+          {
+            "ObjectiveID": "fase-3",
+            "Name": "Los restos del ayer",
+            "Description": "Recuperen 16 SCU de salvage de un pecio distinto. Deben participar activamente al menos 3 miembros confirmados."
+          },
+          {
+            "ObjectiveID": "fase-4",
+            "Name": "Regreso a casa",
+            "Description": "Transporten y vendan los materiales recuperados en la fase anterior. Deben participar activamente al menos 3 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Operation: Echoes of the void",
+        "Description": "An HBK freighter vanished. Reconstruct its last route and recover what remains. Original HBK lore.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 3 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "Complete phases in the stated order and demonstrate continuity with chronological evidence. Each phase must have a distinct result."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "fase-1",
+            "Name": "The last signal",
+            "Description": "Complete a missing ship investigation contract. At least 3 confirmed members must actively participate."
+          },
+          {
+            "ObjectiveID": "fase-2",
+            "Name": "Silence of the dead",
+            "Description": "Complete a PvE security contract in the operational region. At least 3 confirmed members must actively participate."
+          },
+          {
+            "ObjectiveID": "fase-3",
+            "Name": "Remains of yesterday",
+            "Description": "Recover 16 SCU of salvage from a distinct wreck. At least 3 confirmed members must actively participate."
+          },
+          {
+            "ObjectiveID": "fase-4",
+            "Name": "Homecoming",
+            "Description": "Transport and sell materials recovered in the previous phase. At least 3 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-campaign-horizon",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Operación: Horizonte negro",
+        "Description": "La amenaza Vanduul crece en Nyx. El mando necesita una expedición de reconocimiento y recuperación. Lore original HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "Completar las fases en el orden indicado y demostrar continuidad narrativa mediante evidencia cronológica. Cada fase debe tener un resultado distinto."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "fase-1",
+            "Name": "Reconocimiento fronterizo",
+            "Description": "Completen una patrulla contractual Vanduul. Deben participar activamente al menos 4 miembros confirmados."
+          },
+          {
+            "ObjectiveID": "fase-2",
+            "Name": "Contacto hostil",
+            "Description": "Completen un contrato distinto de eliminación Vanduul. Deben participar activamente al menos 4 miembros confirmados."
+          },
+          {
+            "ObjectiveID": "fase-3",
+            "Name": "Escudo del convoy",
+            "Description": "Completen un contrato de protección de activos o asistencia a nave bajo ataque Vanduul. Deben participar activamente al menos 4 miembros confirmados."
+          },
+          {
+            "ObjectiveID": "fase-4",
+            "Name": "Tecnología prohibida",
+            "Description": "Completen un contrato de recuperación de tecnología Vanduul. Deben participar activamente al menos 4 miembros confirmados."
+          },
+          {
+            "ObjectiveID": "fase-5",
+            "Name": "El regreso",
+            "Description": "Regresen con todos los supervivientes a un puerto seguro. Deben participar activamente al menos 4 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Operation: Black horizon",
+        "Description": "The Vanduul threat grows in Nyx. Command needs a reconnaissance and recovery expedition. Original HBK lore.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 4 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "Complete phases in the stated order and demonstrate continuity with chronological evidence. Each phase must have a distinct result."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "fase-1",
+            "Name": "Border reconnaissance",
+            "Description": "Complete a Vanduul patrol contract. At least 4 confirmed members must actively participate."
+          },
+          {
+            "ObjectiveID": "fase-2",
+            "Name": "Hostile contact",
+            "Description": "Complete a distinct Vanduul elimination contract. At least 4 confirmed members must actively participate."
+          },
+          {
+            "ObjectiveID": "fase-3",
+            "Name": "Convoy shield",
+            "Description": "Complete a Vanduul asset protection or ship-under-attack assistance contract. At least 4 confirmed members must actively participate."
+          },
+          {
+            "ObjectiveID": "fase-4",
+            "Name": "Forbidden technology",
+            "Description": "Complete a Vanduul technology recovery contract. At least 4 confirmed members must actively participate."
+          },
+          {
+            "ObjectiveID": "fase-5",
+            "Name": "The return",
+            "Description": "Return to a safe port with all survivors. At least 4 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-campaign-sons",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Operación: Los hijos de Pyro",
+        "Description": "Sigue los pasos de los primeros pilotos HBK y domina los circuitos con Gladius. Lore original HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Completar las fases en el orden indicado y demostrar continuidad narrativa mediante evidencia cronológica. Cada fase debe tener un resultado distinto.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "fase-1",
+            "Name": "Lorville Outskirts",
+            "Description": "Completa una serie de tres sprints con Gladius en Lorville Outskirts, cada sprint en 2:24.204 o menos."
+          },
+          {
+            "ObjectiveID": "fase-2",
+            "Name": "The Snake Pit",
+            "Description": "Completa una serie de tres sprints con Gladius en The Snake Pit, cada sprint en 1:19.506 o menos."
+          },
+          {
+            "ObjectiveID": "fase-3",
+            "Name": "Yadar Valley",
+            "Description": "Completa una serie de tres sprints con Gladius en Yadar Valley, cada sprint en 1:50.526 o menos."
+          },
+          {
+            "ObjectiveID": "fase-4",
+            "Name": "Miner's Lament",
+            "Description": "Completa una serie de tres sprints con Gladius en Miner's Lament, cada sprint en 3:54.787 o menos."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Operation: Sons of Pyro",
+        "Description": "Follow the first HBK pilots and master the circuits in a Gladius. Original HBK lore.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Complete phases in the stated order and demonstrate continuity with chronological evidence. Each phase must have a distinct result.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "fase-1",
+            "Name": "Lorville Outskirts",
+            "Description": "Complete a three-sprint set in a Gladius at Lorville Outskirts, each sprint in 2:24.204 or less."
+          },
+          {
+            "ObjectiveID": "fase-2",
+            "Name": "The Snake Pit",
+            "Description": "Complete a three-sprint set in a Gladius at The Snake Pit, each sprint in 1:19.506 or less."
+          },
+          {
+            "ObjectiveID": "fase-3",
+            "Name": "Yadar Valley",
+            "Description": "Complete a three-sprint set in a Gladius at Yadar Valley, each sprint in 1:50.526 or less."
+          },
+          {
+            "ObjectiveID": "fase-4",
+            "Name": "Miner's Lament",
+            "Description": "Complete a three-sprint set in a Gladius at Miner's Lament, each sprint in 3:54.787 or less."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-campaign-ashes",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Operación: El trono de ceniza",
+        "Description": "Un informante señala una reserva de suministros en Pyro. Entra, asegura el objetivo y vuelve con el botín. Lore original HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "Completar las fases en el orden indicado y demostrar continuidad narrativa mediante evidencia cronológica. Cada fase debe tener un resultado distinto.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "fase-1",
+            "Name": "Zona prohibida",
+            "Description": "Lleguen juntos a una Contested Zone. Deben participar activamente al menos 4 miembros confirmados."
+          },
+          {
+            "ObjectiveID": "fase-2",
+            "Name": "Resistencia",
+            "Description": "Neutralicen un adversario humano hostil distinto. Deben participar activamente al menos 4 miembros confirmados."
+          },
+          {
+            "ObjectiveID": "fase-3",
+            "Name": "La recompensa",
+            "Description": "Recuperen un objeto de valor definido por el moderador antes de la operación. Deben participar activamente al menos 4 miembros confirmados."
+          },
+          {
+            "ObjectiveID": "fase-4",
+            "Name": "Extracción",
+            "Description": "Extraigan a todos los supervivientes junto con el objeto recuperado. Deben participar activamente al menos 4 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Operation: Throne of ash",
+        "Description": "An informant reports a supply cache in Pyro. Enter, secure the objective and return with the loot. Original HBK lore.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 4 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "Complete phases in the stated order and demonstrate continuity with chronological evidence. Each phase must have a distinct result.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "fase-1",
+            "Name": "Forbidden zone",
+            "Description": "Reach a Contested Zone together. At least 4 confirmed members must actively participate."
+          },
+          {
+            "ObjectiveID": "fase-2",
+            "Name": "Resistance",
+            "Description": "Neutralize a distinct hostile human opponent. At least 4 confirmed members must actively participate."
+          },
+          {
+            "ObjectiveID": "fase-3",
+            "Name": "The prize",
+            "Description": "Recover a valuable item defined by the moderator before the operation. At least 4 confirmed members must actively participate."
+          },
+          {
+            "ObjectiveID": "fase-4",
+            "Name": "Extraction",
+            "Description": "Extract all survivors with the recovered item. At least 4 confirmed members must actively participate."
+          }
+        ]
+      }
+    }
+  ]
+}

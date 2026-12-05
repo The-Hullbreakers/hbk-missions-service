@@ -1,0 +1,152 @@
+{
+  "environments": [
+    "staging"
+  ],
+  "missions": [
+    {
+      "DefinitionCode": "hbk-bounty-first",
+      "Title": "Se busca vivo o muerto",
+      "Description": "Completa una recompensa contractual contra un jugador humano.",
+      "Category": "BOUNTY_HUNTING",
+      "Mode": "SOLO",
+      "CompletionReward": 30,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una recompensa contractual contra un jugador humano.",
+          "Category": "BOUNTY_HUNTING",
+          "MeritPerUnit": 120,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato.",
+        "Mostrar contrato, identidad del objetivo y confirmación de cumplimiento."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-bounty-pursuer",
+      "Title": "El perseguidor",
+      "Description": "Completa una recompensa PvP contra un objetivo distinto.",
+      "Category": "BOUNTY_HUNTING",
+      "Mode": "SOLO",
+      "CompletionReward": 82,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una recompensa PvP contra un objetivo distinto.",
+          "Category": "BOUNTY_HUNTING",
+          "MeritPerUnit": 106,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato.",
+        "Mostrar contrato, identidad del objetivo y confirmación de cumplimiento."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-bounty-stanton",
+      "Title": "Justicia en Stanton",
+      "Description": "Completa una recompensa PvP en Stanton.",
+      "Category": "BOUNTY_HUNTING",
+      "Mode": "SOLO",
+      "CompletionReward": 130,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una recompensa PvP en Stanton.",
+          "Category": "BOUNTY_HUNTING",
+          "MeritPerUnit": 104,
+          "Bonus": 0,
+          "UnitLimit": 5
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato.",
+        "Mostrar contrato, identidad del objetivo y confirmación de cumplimiento."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-bounty-pyro",
+      "Title": "La ley del vacío",
+      "Description": "Completa una recompensa PvP en Pyro si existe contrato disponible.",
+      "Category": "BOUNTY_HUNTING",
+      "Mode": "SOLO",
+      "CompletionReward": 131,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una recompensa PvP en Pyro si existe contrato disponible.",
+          "Category": "BOUNTY_HUNTING",
+          "MeritPerUnit": 173,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato.",
+        "Mostrar contrato, identidad del objetivo y confirmación de cumplimiento."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-bounty-relentless",
+      "Title": "El implacable",
+      "Description": "Completa una recompensa PvP contra un jugador distinto.",
+      "Category": "BOUNTY_HUNTING",
+      "Mode": "SOLO",
+      "CompletionReward": 300,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una recompensa PvP contra un jugador distinto.",
+          "Category": "BOUNTY_HUNTING",
+          "MeritPerUnit": 120,
+          "Bonus": 0,
+          "UnitLimit": 10
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato.",
+        "Mostrar contrato, identidad del objetivo y confirmación de cumplimiento."
+      ]
+    }
+  ]
+}

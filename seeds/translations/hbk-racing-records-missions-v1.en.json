@@ -1,0 +1,648 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "hbk-record-gladius-lorville",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Gladius / Lorville Outskirts",
+        "Description": "Completa una serie válida en Lorville Outskirts con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en Lorville Outskirts con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Gladius / Lorville Outskirts",
+        "Description": "Complete a valid set at Lorville Outskirts in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at Lorville Outskirts in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-record-gladius-icebreaker",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Gladius / The Icebreaker",
+        "Description": "Completa una serie válida en The Icebreaker con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en The Icebreaker con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Gladius / The Icebreaker",
+        "Description": "Complete a valid set at The Icebreaker in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at The Icebreaker in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-record-gladius-skyscraper",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Gladius / The Sky Scraper",
+        "Description": "Completa una serie válida en The Sky Scraper con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en The Sky Scraper con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Gladius / The Sky Scraper",
+        "Description": "Complete a valid set at The Sky Scraper in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at The Sky Scraper in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-record-gladius-snake-pit",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Gladius / The Snake Pit",
+        "Description": "Completa una serie válida en The Snake Pit con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en The Snake Pit con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Gladius / The Snake Pit",
+        "Description": "Complete a valid set at The Snake Pit in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at The Snake Pit in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-record-gladius-caplan",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Gladius / Caplan Circuit",
+        "Description": "Completa una serie válida en Caplan Circuit con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en Caplan Circuit con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Gladius / Caplan Circuit",
+        "Description": "Complete a valid set at Caplan Circuit in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at Caplan Circuit in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-record-gladius-yadar",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Gladius / Yadar Valley",
+        "Description": "Completa una serie válida en Yadar Valley con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en Yadar Valley con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Gladius / Yadar Valley",
+        "Description": "Complete a valid set at Yadar Valley in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at Yadar Valley in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-record-gladius-miners-lament",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Gladius / Miner's Lament",
+        "Description": "Completa una serie válida en Miner's Lament con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en Miner's Lament con Gladius; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Gladius / Miner's Lament",
+        "Description": "Complete a valid set at Miner's Lament in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at Miner's Lament in a Gladius; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-record-arrow-lorville",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Arrow / Lorville Outskirts",
+        "Description": "Completa una serie válida en Lorville Outskirts con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en Lorville Outskirts con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Arrow / Lorville Outskirts",
+        "Description": "Complete a valid set at Lorville Outskirts in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at Lorville Outskirts in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-record-arrow-icebreaker",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Arrow / The Icebreaker",
+        "Description": "Completa una serie válida en The Icebreaker con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en The Icebreaker con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Arrow / The Icebreaker",
+        "Description": "Complete a valid set at The Icebreaker in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at The Icebreaker in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-record-arrow-skyscraper",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Arrow / The Sky Scraper",
+        "Description": "Completa una serie válida en The Sky Scraper con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en The Sky Scraper con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Arrow / The Sky Scraper",
+        "Description": "Complete a valid set at The Sky Scraper in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at The Sky Scraper in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-record-arrow-snake-pit",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Arrow / The Snake Pit",
+        "Description": "Completa una serie válida en The Snake Pit con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en The Snake Pit con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Arrow / The Snake Pit",
+        "Description": "Complete a valid set at The Snake Pit in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at The Snake Pit in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-record-arrow-caplan",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Arrow / Caplan Circuit",
+        "Description": "Completa una serie válida en Caplan Circuit con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en Caplan Circuit con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Arrow / Caplan Circuit",
+        "Description": "Complete a valid set at Caplan Circuit in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at Caplan Circuit in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-record-arrow-yadar",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Arrow / Yadar Valley",
+        "Description": "Completa una serie válida en Yadar Valley con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en Yadar Valley con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Arrow / Yadar Valley",
+        "Description": "Complete a valid set at Yadar Valley in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at Yadar Valley in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-record-arrow-miners-lament",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompe el récord — Arrow / Miner's Lament",
+        "Description": "Completa una serie válida en Miner's Lament con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+          "La referencia debe corresponder a la misma nave, circuito, modalidad de salida y parche; sin referencia verificable no se aprueba."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en Miner's Lament con Arrow; los tres sprints deben superar el récord HBK de referencia registrado por el moderador al aceptar el contrato."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Break the record — Arrow / Miner's Lament",
+        "Description": "Complete a valid set at Miner's Lament in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge.",
+          "Reference must match ship, track, start format and patch; without a verifiable reference, reject."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at Miner's Lament in a Arrow; all three sprints must beat the HBK reference record recorded by the moderator at contract acceptance."
+          }
+        ]
+      }
+    }
+  ]
+}

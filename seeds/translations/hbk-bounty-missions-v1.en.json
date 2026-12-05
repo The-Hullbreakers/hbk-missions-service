@@ -1,0 +1,214 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "hbk-bounty-first",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Se busca vivo o muerto",
+        "Description": "Completa una recompensa contractual contra un jugador humano.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato.",
+          "Mostrar contrato, identidad del objetivo y confirmación de cumplimiento."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una recompensa contractual contra un jugador humano."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Wanted dead or alive",
+        "Description": "Complete a bounty contract against a human player.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count.",
+          "Show the contract, target identity and completion confirmation."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a bounty contract against a human player."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-bounty-pursuer",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "El perseguidor",
+        "Description": "Completa una recompensa PvP contra un objetivo distinto.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato.",
+          "Mostrar contrato, identidad del objetivo y confirmación de cumplimiento."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una recompensa PvP contra un objetivo distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The pursuer",
+        "Description": "Complete a PvP bounty against a distinct target.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count.",
+          "Show the contract, target identity and completion confirmation."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a PvP bounty against a distinct target."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-bounty-stanton",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Justicia en Stanton",
+        "Description": "Completa una recompensa PvP en Stanton.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato.",
+          "Mostrar contrato, identidad del objetivo y confirmación de cumplimiento."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una recompensa PvP en Stanton."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Justice in Stanton",
+        "Description": "Complete a PvP bounty in Stanton.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count.",
+          "Show the contract, target identity and completion confirmation."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a PvP bounty in Stanton."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-bounty-pyro",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "La ley del vacío",
+        "Description": "Completa una recompensa PvP en Pyro si existe contrato disponible.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato.",
+          "Mostrar contrato, identidad del objetivo y confirmación de cumplimiento."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una recompensa PvP en Pyro si existe contrato disponible."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Law of the void",
+        "Description": "Complete a PvP bounty in Pyro if a contract is available.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count.",
+          "Show the contract, target identity and completion confirmation."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a PvP bounty in Pyro if a contract is available."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-bounty-relentless",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "El implacable",
+        "Description": "Completa una recompensa PvP contra un jugador distinto.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato.",
+          "Mostrar contrato, identidad del objetivo y confirmación de cumplimiento."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una recompensa PvP contra un jugador distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The relentless",
+        "Description": "Complete a PvP bounty against a distinct player.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count.",
+          "Show the contract, target identity and completion confirmation."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a PvP bounty against a distinct player."
+          }
+        ]
+      }
+    }
+  ]
+}

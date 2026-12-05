@@ -1,0 +1,1456 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "hbk-racing-arrow-lorville-cadet",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Lorville Outskirts — Arrow: Cadete",
+        "Description": "Completa una serie válida de tres sprints en Lorville Outskirts con una Arrow, cada uno en 3:12.272 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Lorville Outskirts con una Arrow, cada uno en 3:12.272 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Lorville Outskirts — Arrow: Cadet",
+        "Description": "Complete one valid three-sprint set at Lorville Outskirts in a Arrow, each in 3:12.272 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Lorville Outskirts in a Arrow, each in 3:12.272 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-lorville-operator",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Lorville Outskirts — Arrow: Operador",
+        "Description": "Completa una serie válida de tres sprints en Lorville Outskirts con una Arrow, cada uno en 2:24.204 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Lorville Outskirts con una Arrow, cada uno en 2:24.204 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Lorville Outskirts — Arrow: Operator",
+        "Description": "Complete one valid three-sprint set at Lorville Outskirts in a Arrow, each in 2:24.204 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Lorville Outskirts in a Arrow, each in 2:24.204 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-lorville-specialist",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Lorville Outskirts — Arrow: Especialista",
+        "Description": "Completa una serie válida de tres sprints en Lorville Outskirts con una Arrow, cada uno en 2:00.169 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Lorville Outskirts con una Arrow, cada uno en 2:00.169 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Lorville Outskirts — Arrow: Specialist",
+        "Description": "Complete one valid three-sprint set at Lorville Outskirts in a Arrow, each in 2:00.169 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Lorville Outskirts in a Arrow, each in 2:00.169 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-lorville-elite",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Lorville Outskirts — Arrow: Élite",
+        "Description": "Completa una serie válida de tres sprints en Lorville Outskirts con una Arrow, cada uno en 1:36.136 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Lorville Outskirts con una Arrow, cada uno en 1:36.136 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Lorville Outskirts — Arrow: Elite",
+        "Description": "Complete one valid three-sprint set at Lorville Outskirts in a Arrow, each in 1:36.136 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Lorville Outskirts in a Arrow, each in 1:36.136 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-lorville-legend",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Lorville Outskirts — Arrow: Leyenda",
+        "Description": "Completa una serie válida de tres sprints en Lorville Outskirts con una Arrow, cada uno en 1:21.716 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Lorville Outskirts con una Arrow, cada uno en 1:21.716 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Lorville Outskirts — Arrow: Legend",
+        "Description": "Complete one valid three-sprint set at Lorville Outskirts in a Arrow, each in 1:21.716 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Lorville Outskirts in a Arrow, each in 1:21.716 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-icebreaker-cadet",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Icebreaker — Arrow: Cadete",
+        "Description": "Completa una serie válida de tres sprints en The Icebreaker con una Arrow, cada uno en 3:12.473 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Icebreaker con una Arrow, cada uno en 3:12.473 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Icebreaker — Arrow: Cadet",
+        "Description": "Complete one valid three-sprint set at The Icebreaker in a Arrow, each in 3:12.473 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Icebreaker in a Arrow, each in 3:12.473 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-icebreaker-operator",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Icebreaker — Arrow: Operador",
+        "Description": "Completa una serie válida de tres sprints en The Icebreaker con una Arrow, cada uno en 2:24.355 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Icebreaker con una Arrow, cada uno en 2:24.355 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Icebreaker — Arrow: Operator",
+        "Description": "Complete one valid three-sprint set at The Icebreaker in a Arrow, each in 2:24.355 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Icebreaker in a Arrow, each in 2:24.355 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-icebreaker-specialist",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Icebreaker — Arrow: Especialista",
+        "Description": "Completa una serie válida de tres sprints en The Icebreaker con una Arrow, cada uno en 2:00.296 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Icebreaker con una Arrow, cada uno en 2:00.296 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Icebreaker — Arrow: Specialist",
+        "Description": "Complete one valid three-sprint set at The Icebreaker in a Arrow, each in 2:00.296 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Icebreaker in a Arrow, each in 2:00.296 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-icebreaker-elite",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Icebreaker — Arrow: Élite",
+        "Description": "Completa una serie válida de tres sprints en The Icebreaker con una Arrow, cada uno en 1:36.236 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Icebreaker con una Arrow, cada uno en 1:36.236 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Icebreaker — Arrow: Elite",
+        "Description": "Complete one valid three-sprint set at The Icebreaker in a Arrow, each in 1:36.236 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Icebreaker in a Arrow, each in 1:36.236 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-icebreaker-legend",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Icebreaker — Arrow: Leyenda",
+        "Description": "Completa una serie válida de tres sprints en The Icebreaker con una Arrow, cada uno en 1:21.801 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Icebreaker con una Arrow, cada uno en 1:21.801 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Icebreaker — Arrow: Legend",
+        "Description": "Complete one valid three-sprint set at The Icebreaker in a Arrow, each in 1:21.801 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Icebreaker in a Arrow, each in 1:21.801 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-skyscraper-cadet",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Sky Scraper — Arrow: Cadete",
+        "Description": "Completa una serie válida de tres sprints en The Sky Scraper con una Arrow, cada uno en 2:37.076 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Sky Scraper con una Arrow, cada uno en 2:37.076 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Sky Scraper — Arrow: Cadet",
+        "Description": "Complete one valid three-sprint set at The Sky Scraper in a Arrow, each in 2:37.076 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Sky Scraper in a Arrow, each in 2:37.076 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-skyscraper-operator",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Sky Scraper — Arrow: Operador",
+        "Description": "Completa una serie válida de tres sprints en The Sky Scraper con una Arrow, cada uno en 1:57.807 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Sky Scraper con una Arrow, cada uno en 1:57.807 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Sky Scraper — Arrow: Operator",
+        "Description": "Complete one valid three-sprint set at The Sky Scraper in a Arrow, each in 1:57.807 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Sky Scraper in a Arrow, each in 1:57.807 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-skyscraper-specialist",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Sky Scraper — Arrow: Especialista",
+        "Description": "Completa una serie válida de tres sprints en The Sky Scraper con una Arrow, cada uno en 1:38.172 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Sky Scraper con una Arrow, cada uno en 1:38.172 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Sky Scraper — Arrow: Specialist",
+        "Description": "Complete one valid three-sprint set at The Sky Scraper in a Arrow, each in 1:38.172 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Sky Scraper in a Arrow, each in 1:38.172 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-skyscraper-elite",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Sky Scraper — Arrow: Élite",
+        "Description": "Completa una serie válida de tres sprints en The Sky Scraper con una Arrow, cada uno en 1:18.538 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Sky Scraper con una Arrow, cada uno en 1:18.538 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Sky Scraper — Arrow: Elite",
+        "Description": "Complete one valid three-sprint set at The Sky Scraper in a Arrow, each in 1:18.538 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Sky Scraper in a Arrow, each in 1:18.538 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-skyscraper-legend",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Sky Scraper — Arrow: Leyenda",
+        "Description": "Completa una serie válida de tres sprints en The Sky Scraper con una Arrow, cada uno en 1:06.757 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Sky Scraper con una Arrow, cada uno en 1:06.757 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Sky Scraper — Arrow: Legend",
+        "Description": "Complete one valid three-sprint set at The Sky Scraper in a Arrow, each in 1:06.757 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Sky Scraper in a Arrow, each in 1:06.757 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-snake-pit-cadet",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Snake Pit — Arrow: Cadete",
+        "Description": "Completa una serie válida de tres sprints en The Snake Pit con una Arrow, cada uno en 2:07.209 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Snake Pit con una Arrow, cada uno en 2:07.209 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Snake Pit — Arrow: Cadet",
+        "Description": "Complete one valid three-sprint set at The Snake Pit in a Arrow, each in 2:07.209 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Snake Pit in a Arrow, each in 2:07.209 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-snake-pit-operator",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Snake Pit — Arrow: Operador",
+        "Description": "Completa una serie válida de tres sprints en The Snake Pit con una Arrow, cada uno en 1:35.407 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Snake Pit con una Arrow, cada uno en 1:35.407 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Snake Pit — Arrow: Operator",
+        "Description": "Complete one valid three-sprint set at The Snake Pit in a Arrow, each in 1:35.407 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Snake Pit in a Arrow, each in 1:35.407 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-snake-pit-specialist",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Snake Pit — Arrow: Especialista",
+        "Description": "Completa una serie válida de tres sprints en The Snake Pit con una Arrow, cada uno en 1:19.506 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Snake Pit con una Arrow, cada uno en 1:19.506 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Snake Pit — Arrow: Specialist",
+        "Description": "Complete one valid three-sprint set at The Snake Pit in a Arrow, each in 1:19.506 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Snake Pit in a Arrow, each in 1:19.506 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-snake-pit-elite",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Snake Pit — Arrow: Élite",
+        "Description": "Completa una serie válida de tres sprints en The Snake Pit con una Arrow, cada uno en 1:03.604 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Snake Pit con una Arrow, cada uno en 1:03.604 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Snake Pit — Arrow: Elite",
+        "Description": "Complete one valid three-sprint set at The Snake Pit in a Arrow, each in 1:03.604 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Snake Pit in a Arrow, each in 1:03.604 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-snake-pit-legend",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "The Snake Pit — Arrow: Leyenda",
+        "Description": "Completa una serie válida de tres sprints en The Snake Pit con una Arrow, cada uno en 0:54.063 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en The Snake Pit con una Arrow, cada uno en 0:54.063 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The Snake Pit — Arrow: Legend",
+        "Description": "Complete one valid three-sprint set at The Snake Pit in a Arrow, each in 0:54.063 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at The Snake Pit in a Arrow, each in 0:54.063 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-caplan-cadet",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Caplan Circuit — Arrow: Cadete",
+        "Description": "Completa una serie válida de tres sprints en Caplan Circuit con una Arrow, cada uno en 5:01.455 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Caplan Circuit con una Arrow, cada uno en 5:01.455 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Caplan Circuit — Arrow: Cadet",
+        "Description": "Complete one valid three-sprint set at Caplan Circuit in a Arrow, each in 5:01.455 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Caplan Circuit in a Arrow, each in 5:01.455 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-caplan-operator",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Caplan Circuit — Arrow: Operador",
+        "Description": "Completa una serie válida de tres sprints en Caplan Circuit con una Arrow, cada uno en 3:46.091 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Caplan Circuit con una Arrow, cada uno en 3:46.091 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Caplan Circuit — Arrow: Operator",
+        "Description": "Complete one valid three-sprint set at Caplan Circuit in a Arrow, each in 3:46.091 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Caplan Circuit in a Arrow, each in 3:46.091 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-caplan-specialist",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Caplan Circuit — Arrow: Especialista",
+        "Description": "Completa una serie válida de tres sprints en Caplan Circuit con una Arrow, cada uno en 3:08.410 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Caplan Circuit con una Arrow, cada uno en 3:08.410 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Caplan Circuit — Arrow: Specialist",
+        "Description": "Complete one valid three-sprint set at Caplan Circuit in a Arrow, each in 3:08.410 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Caplan Circuit in a Arrow, each in 3:08.410 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-caplan-elite",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Caplan Circuit — Arrow: Élite",
+        "Description": "Completa una serie válida de tres sprints en Caplan Circuit con una Arrow, cada uno en 2:30.727 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Caplan Circuit con una Arrow, cada uno en 2:30.727 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Caplan Circuit — Arrow: Elite",
+        "Description": "Complete one valid three-sprint set at Caplan Circuit in a Arrow, each in 2:30.727 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Caplan Circuit in a Arrow, each in 2:30.727 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-caplan-legend",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Caplan Circuit — Arrow: Leyenda",
+        "Description": "Completa una serie válida de tres sprints en Caplan Circuit con una Arrow, cada uno en 2:08.118 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Caplan Circuit con una Arrow, cada uno en 2:08.118 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Caplan Circuit — Arrow: Legend",
+        "Description": "Complete one valid three-sprint set at Caplan Circuit in a Arrow, each in 2:08.118 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Caplan Circuit in a Arrow, each in 2:08.118 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-yadar-cadet",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Yadar Valley — Arrow: Cadete",
+        "Description": "Completa una serie válida de tres sprints en Yadar Valley con una Arrow, cada uno en 2:56.841 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Yadar Valley con una Arrow, cada uno en 2:56.841 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Yadar Valley — Arrow: Cadet",
+        "Description": "Complete one valid three-sprint set at Yadar Valley in a Arrow, each in 2:56.841 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Yadar Valley in a Arrow, each in 2:56.841 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-yadar-operator",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Yadar Valley — Arrow: Operador",
+        "Description": "Completa una serie válida de tres sprints en Yadar Valley con una Arrow, cada uno en 2:12.631 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Yadar Valley con una Arrow, cada uno en 2:12.631 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Yadar Valley — Arrow: Operator",
+        "Description": "Complete one valid three-sprint set at Yadar Valley in a Arrow, each in 2:12.631 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Yadar Valley in a Arrow, each in 2:12.631 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-yadar-specialist",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Yadar Valley — Arrow: Especialista",
+        "Description": "Completa una serie válida de tres sprints en Yadar Valley con una Arrow, cada uno en 1:50.526 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Yadar Valley con una Arrow, cada uno en 1:50.526 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Yadar Valley — Arrow: Specialist",
+        "Description": "Complete one valid three-sprint set at Yadar Valley in a Arrow, each in 1:50.526 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Yadar Valley in a Arrow, each in 1:50.526 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-yadar-elite",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Yadar Valley — Arrow: Élite",
+        "Description": "Completa una serie válida de tres sprints en Yadar Valley con una Arrow, cada uno en 1:28.420 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Yadar Valley con una Arrow, cada uno en 1:28.420 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Yadar Valley — Arrow: Elite",
+        "Description": "Complete one valid three-sprint set at Yadar Valley in a Arrow, each in 1:28.420 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Yadar Valley in a Arrow, each in 1:28.420 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-yadar-legend",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Yadar Valley — Arrow: Leyenda",
+        "Description": "Completa una serie válida de tres sprints en Yadar Valley con una Arrow, cada uno en 1:15.157 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Yadar Valley con una Arrow, cada uno en 1:15.157 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Yadar Valley — Arrow: Legend",
+        "Description": "Complete one valid three-sprint set at Yadar Valley in a Arrow, each in 1:15.157 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Yadar Valley in a Arrow, each in 1:15.157 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-miners-lament-cadet",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Miner's Lament — Arrow: Cadete",
+        "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Arrow, cada uno en 6:15.660 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Arrow, cada uno en 6:15.660 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Miner's Lament — Arrow: Cadet",
+        "Description": "Complete one valid three-sprint set at Miner's Lament in a Arrow, each in 6:15.660 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Miner's Lament in a Arrow, each in 6:15.660 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-miners-lament-operator",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Miner's Lament — Arrow: Operador",
+        "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Arrow, cada uno en 4:41.744 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Arrow, cada uno en 4:41.744 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Miner's Lament — Arrow: Operator",
+        "Description": "Complete one valid three-sprint set at Miner's Lament in a Arrow, each in 4:41.744 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Miner's Lament in a Arrow, each in 4:41.744 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-miners-lament-specialist",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Miner's Lament — Arrow: Especialista",
+        "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Arrow, cada uno en 3:54.787 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Arrow, cada uno en 3:54.787 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Miner's Lament — Arrow: Specialist",
+        "Description": "Complete one valid three-sprint set at Miner's Lament in a Arrow, each in 3:54.787 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Miner's Lament in a Arrow, each in 3:54.787 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    }
+  ]
+}

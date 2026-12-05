@@ -1,0 +1,92 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "hbk-racing-arrow-miners-lament-elite",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Miner's Lament — Arrow: Élite",
+        "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Arrow, cada uno en 3:07.830 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Arrow, cada uno en 3:07.830 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Miner's Lament — Arrow: Elite",
+        "Description": "Complete one valid three-sprint set at Miner's Lament in a Arrow, each in 3:07.830 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Miner's Lament in a Arrow, each in 3:07.830 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-arrow-miners-lament-legend",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Miner's Lament — Arrow: Leyenda",
+        "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Arrow, cada uno en 2:39.656 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Arrow, cada uno en 2:39.656 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Miner's Lament — Arrow: Legend",
+        "Description": "Complete one valid three-sprint set at Miner's Lament in a Arrow, each in 2:39.656 or less, alternating with two recovery laps. Provisional HBK threshold.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete one valid three-sprint set at Miner's Lament in a Arrow, each in 2:39.656 or less, alternating with two recovery laps. Provisional HBK threshold."
+          }
+        ]
+      }
+    }
+  ]
+}

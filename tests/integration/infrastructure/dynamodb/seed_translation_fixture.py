@@ -39,10 +39,10 @@ def new_local_table():
 
 
 def spanish_and_bilingual():
-    catalog = copy.deepcopy(seed.load_catalog(ROOT / "seeds/pvp-missions.json"))
+    catalog = copy.deepcopy(seed.load_catalog(ROOT / "seeds/hbk-bounty-missions.json"))
     catalog["missions"] = catalog["missions"][:1]
     spanish = seed.definitions(catalog, "staging")[0]
-    records = json.loads((ROOT / "seeds/translations/pvp-fps-v4.en.json").read_text(
+    records = json.loads((ROOT / "seeds/translations/hbk-bounty-missions-v1.en.json").read_text(
         encoding="utf-8"))["translations"]
     english = next(record["English"] for record in records
                    if record["DefinitionCode"] == spanish["DefinitionCode"]["S"])

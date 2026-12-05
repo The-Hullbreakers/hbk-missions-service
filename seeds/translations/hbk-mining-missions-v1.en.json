@@ -1,0 +1,450 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "hbk-mining-crystals",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Fiebre de cristales",
+        "Description": "Extrae gemas de un depósito distinto mediante minería manual.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Extrae gemas de un depósito distinto mediante minería manual."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Crystal fever",
+        "Description": "Extract gems from a distinct deposit by hand mining.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show scanning, extraction, quantities and origin; when refining or sale is required, show the corresponding confirmations. Purchased or third-party transferred materials do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Extract gems from a distinct deposit by hand mining."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-mining-novice",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Prospector novato",
+        "Description": "Fractura y extrae mineral de una roca distinta.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Fractura y extrae mineral de una roca distinta."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Novice Prospector",
+        "Description": "Fracture and extract ore from a distinct rock.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show scanning, extraction, quantities and origin; when refining or sale is required, show the corresponding confirmations. Purchased or third-party transferred materials do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Fracture and extract ore from a distinct rock."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-mining-heart",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Corazón de piedra",
+        "Description": "Fractura y extrae un depósito sin sobrecarga destructiva.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Fractura y extrae un depósito sin sobrecarga destructiva."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Heart of stone",
+        "Description": "Fracture and extract a deposit without destructive overload.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show scanning, extraction, quantities and origin; when refining or sale is required, show the corresponding confirmations. Purchased or third-party transferred materials do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Fracture and extract a deposit without destructive overload."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-mining-pure",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "La veta perfecta",
+        "Description": "Extrae un lote distinto con pureza media verificable de al menos 80%.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Extrae un lote distinto con pureza media verificable de al menos 80%."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The perfect vein",
+        "Description": "Extract a distinct batch with verifiable average purity of at least 80%.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show scanning, extraction, quantities and origin; when refining or sale is required, show the corresponding confirmations. Purchased or third-party transferred materials do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Extract a distinct batch with verifiable average purity of at least 80%."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-mining-taranite",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Cazador de Taranite",
+        "Description": "Extrae un total de 8 SCU de Taranite.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Extrae un total de 8 SCU de Taranite."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Taranite hunter",
+        "Description": "Extract a total of 8 SCU of Taranite.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show scanning, extraction, quantities and origin; when refining or sale is required, show the corresponding confirmations. Purchased or third-party transferred materials do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Extract a total of 8 SCU of Taranite."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-mining-quantanium",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Fiebre de Quantanium",
+        "Description": "Extrae 4 SCU de Quantanium y entrégalos para refinación.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Extrae 4 SCU de Quantanium y entrégalos para refinación."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Quantanium fever",
+        "Description": "Extract 4 SCU of Quantanium and deliver it for refining.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show scanning, extraction, quantities and origin; when refining or sale is required, show the corresponding confirmations. Purchased or third-party transferred materials do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Extract 4 SCU of Quantanium and deliver it for refining."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-mining-refinery",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Maestro de refinería",
+        "Description": "Completa y recoge una orden de refinación distinta de mineral propio.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa y recoge una orden de refinación distinta de mineral propio."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Refinery master",
+        "Description": "Complete and collect a distinct refining order of self-mined ore.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show scanning, extraction, quantities and origin; when refining or sale is required, show the corresponding confirmations. Purchased or third-party transferred materials do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete and collect a distinct refining order of self-mined ore."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-mining-geology",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Geólogo del vacío",
+        "Description": "Extrae mineral de una ubicación planetaria o cinturón distinto.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Extrae mineral de una ubicación planetaria o cinturón distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Void geologist",
+        "Description": "Extract ore from a distinct planetary location or asteroid belt.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "Show scanning, extraction, quantities and origin; when refining or sale is required, show the corresponding confirmations. Purchased or third-party transferred materials do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Extract ore from a distinct planetary location or asteroid belt."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-mining-giants",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Gigantes industriales",
+        "Description": "Extraigan 64 SCU de mineral en una operación coordinada.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Extraigan 64 SCU de mineral en una operación coordinada. Deben participar activamente al menos 3 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Industrial giants",
+        "Description": "Extract 64 SCU of ore in one coordinated operation.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 3 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "Show scanning, extraction, quantities and origin; when refining or sale is required, show the corresponding confirmations. Purchased or third-party transferred materials do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Extract 64 SCU of ore in one coordinated operation. At least 3 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-mining-deep",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Operación núcleo profundo",
+        "Description": "Completen una operación distinta de extracción, refinación y transporte.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completen una operación distinta de extracción, refinación y transporte. Deben participar activamente al menos 3 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Deep core operation",
+        "Description": "Complete a distinct extraction, refining and transport operation.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 3 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "Show scanning, extraction, quantities and origin; when refining or sale is required, show the corresponding confirmations. Purchased or third-party transferred materials do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a distinct extraction, refining and transport operation. At least 3 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-mining-grand",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "La gran extracción",
+        "Description": "Extraigan, refinen y vendan 128 SCU de mineral de la operación.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "Mostrar escaneo, extracción, cantidades y procedencia; si se exige refinación o venta, mostrar las confirmaciones correspondientes. No cuentan materiales comprados o transferidos por terceros."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Extraigan, refinen y vendan 128 SCU de mineral de la operación. Deben participar activamente al menos 4 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The grand extraction",
+        "Description": "Extract, refine and sell 128 SCU of ore from the operation.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 4 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "Show scanning, extraction, quantities and origin; when refining or sale is required, show the corresponding confirmations. Purchased or third-party transferred materials do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Extract, refine and sell 128 SCU of ore from the operation. At least 4 confirmed members must actively participate."
+          }
+        ]
+      }
+    }
+  ]
+}
