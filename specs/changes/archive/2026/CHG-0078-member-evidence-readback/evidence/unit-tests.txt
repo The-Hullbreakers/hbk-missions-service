@@ -1,0 +1,5 @@
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/application	0.424s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/domain	0.418s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/dynamodb	0.383s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/session	0.374s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/interface/http	0.385s

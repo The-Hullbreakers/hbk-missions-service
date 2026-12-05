@@ -1,0 +1,54 @@
+---
+change_id: CHG-0078
+artifact: traceability
+status: implemented
+updated: 2026-12-05
+---
+
+canonical:
+  - capability: mission-contract-fulfillment
+    path: specs/capabilities/mission-contract-fulfillment/spec.md
+    action: modify
+
+requirements:
+  - requirement_id: REQ-MCF-007
+    title: Confirm evidence only within caller authority
+    change: media read grants no longer require admin/moderator
+      unconditionally; active roster member may read media staged under
+      their own player recipient_id (solo only)
+    scenarios: [SCN-0078-MEDIA-READ-OWN, SCN-0078-MEDIA-READ-FOREIGN-CREDIT, SCN-0078-MEDIA-READ-INVALID, SCN-0078-MEDIA-READ-TEAM-DENIED]
+    tests: [TEST-0078-DOM-001, TEST-0078-APP-001, TEST-0078-HTTP-001]
+  - requirement_id: REQ-MCF-016
+    title: Read grant for stored evidence media
+    change: 200 for reviewer (any contract media) or member reading own
+      staged media; 403 media not staged to the caller including all
+      team-staged media; 422 EVIDENCE_MEDIA_INVALID unchanged
+    scenarios: [SCN-MCF-MEDIA-READ-REVIEWER, SCN-0078-MEDIA-READ-OWN, SCN-0078-MEDIA-READ-FOREIGN-CREDIT, SCN-0078-MEDIA-READ-INVALID, SCN-0078-MEDIA-READ-TEAM-DENIED]
+    tests: [TEST-0078-DOM-001, TEST-0078-APP-001, TEST-0078-HTTP-001, TEST-0078-E2E-001, TEST-0078-E2E-002]
+  - requirement_id: REQ-MCF-022
+    title: Read own contract detail
+    change: member pending_credits scoped to caller recipient_id now keep
+      media_uri; foreign-recipient credits still excluded; reviewer
+      projection unchanged
+    scenarios: [SCN-0078-DETAIL-OWN-MEDIA]
+    tests: [TEST-0078-HTTP-001]
+
+test_titles:
+  TEST-0078-DOM-001: CanReadOwnEvidence member readback rule (own staged, unstaged, foreign recipient, outsider, departed, adjudicated, team denied, pending-validation readable)
+  TEST-0078-APP-001: RequestEvidenceReadHandler widened authorization (member own grant, denials, reviewer unchanged, error mapping)
+  TEST-0078-HTTP-001: media-url boundary + member detail media_uri projection
+  TEST-0078-E2E-001: TestEvidenceMediaJourney_EndToEnd member readback journey (own 200, unstaged 403, foreign 422, pending-validation 200, adjudicated 403, reviewer 200)
+  TEST-0078-E2E-002: TestEvidenceMediaJourney_TeamMemberDeniedReadback real team contract (members 403, reviewer 200)
+
+production:
+  - internal/missions/domain/mission_contract.go
+  - internal/missions/application/request_evidence_read.go
+  - internal/missions/interface/http/contract_detail_member.go
+  - internal/missions/interface/http/evidence_read.go
+
+tests:
+  - tests/unit/missions/domain/contract_evidence_readback_test.go
+  - tests/unit/missions/application/evidence_confirm_media_test.go
+  - tests/integration/http/contract_detail_test.go
+  - tests/integration/http/evidence_read_grant_test.go
+  - tests/integration/composition/evidence_media_e2e_test.go
