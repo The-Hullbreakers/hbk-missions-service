@@ -104,8 +104,9 @@ func TestContractDetail_ReviewerGetsDetail(t *testing.T) {
 	require.False(t, credit.UnitID != "unit-1" || credit.MediaURI != "evidence/contract-1/abc-123")
 }
 
-// A roster member reads their contract with a minimized projection — own
-// pending credits only and no media references.
+// TEST-0078-HTTP-001: a roster member reads their contract with a minimized
+// projection — own pending credits only — that keeps the media reference so
+// they can open the evidence read grant.
 func TestContractDetail_MemberGetsMinimizedDetail(t *testing.T) {
 	reader := &detailReader{contract: pendingContractWithMedia(t)}
 	server := detailServer(boundarySession{playerID: "player-1"}, reader)
@@ -120,7 +121,50 @@ func TestContractDetail_MemberGetsMinimizedDetail(t *testing.T) {
 	require.NoError(t, err)
 	require.False(t, detail.ContractID != "contract-1" || detail.State != "PENDING_VALIDATION")
 	require.False(t, len(detail.PendingCredits) != 1 || detail.PendingCredits[0].RecipientID != "player-1")
-	require.Empty(t, detail.PendingCredits[0].MediaURI)
+	require.Equal(t, "evidence/contract-1/abc-123", detail.PendingCredits[0].MediaURI)
+}
+
+// Credits staged under another recipient never surface media references in
+// the member projection — they stay scoped out entirely.
+func TestContractDetail_MemberSeesNoForeignRecipientMedia(t *testing.T) {
+	offer := domain.NewMissionOffer("offer-1", "BOUNTY_HUNTING", "season-1")
+	contract := domain.NewMissionContractFromState("contract-1", offer, []string{"player-1"},
+		domain.ContractPendingValidation, true, "", "season-1", nil, nil,
+		[]domain.MeritCredit{{RecipientID: "player-2", MediaURI: "evidence/contract-1/abc-123", ConfirmationID: "conf-1"}})
+	reader := &detailReader{contract: contract}
+	server := detailServer(boundarySession{playerID: "player-1"}, reader)
+	defer server.Close()
+
+	resp := getContractDetail(t, server, "contract-1")
+	defer resp.Body.Close()
+
+	require.Equal(t, http.StatusOK, resp.StatusCode)
+	var detail contractDetail
+	err := json.NewDecoder(resp.Body).Decode(&detail)
+	require.NoError(t, err)
+	require.Empty(t, detail.PendingCredits)
+}
+
+// A real team contract: team credits stage under the team recipient, so the
+// member projection hides them — and member media readback stays consistent
+// with what the member can discover.
+func TestContractDetail_TeamMemberSeesNoTeamMedia(t *testing.T) {
+	offer := domain.NewMissionOffer("offer-1", "BOUNTY_HUNTING", "season-1")
+	contract := domain.NewMissionContractFromState("contract-1", offer, []string{"player-1", "player-2"},
+		domain.ContractPendingValidation, true, "team-1", "season-1", nil, nil,
+		[]domain.MeritCredit{{RecipientID: "team-1", MediaURI: "evidence/contract-1/abc-123", ConfirmationID: "conf-1"}})
+	reader := &detailReader{contract: contract}
+	server := detailServer(boundarySession{playerID: "player-2"}, reader)
+	defer server.Close()
+
+	resp := getContractDetail(t, server, "contract-1")
+	defer resp.Body.Close()
+
+	require.Equal(t, http.StatusOK, resp.StatusCode)
+	var detail contractDetail
+	err := json.NewDecoder(resp.Body).Decode(&detail)
+	require.NoError(t, err)
+	require.Empty(t, detail.PendingCredits)
 }
 
 func TestContractDetail_OutsiderDenied(t *testing.T) {
