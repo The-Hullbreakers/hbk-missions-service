@@ -1,0 +1,614 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "hbk-arena-baptism",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Bautismo de acero",
+        "Description": "Completa una partida pública de Battle Royale con participación activa.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una partida pública de Battle Royale con participación activa."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Baptism of steel",
+        "Description": "Finish a public Battle Royale match with active participation.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Finish a public Battle Royale match with active participation."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-duelist",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "El duelista",
+        "Description": "Gana un duelo público contra un oponente humano distinto.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Gana un duelo público contra un oponente humano distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "The duelist",
+        "Description": "Win a public duel against a distinct human opponent.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win a public duel against a distinct human opponent."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-arrow",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Domador de la Arrow",
+        "Description": "Gana un duelo público con Arrow contra un adversario distinto.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Gana un duelo público con Arrow contra un adversario distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Arrow master",
+        "Description": "Win a public duel in an Arrow against a distinct opponent.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win a public duel in an Arrow against a distinct opponent."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-gladius",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Colmillos de Gladius",
+        "Description": "Gana un duelo público con Gladius contra un adversario distinto.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Gana un duelo público con Gladius contra un adversario distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Gladius fangs",
+        "Description": "Win a public duel in a Gladius against a distinct opponent.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win a public duel in a Gladius against a distinct opponent."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-untouchable",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Intocable",
+        "Description": "Gana un duelo público sin perder rondas contra un adversario distinto.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Gana un duelo público sin perder rondas contra un adversario distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Untouchable",
+        "Description": "Win a public duel without losing a round against a distinct opponent.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win a public duel without losing a round against a distinct opponent."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-alpha",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Depredador alfa",
+        "Description": "Termina primero en Battle Royale con al menos cuatro participantes humanos.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Termina primero en Battle Royale con al menos cuatro participantes humanos."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Alpha predator",
+        "Description": "Finish first in Battle Royale with at least four human participants.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Finish first in Battle Royale with at least four human participants."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-streak",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "El último en pie",
+        "Description": "Gana tres duelos públicos consecutivos contra adversarios distintos en una sesión continua.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Gana tres duelos públicos consecutivos contra adversarios distintos en una sesión continua."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Last one standing",
+        "Description": "Win three consecutive public duels against distinct opponents in one continuous session.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win three consecutive public duels against distinct opponents in one continuous session."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-shield",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Escudo de acero",
+        "Description": "Gana una partida pública de Squadron Battle.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Gana una partida pública de Squadron Battle."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Steel shield",
+        "Description": "Win a public Squadron Battle match.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win a public Squadron Battle match."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-ghost",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Fantasma de cubierta",
+        "Description": "Termina entre los tres primeros en Elimination.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Termina entre los tres primeros en Elimination."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Deck ghost",
+        "Description": "Finish in the top three in Elimination.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Finish in the top three in Elimination."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-superior",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Superioridad absoluta",
+        "Description": "Gana un duelo público contra un oponente distinto.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Gana un duelo público contra un oponente distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Absolute superiority",
+        "Description": "Win a public duel against a distinct opponent.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win a public duel against a distinct opponent."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-steel",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Escuadrón de acero",
+        "Description": "Ganen juntos una partida pública de Squadron Battle.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 2 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Ganen juntos una partida pública de Squadron Battle. Deben participar activamente al menos 2 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Steel squadron",
+        "Description": "Win a public Squadron Battle match together.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 2 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win a public Squadron Battle match together. At least 2 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-formation",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Formación letal",
+        "Description": "Ganen una partida pública de Squadron Battle.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Ganen una partida pública de Squadron Battle. Deben participar activamente al menos 4 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Lethal formation",
+        "Description": "Win a public Squadron Battle match.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 4 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win a public Squadron Battle match. At least 4 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-control",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Dominio territorial",
+        "Description": "Ganen una partida pública de Control.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Ganen una partida pública de Control. Deben participar activamente al menos 4 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Territorial dominance",
+        "Description": "Win a public Control match.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 4 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win a public Control match. At least 4 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-doctrine",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Doctrina HBK",
+        "Description": "Ganen tres partidas de Squadron Battle y dos de Control con el equipo.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Ganen tres partidas de Squadron Battle y dos de Control con el equipo. Deben participar activamente al menos 4 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "HBK doctrine",
+        "Description": "Win three Squadron Battle and two Control matches with the team.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 4 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win three Squadron Battle and two Control matches with the team. At least 4 confirmed members must actively participate."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-supremacy",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Supremacía",
+        "Description": "Ganen cinco partidas consecutivas de Squadron Battle en una sesión.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "No cuentan NPC, aliados, cuentas alternativas, victorias pactadas ni adversarios repetidos dentro del contrato."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Ganen cinco partidas consecutivas de Squadron Battle en una sesión. Deben participar activamente al menos 4 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Supremacy",
+        "Description": "Win five consecutive Squadron Battle matches in one session.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 4 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "NPCs, allies, alternate accounts, arranged wins and repeated opponents within the contract do not count."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Win five consecutive Squadron Battle matches in one session. At least 4 confirmed members must actively participate."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -9,9 +9,8 @@ import os
 from pathlib import Path
 import sys
 
+from hbk_catalog import mission_catalogs
 from seed_aws import AWS
-from seed_catalog import load_catalog
-from seed_translations import translated_definitions
 from season_scenario_calendar import plan_mid_season_load
 from season_scenario_local import (active_users, converge_rows, create_preview_table,
                                    scan_rows, table_exists, update_mid_season_calendar,
@@ -19,6 +18,10 @@ from season_scenario_local import (active_users, converge_rows, create_preview_t
 from season_scenario_model import PROFILES, build_scenario, plan_load, validate_target
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def catalog_definitions(root):
+    return [row for _, rows in mission_catalogs(root, "staging") for row in rows]
 
 
 def main(argv=None):
@@ -70,10 +73,7 @@ def main(argv=None):
             raise ValueError("--users contains ids that are not active in the users table")
         return wanted
 
-    definitions = []
-    for name in ("racing-missions.json", "pvp-missions.json", "intro-missions.json"):
-        definitions.extend(translated_definitions(load_catalog(ROOT / "seeds" / name),
-                                                  "staging", ROOT / "seeds/translations"))
+    definitions = catalog_definitions(ROOT)
     user_ids = roster()
     desired = build_scenario(args.scenario, definitions, user_ids)
     if desired is None:

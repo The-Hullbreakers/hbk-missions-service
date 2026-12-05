@@ -14,7 +14,7 @@ class BilingualLocalBootstrapTest(unittest.TestCase):
     def test_local_bootstrap_writes_both_languages_without_changing_spanish(self):
         # Arrange
         aws = new_local_table()
-        catalogs = ("racing-missions.json", "pvp-missions.json", "intro-missions.json")
+        catalogs = [name for name, _ in seed.mission_catalogs(ROOT, "staging")]
         spanish = {
             row["SK"]["S"]: row
             for name in catalogs
@@ -31,7 +31,7 @@ class BilingualLocalBootstrapTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         stored = aws.partition("DEFINITION")
         offers = aws.partition("OFFER")
-        self.assertEqual((len(stored), len(offers)), (74, 37))
+        self.assertEqual((len(stored), len(offers)), (408, 204))
         for row in stored:
             self.assertIn("ContentEn", row)
             if row["SK"]["S"] in spanish:
@@ -55,7 +55,7 @@ class BilingualLocalBootstrapTest(unittest.TestCase):
         # Assert
         self.assertEqual(result.returncode, 0, result.stderr)
         after = snapshot(aws)
-        self.assertEqual((len(aws.partition("DEFINITION")), len(aws.partition("OFFER"))), (74, 37))
+        self.assertEqual((len(aws.partition("DEFINITION")), len(aws.partition("OFFER"))), (408, 204))
         for identity, original in before.items():
             self.assertEqual(after[identity], original)
 

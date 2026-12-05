@@ -1,0 +1,144 @@
+{
+  "environments": [
+    "staging"
+  ],
+  "missions": [
+    {
+      "DefinitionCode": "hbk-security-cadet",
+      "Title": "Guardia de frontera",
+      "Description": "Completa un contrato PvE distinto de seguridad terrestre.",
+      "Category": "SECURITY",
+      "Mode": "SOLO",
+      "CompletionReward": 30,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa un contrato PvE distinto de seguridad terrestre.",
+          "Category": "SECURITY",
+          "MeritPerUnit": 40,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-security-precision",
+      "Title": "Cirujano de cubierta",
+      "Description": "Completa un contrato FPS PvE sin incapacitación propia ni daño a aliados.",
+      "Category": "SECURITY",
+      "Mode": "SOLO",
+      "CompletionReward": 60,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa un contrato FPS PvE sin incapacitación propia ni daño a aliados.",
+          "Category": "SECURITY",
+          "MeritPerUnit": 80,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-security-vanduul",
+      "Title": "Centinela de Nyx",
+      "Description": "Completa un contrato distinto contra amenazas Vanduul.",
+      "Category": "SECURITY",
+      "Mode": "SOLO",
+      "CompletionReward": 101,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa un contrato distinto contra amenazas Vanduul.",
+          "Category": "SECURITY",
+          "MeritPerUnit": 133,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-security-team",
+      "Title": "Unidad de intervención",
+      "Description": "Completen un contrato distinto de seguridad PvE con participación activa del equipo.",
+      "Category": "SECURITY",
+      "Mode": "TEAM",
+      "CompletionReward": 131,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completen un contrato distinto de seguridad PvE con participación activa del equipo. Deben participar activamente al menos 3 miembros confirmados.",
+          "Category": "SECURITY",
+          "MeritPerUnit": 173,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-security-asset",
+      "Title": "Escudo de Nyx",
+      "Description": "Completen un contrato distinto de protección de activos contra NPC.",
+      "Category": "SECURITY",
+      "Mode": "TEAM",
+      "CompletionReward": 180,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completen un contrato distinto de protección de activos contra NPC. Deben participar activamente al menos 4 miembros confirmados.",
+          "Category": "SECURITY",
+          "MeritPerUnit": 240,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante."
+      ]
+    }
+  ]
+}

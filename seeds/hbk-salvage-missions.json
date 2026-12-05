@@ -1,0 +1,234 @@
+{
+  "environments": [
+    "staging"
+  ],
+  "missions": [
+    {
+      "DefinitionCode": "hbk-salvage-scrap",
+      "Title": "Chatarra espacial",
+      "Description": "Recupera 8 SCU de RMC de un pecio.",
+      "Category": "SALVAGE",
+      "Mode": "SOLO",
+      "CompletionReward": 30,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Recupera 8 SCU de RMC de un pecio.",
+          "Category": "SALVAGE",
+          "MeritPerUnit": 120,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar pecio, extracción y cantidades; si se exige venta, mostrar confirmación. No cuentan naves propias o aliadas destruidas para generar pecios."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-salvage-grave",
+      "Title": "Sepulturero del vacío",
+      "Description": "Desguaza un pecio distinto mediante extracción de material.",
+      "Category": "SALVAGE",
+      "Mode": "SOLO",
+      "CompletionReward": 60,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Desguaza un pecio distinto mediante extracción de material.",
+          "Category": "SALVAGE",
+          "MeritPerUnit": 80,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar pecio, extracción y cantidades; si se exige venta, mostrar confirmación. No cuentan naves propias o aliadas destruidas para generar pecios."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-salvage-waste",
+      "Title": "Nada se desperdicia",
+      "Description": "Recupera RMC y material estructural de un pecio distinto.",
+      "Category": "SALVAGE",
+      "Mode": "SOLO",
+      "CompletionReward": 101,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Recupera RMC y material estructural de un pecio distinto.",
+          "Category": "SALVAGE",
+          "MeritPerUnit": 133,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar pecio, extracción y cantidades; si se exige venta, mostrar confirmación. No cuentan naves propias o aliadas destruidas para generar pecios."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-salvage-relic",
+      "Title": "Coleccionista de reliquias",
+      "Description": "Recupera un componente o arma comercializable de un pecio distinto.",
+      "Category": "SALVAGE",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Recupera un componente o arma comercializable de un pecio distinto.",
+          "Category": "SALVAGE",
+          "MeritPerUnit": 64,
+          "Bonus": 0,
+          "UnitLimit": 5
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar pecio, extracción y cantidades; si se exige venta, mostrar confirmación. No cuentan naves propias o aliadas destruidas para generar pecios."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-salvage-dealer",
+      "Title": "El chatarrero",
+      "Description": "Recupera y vende 32 SCU de RMC.",
+      "Category": "SALVAGE",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Recupera y vende 32 SCU de RMC.",
+          "Category": "SALVAGE",
+          "MeritPerUnit": 400,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar pecio, extracción y cantidades; si se exige venta, mostrar confirmación. No cuentan naves propias o aliadas destruidas para generar pecios."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-salvage-dismantle",
+      "Title": "Operación desmantelamiento",
+      "Description": "Desguacen un pecio distinto en operación multicrew.",
+      "Category": "SALVAGE",
+      "Mode": "TEAM",
+      "CompletionReward": 131,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Desguacen un pecio distinto en operación multicrew. Deben participar activamente al menos 3 miembros confirmados.",
+          "Category": "SALVAGE",
+          "MeritPerUnit": 173,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "Mostrar pecio, extracción y cantidades; si se exige venta, mostrar confirmación. No cuentan naves propias o aliadas destruidas para generar pecios."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-salvage-giants",
+      "Title": "El cementerio de gigantes",
+      "Description": "Recuperen y vendan 128 SCU de materiales de salvage.",
+      "Category": "SALVAGE",
+      "Mode": "TEAM",
+      "CompletionReward": 200,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Recuperen y vendan 128 SCU de materiales de salvage. Deben participar activamente al menos 3 miembros confirmados.",
+          "Category": "SALVAGE",
+          "MeritPerUnit": 800,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "Mostrar pecio, extracción y cantidades; si se exige venta, mostrar confirmación. No cuentan naves propias o aliadas destruidas para generar pecios."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-salvage-lords",
+      "Title": "Señores de la chatarra",
+      "Description": "Completen una operación de desguace, recuperación de componentes, transporte y venta.",
+      "Category": "SALVAGE",
+      "Mode": "TEAM",
+      "CompletionReward": 300,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completen una operación de desguace, recuperación de componentes, transporte y venta. Deben participar activamente al menos 4 miembros confirmados.",
+          "Category": "SALVAGE",
+          "MeritPerUnit": 1200,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "Mostrar pecio, extracción y cantidades; si se exige venta, mostrar confirmación. No cuentan naves propias o aliadas destruidas para generar pecios."
+      ]
+    }
+  ]
+}

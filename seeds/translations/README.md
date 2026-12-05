@@ -2,18 +2,17 @@
 
 Each JSON file contains `translations`: version-bound records with
 `DefinitionCode`, `DefinitionVersion`, an exact Spanish `SourceSpanish`
-snapshot, and an `English` snapshot. Each snapshot contains
-`Title`, `Description`, ordered `Rules`, and `Objectives` with
-`ObjectiveID`, `Name`, and `Description`. IDs and reward values never
-translate.
+snapshot, and an `English` snapshot. Each snapshot contains `Title`,
+`Description`, ordered `Rules`, and `Objectives` with `ObjectiveID`, `Name`,
+and `Description`. IDs and reward values never translate.
 
-The user approved the English wording of all 36 catalog missions on
-2026-11-03 for local publication. This is content approval, not
-authorization to deploy to staging/production or to backfill a
-shared table. The
-seed translator must verify every Spanish field against the source
-catalog and reject a missing, duplicate, stale, or incomplete entry.
-The seed now reads these files. Existing same-version Spanish-only
-rows remain unchanged until a separately planned backfill; no
-translation should be applied to a shared table without separate
-execution approval.
+The current translation set covers the 18 HBK catalogs (203 missions) plus the
+manually maintained `intro-first-contact` record. The seed translator verifies
+every Spanish field against the source catalog and rejects a missing, duplicate,
+stale, incomplete, economically changed, or conflicting entry before publication.
+New rows are written bilingually; no legacy translation backfill is part of this
+catalog path.
+
+Approval of wording is a content decision separate from authorization to write a
+shared table. Use the seed dry-run output and operator confirmation before any
+remote apply.

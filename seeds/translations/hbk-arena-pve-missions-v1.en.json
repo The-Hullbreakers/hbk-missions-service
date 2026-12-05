@@ -1,0 +1,120 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "hbk-arena-swarm",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Rompiendo el enjambre",
+        "Description": "Completa una partida online de Pirate Swarm.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una partida online de Pirate Swarm."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Breaking the swarm",
+        "Description": "Complete an online Pirate Swarm match.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete an online Pirate Swarm match."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-vanduul",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Pesadilla Vanduul",
+        "Description": "Alcanza la oleada 25 de Endless Vanduul Swarm cuando esté disponible.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Alcanza la oleada 25 de Endless Vanduul Swarm cuando esté disponible."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Vanduul nightmare",
+        "Description": "Reach wave 25 of Endless Vanduul Swarm when available.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Reach wave 25 of Endless Vanduul Swarm when available."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-arena-brothers",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Hermanos de armas",
+        "Description": "Completen una partida online de Pirate Swarm.",
+        "Rules": [
+          "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 2 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completen una partida online de Pirate Swarm. Deben participar activamente al menos 2 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Brothers in arms",
+        "Description": "Complete an online Pirate Swarm match.",
+        "Rules": [
+          "Only online LIVE Arena Commander; PTU, EPTU, PU and offline matches do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 2 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete an online Pirate Swarm match. At least 2 confirmed members must actively participate."
+          }
+        ]
+      }
+    }
+  ]
+}

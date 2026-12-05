@@ -1,0 +1,318 @@
+{
+  "environments": [
+    "staging"
+  ],
+  "missions": [
+    {
+      "DefinitionCode": "hbk-cargo-first",
+      "Title": "Primer manifiesto",
+      "Description": "Completa un contrato distinto de hauling.",
+      "Category": "HAULING",
+      "Mode": "SOLO",
+      "CompletionReward": 30,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa un contrato distinto de hauling.",
+          "Category": "HAULING",
+          "MeritPerUnit": 40,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-cargo-carrier",
+      "Title": "El transportista",
+      "Description": "Entrega 64 SCU de carga contractual en contratos completados.",
+      "Category": "HAULING",
+      "Mode": "SOLO",
+      "CompletionReward": 60,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Entrega 64 SCU de carga contractual en contratos completados.",
+          "Category": "HAULING",
+          "MeritPerUnit": 240,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-cargo-routes",
+      "Title": "Rutas comerciales",
+      "Description": "Completa un contrato de entrega en un destino distinto.",
+      "Category": "HAULING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa un contrato de entrega en un destino distinto.",
+          "Category": "HAULING",
+          "MeritPerUnit": 64,
+          "Bonus": 0,
+          "UnitLimit": 5
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-cargo-clock",
+      "Title": "Contrarreloj",
+      "Description": "Completa un contrato local distinto en 20 minutos o menos desde su aceptación.",
+      "Category": "HAULING",
+      "Mode": "SOLO",
+      "CompletionReward": 101,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa un contrato local distinto en 20 minutos o menos desde su aceptación.",
+          "Category": "HAULING",
+          "MeritPerUnit": 133,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-cargo-perfect",
+      "Title": "Manifiesto perfecto",
+      "Description": "Completa un contrato distinto entregando toda la carga requerida.",
+      "Category": "HAULING",
+      "Mode": "SOLO",
+      "CompletionReward": 100,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa un contrato distinto entregando toda la carga requerida.",
+          "Category": "HAULING",
+          "MeritPerUnit": 80,
+          "Bonus": 0,
+          "UnitLimit": 5
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-cargo-stanton",
+      "Title": "Más allá de Stanton",
+      "Description": "Completa un contrato distinto de transporte entre sistemas.",
+      "Category": "HAULING",
+      "Mode": "SOLO",
+      "CompletionReward": 131,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa un contrato distinto de transporte entre sistemas.",
+          "Category": "HAULING",
+          "MeritPerUnit": 173,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-cargo-pyro",
+      "Title": "La ruta peligrosa",
+      "Description": "Completa un contrato distinto con origen o destino en Pyro.",
+      "Category": "HAULING",
+      "Mode": "SOLO",
+      "CompletionReward": 131,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa un contrato distinto con origen o destino en Pyro.",
+          "Category": "HAULING",
+          "MeritPerUnit": 173,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-cargo-heavy",
+      "Title": "Operador pesado",
+      "Description": "Entrega 256 SCU mediante contratos completados.",
+      "Category": "HAULING",
+      "Mode": "SOLO",
+      "CompletionReward": 130,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Entrega 256 SCU mediante contratos completados.",
+          "Category": "HAULING",
+          "MeritPerUnit": 520,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-cargo-convoy",
+      "Title": "Convoy industrial",
+      "Description": "Entreguen 256 SCU en una operación coordinada.",
+      "Category": "HAULING",
+      "Mode": "TEAM",
+      "CompletionReward": 180,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Entreguen 256 SCU en una operación coordinada. Deben participar activamente al menos 3 miembros confirmados.",
+          "Category": "HAULING",
+          "MeritPerUnit": 720,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 3 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-cargo-artery",
+      "Title": "La arteria del vacío",
+      "Description": "Completen un contrato logístico distinto con transporte y escolta activa.",
+      "Category": "HAULING",
+      "Mode": "TEAM",
+      "CompletionReward": 202,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completen un contrato logístico distinto con transporte y escolta activa. Deben participar activamente al menos 4 miembros confirmados.",
+          "Category": "HAULING",
+          "MeritPerUnit": 266,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-cargo-fleet",
+      "Title": "Flota mercante",
+      "Description": "Entreguen 512 SCU de carga contractual en una operación coordinada.",
+      "Category": "HAULING",
+      "Mode": "TEAM",
+      "CompletionReward": 300,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Entreguen 512 SCU de carga contractual en una operación coordinada. Deben participar activamente al menos 4 miembros confirmados.",
+          "Category": "HAULING",
+          "MeritPerUnit": 1200,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+        "Mostrar manifiesto, carga, destino y confirmación contractual; transferencias internas y cajas reutilizadas no cuentan."
+      ]
+    }
+  ]
+}

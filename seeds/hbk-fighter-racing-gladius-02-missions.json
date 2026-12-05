@@ -1,0 +1,67 @@
+{
+  "environments": [
+    "staging"
+  ],
+  "missions": [
+    {
+      "DefinitionCode": "hbk-racing-gladius-miners-lament-elite",
+      "Title": "Miner's Lament — Gladius: Élite",
+      "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Gladius, cada uno en 3:07.830 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 180,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Gladius, cada uno en 3:07.830 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+          "Category": "RACING",
+          "MeritPerUnit": 720,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-racing-gladius-miners-lament-legend",
+      "Title": "Miner's Lament — Gladius: Leyenda",
+      "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Gladius, cada uno en 2:39.656 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 300,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida de tres sprints en Miner's Lament con una Gladius, cada uno en 2:39.656 o menos, intercalando dos vueltas de recuperación. Umbral provisional HBK.",
+          "Category": "RACING",
+          "MeritPerUnit": 1200,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+      ]
+    }
+  ]
+}

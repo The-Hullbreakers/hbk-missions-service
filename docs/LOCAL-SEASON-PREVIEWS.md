@@ -4,7 +4,7 @@ Este cargador genera **datos de vista previa**, no capturas de imagen. Por defec
 
 Los nombres de tabla destino están limitados por lista blanca: en AWS ambiental solo `hbk-missions-stg` y `hbk-missions-preview-*`; en loopback esos mismos nombres más `hbk-missions-local`. Cualquier otro nombre se rechaza antes de llamar a AWS. En loopback `--apply` solo crea tablas `hbk-missions-preview-*`; el resto debe existir ya, igual que en remoto.
 
-Requisitos: DynamoDB Local en `http://localhost:8000`, tabla `hbk-users` para `mid-season`, Python 3.9+ y AWS CLI v2. En loopback usa el par local fijo `test`/`test` (el mismo del servicio y las pruebas) para compartir la partición de credenciales en instancias sin `-sharedDb`; los destinos remotos usan las credenciales ambientales de AWS CLI y nunca las sobrescriben. El catálogo compartido de carreras, PvP e intro aporta 37 ofertas.
+Requisitos: DynamoDB Local en `http://localhost:8000`, tabla `hbk-users` para `mid-season`, Python 3.9+ y AWS CLI v2. En loopback usa el par local fijo `test`/`test` (el mismo del servicio y las pruebas) para compartir la partición de credenciales en instancias sin `-sharedDb`; los destinos remotos usan las credenciales ambientales de AWS CLI y nunca las sobrescriben. El catálogo HBK compartido más First Blood aporta 204 ofertas.
 
 ```sh
 # Inspeccionar sin escribir (predeterminado).
@@ -17,9 +17,9 @@ python3 -B scripts/seed_season_scenarios.py --scenario mid-season --apply
 
 | Escenario | Tabla | Resultado esperado |
 | --- | --- | --- |
-| `off-season` | `hbk-missions-preview-off-season` | 74 definiciones, ninguna temporada activa, oferta, contrato ni merito. |
-| `fresh-start` | `hbk-missions-preview-fresh-start` | Una temporada `ACTIVE` no oficial, 37 ofertas, cero meritos. |
-| `mid-season` | `hbk-missions-preview-mid-season` | Una temporada `ACTIVE` no oficial, 37 ofertas, un contrato por competidor y meritos en cuatro categorias. |
+| `off-season` | `hbk-missions-preview-off-season` | 408 filas de definición (current más versión), ninguna temporada activa, oferta, contrato ni merito. |
+| `fresh-start` | `hbk-missions-preview-fresh-start` | Una temporada `ACTIVE` no oficial, 204 ofertas, cero meritos. |
+| `mid-season` | `hbk-missions-preview-mid-season` | Una temporada `ACTIVE` no oficial, 204 ofertas, un contrato por competidor y meritos en las categorías representadas por el roster. |
 
 ## Competidores del mid-season
 

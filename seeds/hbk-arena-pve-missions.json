@@ -1,0 +1,89 @@
+{
+  "environments": [
+    "staging"
+  ],
+  "missions": [
+    {
+      "DefinitionCode": "hbk-arena-swarm",
+      "Title": "Rompiendo el enjambre",
+      "Description": "Completa una partida online de Pirate Swarm.",
+      "Category": "ARENA_COMMANDER",
+      "Mode": "SOLO",
+      "CompletionReward": 60,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una partida online de Pirate Swarm.",
+          "Category": "ARENA_COMMANDER",
+          "MeritPerUnit": 120,
+          "Bonus": 0,
+          "UnitLimit": 2
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-arena-vanduul",
+      "Title": "Pesadilla Vanduul",
+      "Description": "Alcanza la oleada 25 de Endless Vanduul Swarm cuando esté disponible.",
+      "Category": "ARENA_COMMANDER",
+      "Mode": "SOLO",
+      "CompletionReward": 180,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Alcanza la oleada 25 de Endless Vanduul Swarm cuando esté disponible.",
+          "Category": "ARENA_COMMANDER",
+          "MeritPerUnit": 720,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-arena-brothers",
+      "Title": "Hermanos de armas",
+      "Description": "Completen una partida online de Pirate Swarm.",
+      "Category": "ARENA_COMMANDER",
+      "Mode": "TEAM",
+      "CompletionReward": 82,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completen una partida online de Pirate Swarm. Deben participar activamente al menos 2 miembros confirmados.",
+          "Category": "ARENA_COMMANDER",
+          "MeritPerUnit": 106,
+          "Bonus": 0,
+          "UnitLimit": 3
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en Arena Commander online de LIVE; no cuentan PTU, EPTU, PU ni partidas offline.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Participación real de al menos 2 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante."
+      ]
+    }
+  ]
+}

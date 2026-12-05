@@ -3,12 +3,12 @@
 import copy
 import unittest
 
-from translation_fixture import capture_error, one_pvp_mission, reviewed_record, seed
+from translation_fixture import capture_error, one_hbk_mission, reviewed_record, seed
 
 
 class SafeSeedActionTest(unittest.TestCase):
     def setUp(self):
-        catalog = one_pvp_mission()
+        catalog = one_hbk_mission()
         self.spanish = seed.definitions(catalog, "staging")[0]
         self.english = reviewed_record(self.spanish)["English"]
         self.bilingual = {**copy.deepcopy(self.spanish), "ContentEn": seed.av(self.english)}

@@ -1,0 +1,622 @@
+{
+  "translations": [
+    {
+      "DefinitionCode": "hbk-adaptable-lorville",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "El piloto adaptable — Lorville Outskirts",
+        "Description": "Completa una serie válida en Lorville Outskirts con una de las dos naves, Gladius o Arrow, cada sprint en 2:24.204 o menos. Una unidad por modelo distinto.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en Lorville Outskirts con una de las dos naves, Gladius o Arrow, cada sprint en 2:24.204 o menos. Una unidad por modelo distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Adaptable pilot — Lorville Outskirts",
+        "Description": "Complete a valid set at Lorville Outskirts in either a Gladius or Arrow, each sprint in 2:24.204 or less. One unit per distinct model.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at Lorville Outskirts in either a Gladius or Arrow, each sprint in 2:24.204 or less. One unit per distinct model."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-adaptable-icebreaker",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "El piloto adaptable — The Icebreaker",
+        "Description": "Completa una serie válida en The Icebreaker con una de las dos naves, Gladius o Arrow, cada sprint en 2:24.355 o menos. Una unidad por modelo distinto.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en The Icebreaker con una de las dos naves, Gladius o Arrow, cada sprint en 2:24.355 o menos. Una unidad por modelo distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Adaptable pilot — The Icebreaker",
+        "Description": "Complete a valid set at The Icebreaker in either a Gladius or Arrow, each sprint in 2:24.355 or less. One unit per distinct model.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at The Icebreaker in either a Gladius or Arrow, each sprint in 2:24.355 or less. One unit per distinct model."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-adaptable-skyscraper",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "El piloto adaptable — The Sky Scraper",
+        "Description": "Completa una serie válida en The Sky Scraper con una de las dos naves, Gladius o Arrow, cada sprint en 1:57.807 o menos. Una unidad por modelo distinto.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en The Sky Scraper con una de las dos naves, Gladius o Arrow, cada sprint en 1:57.807 o menos. Una unidad por modelo distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Adaptable pilot — The Sky Scraper",
+        "Description": "Complete a valid set at The Sky Scraper in either a Gladius or Arrow, each sprint in 1:57.807 or less. One unit per distinct model.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at The Sky Scraper in either a Gladius or Arrow, each sprint in 1:57.807 or less. One unit per distinct model."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-adaptable-snake-pit",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "El piloto adaptable — The Snake Pit",
+        "Description": "Completa una serie válida en The Snake Pit con una de las dos naves, Gladius o Arrow, cada sprint en 1:35.407 o menos. Una unidad por modelo distinto.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en The Snake Pit con una de las dos naves, Gladius o Arrow, cada sprint en 1:35.407 o menos. Una unidad por modelo distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Adaptable pilot — The Snake Pit",
+        "Description": "Complete a valid set at The Snake Pit in either a Gladius or Arrow, each sprint in 1:35.407 or less. One unit per distinct model.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at The Snake Pit in either a Gladius or Arrow, each sprint in 1:35.407 or less. One unit per distinct model."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-adaptable-caplan",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "El piloto adaptable — Caplan Circuit",
+        "Description": "Completa una serie válida en Caplan Circuit con una de las dos naves, Gladius o Arrow, cada sprint en 3:46.091 o menos. Una unidad por modelo distinto.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en Caplan Circuit con una de las dos naves, Gladius o Arrow, cada sprint en 3:46.091 o menos. Una unidad por modelo distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Adaptable pilot — Caplan Circuit",
+        "Description": "Complete a valid set at Caplan Circuit in either a Gladius or Arrow, each sprint in 3:46.091 or less. One unit per distinct model.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at Caplan Circuit in either a Gladius or Arrow, each sprint in 3:46.091 or less. One unit per distinct model."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-adaptable-yadar",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "El piloto adaptable — Yadar Valley",
+        "Description": "Completa una serie válida en Yadar Valley con una de las dos naves, Gladius o Arrow, cada sprint en 2:12.631 o menos. Una unidad por modelo distinto.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en Yadar Valley con una de las dos naves, Gladius o Arrow, cada sprint en 2:12.631 o menos. Una unidad por modelo distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Adaptable pilot — Yadar Valley",
+        "Description": "Complete a valid set at Yadar Valley in either a Gladius or Arrow, each sprint in 2:12.631 or less. One unit per distinct model.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at Yadar Valley in either a Gladius or Arrow, each sprint in 2:12.631 or less. One unit per distinct model."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-adaptable-miners-lament",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "El piloto adaptable — Miner's Lament",
+        "Description": "Completa una serie válida en Miner's Lament con una de las dos naves, Gladius o Arrow, cada sprint en 4:41.744 o menos. Una unidad por modelo distinto.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en Miner's Lament con una de las dos naves, Gladius o Arrow, cada sprint en 4:41.744 o menos. Una unidad por modelo distinto."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Adaptable pilot — Miner's Lament",
+        "Description": "Complete a valid set at Miner's Lament in either a Gladius or Arrow, each sprint in 4:41.744 or less. One unit per distinct model.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at Miner's Lament in either a Gladius or Arrow, each sprint in 4:41.744 or less. One unit per distinct model."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-crown-gladius-3",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Triple corona — Gladius",
+        "Description": "Completa una serie válida en un circuito distinto con Gladius, cada sprint dentro del tiempo Oro correspondiente: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en un circuito distinto con Gladius, cada sprint dentro del tiempo Oro correspondiente: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Triple crown — Gladius",
+        "Description": "Complete a valid set at a distinct circuit in a Gladius, each sprint within the corresponding Gold time: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at a distinct circuit in a Gladius, each sprint within the corresponding Gold time: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-crown-gladius-5",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Camino a los siete circuitos — Gladius",
+        "Description": "Completa una serie válida en un circuito distinto con Gladius, cada sprint dentro del tiempo Oro correspondiente: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en un circuito distinto con Gladius, cada sprint dentro del tiempo Oro correspondiente: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Road to seven circuits — Gladius",
+        "Description": "Complete a valid set at a distinct circuit in a Gladius, each sprint within the corresponding Gold time: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at a distinct circuit in a Gladius, each sprint within the corresponding Gold time: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-crown-gladius-7",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Los siete circuitos — Gladius",
+        "Description": "Completa una serie válida en un circuito distinto con Gladius, cada sprint dentro del tiempo Oro correspondiente: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en un circuito distinto con Gladius, cada sprint dentro del tiempo Oro correspondiente: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Seven circuits — Gladius",
+        "Description": "Complete a valid set at a distinct circuit in a Gladius, each sprint within the corresponding Gold time: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at a distinct circuit in a Gladius, each sprint within the corresponding Gold time: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-crown-arrow-3",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Triple corona — Arrow",
+        "Description": "Completa una serie válida en un circuito distinto con Arrow, cada sprint dentro del tiempo Oro correspondiente: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en un circuito distinto con Arrow, cada sprint dentro del tiempo Oro correspondiente: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Triple crown — Arrow",
+        "Description": "Complete a valid set at a distinct circuit in a Arrow, each sprint within the corresponding Gold time: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at a distinct circuit in a Arrow, each sprint within the corresponding Gold time: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-crown-arrow-5",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Camino a los siete circuitos — Arrow",
+        "Description": "Completa una serie válida en un circuito distinto con Arrow, cada sprint dentro del tiempo Oro correspondiente: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en un circuito distinto con Arrow, cada sprint dentro del tiempo Oro correspondiente: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Road to seven circuits — Arrow",
+        "Description": "Complete a valid set at a distinct circuit in a Arrow, each sprint within the corresponding Gold time: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at a distinct circuit in a Arrow, each sprint within the corresponding Gold time: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-crown-arrow-7",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Los siete circuitos — Arrow",
+        "Description": "Completa una serie válida en un circuito distinto con Arrow, cada sprint dentro del tiempo Oro correspondiente: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Completa una serie válida en un circuito distinto con Arrow, cada sprint dentro del tiempo Oro correspondiente: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Seven circuits — Arrow",
+        "Description": "Complete a valid set at a distinct circuit in a Arrow, each sprint within the corresponding Gold time: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Complete a valid set at a distinct circuit in a Arrow, each sprint within the corresponding Gold time: Lorville Outskirts: 2:00.169; The Icebreaker: 2:00.296; The Sky Scraper: 1:38.172; The Snake Pit: 1:19.506; Caplan Circuit: 3:08.410; Yadar Valley: 1:50.526; Miner's Lament: 3:54.787."
+          }
+        ]
+      }
+    },
+    {
+      "DefinitionCode": "hbk-racing-relay",
+      "DefinitionVersion": "1",
+      "SourceSpanish": {
+        "Title": "Relevos de acero",
+        "Description": "Cuatro miembros confirmados completan cada uno una serie válida con Gladius o Arrow en cuatro pistas distintas, con tiempo Plata o mejor. Registrar pistas y umbrales antes de iniciar.",
+        "Rules": [
+          "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+          "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+          "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+          "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+          "Participación real de al menos 4 miembros confirmados del equipo, identificados en video; rechazar la entrega si no se verifica el mínimo. Los méritos son del equipo, no se multiplican por integrante.",
+          "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+          "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+          "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Resultado verificado",
+            "Description": "Cuatro miembros confirmados completan cada uno una serie válida con Gladius o Arrow en cuatro pistas distintas, con tiempo Plata o mejor. Registrar pistas y umbrales antes de iniciar. Deben participar activamente al menos 4 miembros confirmados."
+          }
+        ]
+      },
+      "English": {
+        "Title": "Steel relays",
+        "Description": "Four confirmed members each complete a valid set in a Gladius or Arrow at four distinct tracks, with Silver time or better. Record tracks and thresholds before starting.",
+        "Rules": [
+          "Only PU/LIVE; PTU, EPTU and Arena Commander do not count.",
+          "Only results obtained after accepting the contract and during the active season count.",
+          "Video must identify the player, show the LIVE version and demonstrate the complete result.",
+          "Each result counts toward only one unit and one HBK mission; evidence reuse is prohibited. Manual review.",
+          "At least 4 confirmed team members must actively participate and be identified on video; reject the submission if the minimum is not verified. Merits are awarded to the team, not multiplied by roster size.",
+          "One continuous session, same ship and track: sprint 1, recovery lap, sprint 2, recovery lap, sprint 3. Complete all five laps in order without restarting or cutting the video; recovery laps do not score and have no time limit.",
+          "Every sprint must pass all checkpoints and meet the threshold. The difference between the slowest and fastest sprint, divided by the fastest, must be at most 3%.",
+          "Show timing and results for all five laps, LIVE version, ship and pilot; no destructive collisions, repairs, ship changes, exploits or external assistance. Recovery laps allow boost recharge."
+        ],
+        "Objectives": [
+          {
+            "ObjectiveID": "resultado",
+            "Name": "Verified result",
+            "Description": "Four confirmed members each complete a valid set in a Gladius or Arrow at four distinct tracks, with Silver time or better. Record tracks and thresholds before starting. At least 4 confirmed members must actively participate."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -19,6 +19,7 @@
 
 | Change | Canonical action | Risk | Archived |
 | --- | --- | --- | --- |
+| [CHG-0077-hbk-mission-catalog-refresh](./changes/archive/2026/CHG-0077-hbk-mission-catalog-refresh/change.md) | No canonical change — 203-mission HBK seed collection, First Blood preservation, and bounded legacy prune tooling | L2 | 2026-12-05 |
 | [BUG-0077-missions-contract-review-consistency](./changes/archive/2026/BUG-0077-missions-contract-review-consistency/change.md) | Modify `mission-contract-fulfillment` | L3 | 2026-12-05 |
 | [BUG-0076-missions-gateway-route-reconciliation](./changes/archive/2026/BUG-0076-missions-gateway-route-reconciliation/change.md) | Not affected — reconcile existing documented missions routes at the shared Gateway | L2 | 2026-12-04 |
 | [CHG-0075-seed-loader-review-hardening](./changes/archive/2026/CHG-0075-seed-loader-review-hardening/change.md) | No canonical change — table allowlist, preview prefix, shared-transaction convergence and clean rejections for the season preview loader | L2 | 2026-12-03 |

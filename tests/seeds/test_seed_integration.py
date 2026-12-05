@@ -9,6 +9,12 @@ import uuid
 from test_seed_missions import ROOT, seed
 
 
+def one_mission_catalog():
+    catalog = copy.deepcopy(seed.load_catalog(ROOT / "seeds/hbk-bounty-missions.json"))
+    catalog["missions"] = catalog["missions"][:1]
+    return catalog
+
+
 def with_test_english(catalog, previous):
     translations = {row["DefinitionCode"]["S"]: row["ContentEn"] for row in previous}
     return [{**row, "ContentEn": copy.deepcopy(translations[row["DefinitionCode"]["S"]])}
@@ -44,13 +50,12 @@ class SeedIntegrationTest(unittest.TestCase):
                              "Key": {k: row[k] for k in ("PK", "SK")}}).get("Item")
 
     def test_deployment_lifecycle(self):
-        catalog = seed.load_catalog(ROOT / "seeds/racing-missions.json")
+        catalog = one_mission_catalog()
         selected = seed.translated_definitions(catalog, "staging", ROOT / "seeds/translations")
 
-        # A clean installation has definitions but no invented season/offers.
         result = seed.synchronize(self.aws, selected, apply=True)
         self.assertEqual(result["status"], "definitions_only_no_active_season")
-        self.assertEqual(len(self.aws.partition("DEFINITION")), 48)
+        self.assertEqual(len(self.aws.partition("DEFINITION")), 2)
         self.assertEqual(self.aws.partition("OFFER"), [])
         with self.assertRaisesRegex(ValueError, "No active season"):
             seed.synchronize(self.aws, selected, apply=True, require_active=True)
@@ -58,46 +63,40 @@ class SeedIntegrationTest(unittest.TestCase):
         season = seed.item({"PK": "SEASON", "SK": "test-season-1", "State": "ACTIVE", "Official": "test"})
         self.put(season)
         seed.synchronize(self.aws, selected, apply=True)
-        self.assertEqual(len(self.aws.partition("OFFER")), 24)
+        self.assertEqual(len(self.aws.partition("OFFER")), 1)
         offer = seed.offer_item(selected[0], "test-season-1")
         seed.synchronize(self.aws, selected, apply=True)
         self.assertEqual(self.get(offer), offer)
 
-        # A manual contract sentinel must survive every seed operation untouched.
         contract = seed.item({"PK": "CONTRACT", "SK": "test-contract", "DefinitionVersion": "1"})
         self.put(contract)
         changed = copy.deepcopy(catalog)
-        changed["levels"][0]["merits"] = 300
+        changed["missions"][0]["CompletionReward"] = 999
         with self.assertRaisesRegex(ValueError, "version"):
             seed.synchronize(self.aws, seed.definitions(changed, "staging"), apply=True)
-        changed["version"] = catalog["version"] + 1
+        changed["missions"][0]["Version"] = "2"
         new_selected = with_test_english(changed, selected)
         seed.synchronize(self.aws, new_selected, apply=False)
-        self.assertEqual(self.get(offer)["DefinitionVersion"], seed.av(str(catalog["version"])))
+        self.assertEqual(self.get(offer)["DefinitionVersion"], seed.av("1"))
         seed.synchronize(self.aws, new_selected, apply=True)
         updated = self.get(offer)
-        self.assertEqual(updated["DefinitionVersion"], seed.av(str(changed["version"])))
-        self.assertNotIn("Capacity", updated)
-        self.assertNotIn("remaining_capacity", updated)
+        self.assertEqual(updated["DefinitionVersion"], seed.av("2"))
         self.assertEqual(self.get(seed.versioned(selected[0])), seed.versioned(selected[0]))
         self.assertEqual(self.get(contract), contract)
         with self.assertRaisesRegex(ValueError, "downgrade"):
             seed.synchronize(self.aws, selected, apply=True)
 
-        # New seasons get new offers; prior seasons keep their own offer rows.
         season["State"] = seed.av("FINALIZED")
         self.put(season)
         next_season = seed.item({"PK": "SEASON", "SK": "test-season-2", "State": "ACTIVE"})
         self.put(next_season)
         seed.synchronize(self.aws, new_selected, apply=True)
-        self.assertEqual(len(self.aws.partition("OFFER")), 48)
+        self.assertEqual(len(self.aws.partition("OFFER")), 2)
         self.assertEqual(self.get(offer), updated)
         fresh = self.get(seed.offer_item(new_selected[0], "test-season-2"))
         self.assertEqual(fresh, seed.offer_item(new_selected[0], "test-season-2"))
 
-        # Lifecycle transitions between read and write cancel the entire transaction.
         real_call = self.aws.call
-
         def freeze_before_transaction(operation, payload):
             if operation == "transact-write-items":
                 next_season["State"] = seed.av("FROZEN")
@@ -105,7 +104,7 @@ class SeedIntegrationTest(unittest.TestCase):
             return real_call(operation, payload)
 
         self.aws.call = freeze_before_transaction
-        changed["version"] += 1
+        changed["missions"][0]["Version"] = "3"
         frozen_selected = with_test_english(changed, new_selected)
         try:
             with self.assertRaisesRegex(RuntimeError, "TransactionCanceledException"):

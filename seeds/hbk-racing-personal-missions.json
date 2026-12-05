@@ -1,0 +1,441 @@
+{
+  "environments": [
+    "staging"
+  ],
+  "missions": [
+    {
+      "DefinitionCode": "hbk-personal-gladius-lorville",
+      "Title": "Contra tu fantasma — Gladius / Lorville Outskirts",
+      "Description": "Completa una serie válida en Lorville Outskirts con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en Lorville Outskirts con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-personal-gladius-icebreaker",
+      "Title": "Contra tu fantasma — Gladius / The Icebreaker",
+      "Description": "Completa una serie válida en The Icebreaker con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en The Icebreaker con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-personal-gladius-skyscraper",
+      "Title": "Contra tu fantasma — Gladius / The Sky Scraper",
+      "Description": "Completa una serie válida en The Sky Scraper con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en The Sky Scraper con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-personal-gladius-snake-pit",
+      "Title": "Contra tu fantasma — Gladius / The Snake Pit",
+      "Description": "Completa una serie válida en The Snake Pit con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en The Snake Pit con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-personal-gladius-caplan",
+      "Title": "Contra tu fantasma — Gladius / Caplan Circuit",
+      "Description": "Completa una serie válida en Caplan Circuit con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en Caplan Circuit con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-personal-gladius-yadar",
+      "Title": "Contra tu fantasma — Gladius / Yadar Valley",
+      "Description": "Completa una serie válida en Yadar Valley con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en Yadar Valley con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-personal-gladius-miners-lament",
+      "Title": "Contra tu fantasma — Gladius / Miner's Lament",
+      "Description": "Completa una serie válida en Miner's Lament con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en Miner's Lament con Gladius; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-personal-arrow-lorville",
+      "Title": "Contra tu fantasma — Arrow / Lorville Outskirts",
+      "Description": "Completa una serie válida en Lorville Outskirts con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en Lorville Outskirts con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-personal-arrow-icebreaker",
+      "Title": "Contra tu fantasma — Arrow / The Icebreaker",
+      "Description": "Completa una serie válida en The Icebreaker con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en The Icebreaker con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-personal-arrow-skyscraper",
+      "Title": "Contra tu fantasma — Arrow / The Sky Scraper",
+      "Description": "Completa una serie válida en The Sky Scraper con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en The Sky Scraper con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-personal-arrow-snake-pit",
+      "Title": "Contra tu fantasma — Arrow / The Snake Pit",
+      "Description": "Completa una serie válida en The Snake Pit con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en The Snake Pit con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-personal-arrow-caplan",
+      "Title": "Contra tu fantasma — Arrow / Caplan Circuit",
+      "Description": "Completa una serie válida en Caplan Circuit con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en Caplan Circuit con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-personal-arrow-yadar",
+      "Title": "Contra tu fantasma — Arrow / Yadar Valley",
+      "Description": "Completa una serie válida en Yadar Valley con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en Yadar Valley con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    },
+    {
+      "DefinitionCode": "hbk-personal-arrow-miners-lament",
+      "Title": "Contra tu fantasma — Arrow / Miner's Lament",
+      "Description": "Completa una serie válida en Miner's Lament con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+      "Category": "RACING",
+      "Mode": "SOLO",
+      "CompletionReward": 80,
+      "State": "PUBLISHED",
+      "Version": "1",
+      "Objectives": [
+        {
+          "ObjectiveID": "resultado",
+          "Name": "Resultado verificado",
+          "Description": "Completa una serie válida en Miner's Lament con Arrow; cada sprint debe mejorar al menos 5% tu mejor marca personal validada al aceptar el contrato.",
+          "Category": "RACING",
+          "MeritPerUnit": 320,
+          "Bonus": 0,
+          "UnitLimit": 1
+        }
+      ],
+      "Rules": [
+        "Exclusivamente en PU/LIVE; no cuentan PTU, EPTU ni Arena Commander.",
+        "Solo cuentan resultados posteriores a la aceptación del contrato y durante la temporada activa.",
+        "El video debe identificar al jugador, mostrar la versión LIVE y demostrar el resultado completo.",
+        "Cada resultado acredita una sola unidad y una sola misión HBK; no se permite reutilizar evidencia. Revisión manual.",
+        "Una sesión continua, misma nave y circuito: sprint 1, vuelta de recuperación, sprint 2, vuelta de recuperación, sprint 3. Las cinco vueltas deben completarse en orden, sin reiniciar ni cortar el video; las vueltas de recuperación no puntúan ni tienen límite de tiempo.",
+        "Cada sprint debe pasar todos los checkpoints y cumplir el umbral. La diferencia entre el sprint más lento y el más rápido, dividida entre el más rápido, debe ser como máximo 3%.",
+        "Mostrar cronómetro y resultado de las cinco vueltas, versión LIVE, nave y piloto; sin colisiones destructivas, reparaciones, cambio de nave, exploits ni asistencia externa. Las vueltas de recuperación permiten recargar boost.",
+        "Registrar referencia anterior con el moderador, misma nave, pista, parche y modalidad. No se acepta una referencia fabricada."
+      ]
+    }
+  ]
+}
