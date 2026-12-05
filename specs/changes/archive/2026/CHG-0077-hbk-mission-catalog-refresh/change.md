@@ -97,3 +97,13 @@ context_scope: none
 context_reason: repository-local operator tooling evidence is fully preserved in the archived change; no durable cross-session AI context is justified
 residual_risk: remote seed/prune execution remains manual; prune permanently deletes only the exact 48 retired mission codes after operator review, and deleted remote rows are not automatically recoverable
 ```
+
+
+## Delivery reconciliation
+
+After archival, the feature branch was rebased from its original base onto
+`origin/staging` `369ad1e3ebcd20d4a83c10fe0ee33a277220ea9a`. PR #15 was opened
+at `https://github.com/The-Hullbreakers/hbk-missions-service/pull/15`. The first
+CI run exposed a test-only fixed-category assumption in the season preview
+journey; the journey now uses the seeded contract's actual category. This does
+not change the approved catalog, tooling, prune, or production behavior.

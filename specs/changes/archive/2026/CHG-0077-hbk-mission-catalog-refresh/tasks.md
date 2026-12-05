@@ -104,8 +104,28 @@ destructive prune confirmation, target validation, and absence of CI/IAM mutatio
   contract PASS); `python3 -m unittest discover -s tests/unit/seeds -v` PASS
   (67 tests); `python3 -m py_compile scripts/*.py` PASS; `git diff --check` PASS.
 
+- Post-rebase verification on `6203e84`, 2026-12-05: `make seed-tests` PASS
+  (38 tests, 2 endpoint-dependent integration tests skipped in that target,
+  workflow contract PASS); `python3 -m unittest discover -s tests/unit/seeds -v`
+  PASS (67 tests); `AWS_ACCESS_KEY_ID=dummy AWS_SECRET_ACCESS_KEY=dummy DYNAMODB_SEED_TEST_ENDPOINT=http://localhost:18000 make seed-integration-tests`
+  PASS (2 tests in 31.451 seconds); `python3 -m py_compile scripts/*.py` PASS;
+  `git diff --check origin/staging...HEAD` PASS.
+- CI reconciliation for PR #15, 2026-12-05: the first SDD-policy run failed in
+  `TestSeasonPreviewJourney/leaderboard` because the test hard-coded `PVP_AIR`;
+  the expanded catalog sorts that category fifth, while the four-user preview
+  roster exercises only the first four categories. RED evidence is GitHub Actions
+  run `47545445890`. The integration journey now derives the leaderboard category
+  from the seeded preview contract, preserving the public-route assertion without
+  depending on catalog ordering. Focused `TestSeasonPreviewJourney` PASS in
+  22.988 seconds; full `go test -tags=integration ./tests/integration/http -count=1`
+  PASS in 118.233 seconds. No production code changed.
+
 ## Final-review status
 
-Implementation and scoped technical/security evidence are complete. Final human
-review is still required before consolidation, commit, merge, deployment, or any
-real-table prune/seed apply.
+Final human review was approved by the requester on 2026-12-05 ("all good").
+The change was consolidated and archived; commit/PR delivery followed the approved
+lifecycle. CI then exposed the catalog-ordering assumption above, which was
+corrected in test code without changing production behavior. Independent
+`portfolio-pr-reviewer` review of the pre-correction diff reported no blocking
+findings. Deployment, merge, and any real-table seed/prune execution still
+require separate human action.

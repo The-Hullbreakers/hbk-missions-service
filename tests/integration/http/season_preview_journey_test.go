@@ -66,6 +66,7 @@ func runSeasonPreviewJourney(t *testing.T, endpoint, table string, calendar bool
 	roster := result.Items[0]["Roster"].(*types.AttributeValueMemberL).Value
 	require.NotEmpty(t, roster)
 	member := roster[0].(*types.AttributeValueMemberS).Value
+	category := result.Items[0]["Category"].(*types.AttributeValueMemberS).Value
 	handler, err := composition.NewServer(composition.Config{
 		TableName: table, DynamoDB: db,
 		UserSession:     previewJourneySession{userID: member},
@@ -87,7 +88,7 @@ func runSeasonPreviewJourney(t *testing.T, endpoint, table string, calendar bool
 		{"current-season", "/api/v1/missions/seasons/current", "SeasonID", 0, "preview-mid-season"},
 		{"offers", "/api/v1/missions/offers", "offers", 1, nil},
 		{"statistics", "/api/v1/missions/seasons/current/statistics", "Buckets", minimumBuckets, nil},
-		{"leaderboard", "/api/v1/missions/seasons/preview-mid-season/leaderboards/PVP_AIR?track=INDIVIDUAL", "items", 1, nil},
+		{"leaderboard", "/api/v1/missions/seasons/preview-mid-season/leaderboards/" + category + "?track=INDIVIDUAL", "items", 1, nil},
 		{"my-contracts", "/api/v1/missions/contracts?season_id=preview-mid-season", "", 1, nil},
 	}
 	for _, tc := range cases {
