@@ -57,6 +57,9 @@ Formato único de error:
 | `DEFINITION_NOT_PUBLISHED` | La definición no está `PUBLISHED` |
 | `MISSION_DEFINITION_ALREADY_ACTIVE` | Ya hay una definición activa en esa categoría |
 | `INVALID_QUERY_PARAMETER` | `status`, `track` o `cursor` inválidos (400) |
+| `DISPUTE_ALREADY_EXISTS` | Ya existe una disputa para ese contrato/objetivo/autor; la resolución existente no se reabre |
+| `DISPUTE_STATE_INVALID` | La disputa ya fue resuelta |
+| `DISPUTE_NOT_FOUND` | Disputa inexistente |
 | `INVALID_REQUEST` | Fallback genérico |
 
 ---

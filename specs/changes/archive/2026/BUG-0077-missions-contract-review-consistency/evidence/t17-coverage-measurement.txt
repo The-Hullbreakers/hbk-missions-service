@@ -1,0 +1,6 @@
+baseline origin/staging: 4236/4990 unique statements = 84.89%
+current BUG-0077: 4395/5156 unique statements = 85.24%
+delta: +159 covered statements, +166 total statements, +0.35 percentage points
+affected BUG-0077 production files: 585/618 unique statements = 94.66%
+scoped validator-style coverage: domain 92.8%, application 91.7%, DynamoDB package 74.0% (package includes unrelated legacy/offline adapters)
+measurement: block-wise OR over multi-package Go cover profiles; see coverage-run/coverage-project.out

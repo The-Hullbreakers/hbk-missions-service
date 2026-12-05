@@ -13,6 +13,7 @@ import (
 	"github.com/hbk/hbk-missions-service/internal/missions/application"
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
 	missiondynamo "github.com/hbk/hbk-missions-service/internal/missions/infrastructure/dynamodb"
+	preview "github.com/hbk/hbk-missions-service/tests/integration/testsupport/preview"
 )
 
 type previewClock struct{ now time.Time }
@@ -24,7 +25,8 @@ func TestMidSeasonPreviewCalendar(t *testing.T) {
 	if endpoint == "" {
 		t.Skip("requires an isolated DynamoDB Local preview fixture")
 	}
-	runSeasonPreviewJourney(t, endpoint, true)
+	preview.RequireLoopbackEndpoint(t, endpoint)
+	runSeasonPreviewJourney(t, endpoint, "hbk-missions-preview-mid-season", true)
 	t.Run("no-rollover-after-break", func(t *testing.T) {
 		db, err := missiondynamo.NewDynamoDBClient(context.Background(), "us-east-1", endpoint)
 		require.NoError(t, err)

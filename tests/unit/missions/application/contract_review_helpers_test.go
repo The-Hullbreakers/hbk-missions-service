@@ -27,6 +27,15 @@ func (s *reviewStore) SaveApproved(c *domain.MissionContract, credits []domain.M
 	s.credits = credits
 	return nil
 }
+func (s *reviewStore) SaveRejected(c *domain.MissionContract) error {
+	return s.Save(c)
+}
+func (s *reviewStore) SaveNewDispute(c *domain.MissionContract, _ string) error {
+	return s.Save(c)
+}
+func (s *reviewStore) SaveResolvedDispute(c *domain.MissionContract, _, _ string) error {
+	return s.Save(c)
+}
 
 // reviewer builds an adjudicator identity with privileged roles.
 func reviewer(t *testing.T, roles ...string) domain.CallerIdentity {

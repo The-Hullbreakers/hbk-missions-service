@@ -29,7 +29,7 @@ require 'persist-credentials: false'
 for job in 'sdd-policy:' 'unit-tests:' 'integration-tests:'; do require "$job"; done
 require 'tools/validate-sdd-change.sh'
 require 'go test ./tests/unit/...'
-require 'go test -p=1 ./tests/integration/...'
+require 'go test -tags=integration -p=1 ./tests/integration/...'
 require 'docker-compose.test.yml'
 require 'DYNAMODB_TEST_ENDPOINT'
 

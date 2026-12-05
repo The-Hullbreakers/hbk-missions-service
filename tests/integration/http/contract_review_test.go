@@ -26,6 +26,11 @@ func (s *reviewContractStore) SaveApproved(c *domain.MissionContract, credits []
 	return nil
 }
 
+func (s *reviewContractStore) SaveRejected(c *domain.MissionContract) error {
+	s.saved = c
+	return nil
+}
+
 // reviewServer mirrors the composition wiring for the moderation endpoints.
 func reviewServer(session boundarySession, store *reviewContractStore) *httptest.Server {
 	submit := application.NewSubmitContractHandler(store, store)

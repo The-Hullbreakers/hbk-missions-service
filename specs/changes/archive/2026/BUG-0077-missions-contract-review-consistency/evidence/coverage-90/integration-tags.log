@@ -1,0 +1,9 @@
+ok  	github.com/hbk/hbk-missions-service/tests/integration/composition	11.704s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/http	58.553s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure	0.141s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	109.171s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/membership	3.301s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/s3	0.211s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/session	0.213s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/sns	0.185s
+?   	github.com/hbk/hbk-missions-service/tests/integration/testsupport/preview	[no test files]

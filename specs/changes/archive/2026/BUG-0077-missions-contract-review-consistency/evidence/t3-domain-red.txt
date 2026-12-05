@@ -1,0 +1,6 @@
+$ go test -count=1 ./tests/unit/missions/domain -run ^^TestRaiseDispute_Duplicate
+# github.com/hbk/hbk-missions-service/tests/unit/missions/domain_test [github.com/hbk/hbk-missions-service/tests/unit/missions/domain.test]
+tests/unit/missions/domain/contract_dispute_test.go:161:33: undefined: domain.ErrDisputeAlreadyExists
+tests/unit/missions/domain/contract_dispute_test.go:182:33: undefined: domain.ErrDisputeAlreadyExists
+FAIL	github.com/hbk/hbk-missions-service/tests/unit/missions/domain [build failed]
+FAIL

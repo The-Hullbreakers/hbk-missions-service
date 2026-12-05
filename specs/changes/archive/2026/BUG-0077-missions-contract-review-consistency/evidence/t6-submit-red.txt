@@ -1,0 +1,11 @@
+$ go test -count=1 ./tests/integration/infrastructure/dynamodb -run ^^TestContractStore_SubmitReleasesActiveSlotsAndKeepsDefinitionReservation$
+SDK 2026/12/04 16:32:09 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_SubmitReleasesActiveSlotsAndKeepsDefinitionReservation (0.28s)
+    contract_store_submit_test.go:45: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_store_submit_test.go:45
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestContractStore_SubmitReleasesActiveSlotsAndKeepsDefinitionReservation
+        	Messages:   	submit must free the active-contract slot
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	0.446s
+FAIL

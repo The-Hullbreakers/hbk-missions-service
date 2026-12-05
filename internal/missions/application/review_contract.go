@@ -50,16 +50,22 @@ func (h *ApproveContractHandler) HandleWithVerdict(identity domain.CallerIdentit
 	return credits, nil
 }
 
+// RejectionWriter commits a disqualification verdict atomically against the
+// stored pending-review state.
+type RejectionWriter interface {
+	SaveRejected(contract *domain.MissionContract) error
+}
+
 // RejectContractHandler orchestrates reviewer rejection of a pending contract:
 // the contract lands in the terminal DISQUALIFIED state and no staged credit
 // reaches the ledger.
 type RejectContractHandler struct {
 	contracts ContractReader
-	writer    ContractWriter
+	writer    RejectionWriter
 }
 
 // NewRejectContractHandler creates a handler with the required ports.
-func NewRejectContractHandler(contracts ContractReader, writer ContractWriter) *RejectContractHandler {
+func NewRejectContractHandler(contracts ContractReader, writer RejectionWriter) *RejectContractHandler {
 	return &RejectContractHandler{contracts: contracts, writer: writer}
 }
 
@@ -76,5 +82,5 @@ func (h *RejectContractHandler) Handle(identity domain.CallerIdentity, contractI
 	if err := contract.Reject(); err != nil {
 		return err
 	}
-	return h.writer.Save(contract)
+	return h.writer.SaveRejected(contract)
 }

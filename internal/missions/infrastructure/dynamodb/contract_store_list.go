@@ -51,24 +51,27 @@ func (s *ContractStore) ListByPlayer(playerID string, filter domain.ContractList
 func (s *ContractStore) listAll() ([]domain.MissionContract, error) {
 	ctx := context.Background()
 
-	result, err := s.client.Client().Query(ctx, &dynamodb.QueryInput{
+	paginator := dynamodb.NewQueryPaginator(s.client.Client(), &dynamodb.QueryInput{
 		TableName:              aws.String(s.tableName),
 		KeyConditionExpression: aws.String("PK = :pk"),
 		ExpressionAttributeValues: map[string]types.AttributeValue{
 			":pk": &types.AttributeValueMemberS{Value: "CONTRACT"},
 		},
 	})
-	if err != nil {
-		return nil, fmt.Errorf("failed to list contracts: %w", err)
-	}
 
-	contracts := make([]domain.MissionContract, 0, len(result.Items))
-	for _, item := range result.Items {
-		contract, err := mapToContract(item)
+	contracts := make([]domain.MissionContract, 0)
+	for paginator.HasMorePages() {
+		result, err := paginator.NextPage(ctx)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("failed to list contracts: %w", err)
 		}
-		contracts = append(contracts, *contract)
+		for _, item := range result.Items {
+			contract, err := mapToContract(item)
+			if err != nil {
+				return nil, err
+			}
+			contracts = append(contracts, *contract)
+		}
 	}
 	return contracts, nil
 }

@@ -1,0 +1,10 @@
+$ go test -count=1 ./tests/integration/infrastructure/dynamodb -run ^^TestContractStore_ListPendingReviewReadsAllPages$
+SDK 2026/12/04 16:32:10 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_ListPendingReviewReadsAllPages (0.20s)
+    contract_store_list_pagination_test.go:51: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_store_list_pagination_test.go:51
+        	Error:      	[]string{} does not contain "zz-pending"
+        	Test:       	TestContractStore_ListPendingReviewReadsAllPages
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	0.367s
+FAIL

@@ -1,0 +1,10 @@
+$ bash tools/tests/gateway-route-contract.test.sh
+Gateway route contract OK
+route_contract_exit:0
+$ sam validate --lint
+[[W1030: Validate the values that come from a Ref function] ({'Ref': 'SharedEventsTopicArn'} does not match '^(arn:(aws[A-Za-z\\-]*?|\\*):[^:]+:[^:]*(:(?:\\d{12}|\\*|aws)?:.+|)|\\*)$' when 'Ref' is resolved at 'Resources/MissionsAPIFunctionRole/Properties/Policies/1/PolicyDocument/Statement/1/Resource') matched 42]
+Error: Linting failed. At least one linting rule was matched to the provided template.
+sam_validate_exit:1
+$ sam validate
+/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/template.yaml is a valid SAM Template. This is according to basic SAM Validation, for additional validation, please run with "--lint" option
+sam_validate_exit:0

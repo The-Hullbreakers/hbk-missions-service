@@ -2,8 +2,8 @@
 capability_id: CAP-MISSION-CONTRACT-FULFILLMENT
 title: Mission Contract Fulfillment
 status: current
-last_consolidated_change: CHG-0063-required-mission-evidence
-updated: 2026-11-27
+last_consolidated_change: BUG-0077-missions-contract-review-consistency
+updated: 2026-12-05
 ---
 
 # Mission Contract Fulfillment
@@ -342,7 +342,7 @@ Given an origin not in the CORS allowlist, when a page on that origin attempts t
 
 ### REQ-MCF-019 — Submit a contract for review
 
-`POST /api/v1/missions/contracts/{contract_id}/submit` transitions an `IN_PROGRESS` contract to `PENDING_VALIDATION` for a roster member still active on it (`403 FORBIDDEN` outsider/departed; `422` `CONTRACT_STATE_INVALID` or `CONTRACT_NOT_IN_PROGRESS` otherwise). At least one staged credit must carry a stored media reference; otherwise the service returns `422` `EVIDENCE_REQUIRED` and the contract remains `IN_PROGRESS`. Partial fulfillment remains eligible, and contracts already pending review are unchanged. Submitting releases the member's active-contract slot while the template stays hidden (`REQ-MB-008`).
+`POST /api/v1/missions/contracts/{contract_id}/submit` transitions an `IN_PROGRESS` contract to `PENDING_VALIDATION` for a roster member still active on it (`403 FORBIDDEN` outsider/departed; `422` `CONTRACT_STATE_INVALID` or `CONTRACT_NOT_IN_PROGRESS` otherwise). At least one staged credit must carry a stored media reference; otherwise the service returns `422` `EVIDENCE_REQUIRED` and the contract remains `IN_PROGRESS`. Partial fulfillment remains eligible, and contracts already pending review are unchanged. The transition to `PENDING_VALIDATION` and the release of every roster member's active-contract slot are one atomic write: a successful submit makes capacity available for a different mission definition immediately, while the per-player+definition reservation remains held and continues to block retaking the submitted definition; if the contract write cannot commit, no active-slot entry is released. A stale pre-submit write cannot regress the stored contract from `PENDING_VALIDATION` back to `IN_PROGRESS`, and neither stale non-terminal nor stale terminal aggregate writes can overwrite a committed terminal verdict.
 
 #### SCN-MCF-SUBMIT-EVIDENCE — Review requires media-backed evidence
 
@@ -352,9 +352,13 @@ Given an `IN_PROGRESS` contract with no staged credit, or only staged credits wi
 
 Given `player-2` outside the roster, when they call `submit`, then the response is `403 FORBIDDEN` and the contract is unchanged.
 
+#### SCN-MCF-SUBMIT-SLOT-RELEASED — Submission frees capacity, not the definition
+
+Given `player-1` is at the active-contract limit with an `IN_PROGRESS` contract for definition X, when they submit it for review, then they may accept a contract for different definition Y but acceptance of definition X is still rejected with `MISSION_DEFINITION_ALREADY_ACTIVE`.
+
 ### REQ-MCF-020 — Adjudicate a pending contract
 
-`POST /api/v1/missions/contracts/{contract_id}/approve` and `/reject` require `admin`/`moderator` (`403 FORBIDDEN` otherwise) and `PENDING_VALIDATION` state (`422 CONTRACT_NOT_PENDING_VALIDATION`). `approve` accepts an optional verdict body `{"rejected_units": [{"objective_id", "unit_id"}]}`: the reviewer adjudicates each staged unit — units not listed commit their frozen credit, listed units are recorded on the contract's `rejected_units` and pay nothing. A verdict naming a unit that was never staged resolves `422 UNIT_NOT_STAGED` and writes nothing. `approve` returns `200` with the written credits, transitions to `COMPLETED`, and atomically materializes every surviving staged unit credit plus the completion reward on full fulfillment; `reject` returns `200`, transitions to terminal `DISQUALIFIED`, and writes zero credits. Retried approvals are idempotent — duplicate `ConfirmationID`s make repeated writes no-ops. Approval operates on an existing contract row: the contract put requires the row to exist and its stored departed set to match the adjudicated snapshot, so a stale review can neither resurrect a departed member nor attach credits to a roster state that no longer holds.
+`POST /api/v1/missions/contracts/{contract_id}/approve` and `/reject` require `admin`/`moderator` (`403 FORBIDDEN` otherwise) and `PENDING_VALIDATION` state (`422 CONTRACT_NOT_PENDING_VALIDATION`). Approval and rejection are exclusive verdicts: each write requires the stored contract to still be `PENDING_VALIDATION` in addition to the departed-set and season fences, so a verdict computed on a stale snapshot conflicts atomically — `CONTRACT_NOT_PENDING_VALIDATION` when the stored row is no longer pending — and the losing write persists no contract transition, releases no slots or reservations, and writes no credits; the first committed verdict remains the coherent truth. `approve` accepts an optional verdict body `{"rejected_units": [{"objective_id", "unit_id"}]}`: the reviewer adjudicates each staged unit — units not listed commit their frozen credit, listed units are recorded on the contract's `rejected_units` and pay nothing. A verdict naming a unit that was never staged resolves `422 UNIT_NOT_STAGED` and writes nothing. `approve` returns `200` with the written credits, transitions to `COMPLETED`, and atomically materializes every surviving staged unit credit plus the completion reward on full fulfillment; `reject` returns `200`, transitions to terminal `DISQUALIFIED`, and writes zero credits. Retried approvals are idempotent — duplicate `ConfirmationID`s make repeated writes no-ops. Approval operates on an existing contract row: the contract put requires the row to exist and its stored departed set to match the adjudicated snapshot, so a stale review can neither resurrect a departed member nor attach credits to a roster state that no longer holds.
 
 #### SCN-MCF-APPROVE-UNITS — Approval commits the approved subset
 
@@ -392,11 +396,19 @@ Given an `IN_PROGRESS` contract, when a moderator calls `approve`, then it is re
 
 Given an approval whose write failed mid-transaction, when it is retried, then exactly one credit set exists — duplicate `ConfirmationID`s make repeated unit writes no-ops.
 
+#### SCN-MCF-VERDICT-REJECT-AFTER-APPROVE — Rejection cannot erase awarded completion
+
+Given one reviewer commits approval for a pending contract while another holds a pre-approval rejection snapshot, when the stale rejection write runs, then it conflicts, the contract stays `COMPLETED`, and the approved credits remain the only ledger effect.
+
+#### SCN-MCF-VERDICT-APPROVE-AFTER-REJECT — Approval cannot revive a rejection
+
+Given one reviewer commits rejection while another holds a pre-rejection approval snapshot, when the stale approval write runs, then it conflicts, the contract stays `DISQUALIFIED`, and no credits are written.
+
 While a season's adjudication lock is engaged, `approve` paths writing ranking-affecting credits are fenced per REQ-MCF-010 (rejected atomically with `SEASON_ADJUDICATING`); `reject` writes zero credits and stays allowed unless the transition mutates tie-break-relevant state. Retried approvals are idempotent; a post-`FINALIZED` retry cannot add to the standing.
 
 ### REQ-MCF-021 — List the pending review queue
 
-`GET /api/v1/missions/review-queue` returns `200` with the contracts in `PENDING_VALIDATION`, each carrying `contract_id`, `offer_id`, `definition_code`, `title`, `state`, `roster`, `season_id`, `team_id`, the confirmed-unit count, and `pending_credits` (staged credit count). Requires `admin` or `moderator` — any other caller receives `403 FORBIDDEN`; an empty queue returns `200` with `[]`. The member-facing `GET /contracts` stays roster-scoped (`REQ-MCF-006`) — reviewer discovery is a separate use case.
+`GET /api/v1/missions/review-queue` returns `200` with the contracts in `PENDING_VALIDATION`, each carrying `contract_id`, `offer_id`, `definition_code`, `title`, `state`, `roster`, `season_id`, `team_id`, the confirmed-unit count, and `pending_credits` (staged credit count). The queue is complete: storage reads follow every result page until no `LastEvaluatedKey` remains before filtering to `PENDING_VALIDATION`, so a pending contract on a later page is returned exactly like one on the first page. Requires `admin` or `moderator` — any other caller receives `403 FORBIDDEN`; an empty queue returns `200` with `[]`. The member-facing `GET /contracts` stays roster-scoped (`REQ-MCF-006`) — reviewer discovery is a separate use case.
 
 #### SCN-MCF-QUEUE-REVIEWER — Reviewer sees the pending queue
 
@@ -413,6 +425,10 @@ Given no `PENDING_VALIDATION` contracts exist, when a moderator requests the rev
 #### SCN-MCF-QUEUE-DRAINS — Queue reflects adjudication
 
 Given a pending contract, when a moderator approves or rejects it, then a subsequent queue request no longer contains it.
+
+#### SCN-MCF-QUEUE-PAGED — Later-page pending work is visible
+
+Given closed contract rows fill the first storage page and a newly submitted contract sorts onto a later page, when a moderator requests the review queue, then the response includes the submitted contract.
 
 The queue accepts `lang` per REQ-MCF-026: each entry's `title` resolves the effective language from the contract snapshot with a `content_language` label per entry; role enforcement, fields, and counts are unchanged.
 
@@ -476,7 +492,9 @@ Given an admin PUTs `default: 0`, then it returns `422` `INVALID_POLICY`.
 
 ### REQ-MCF-024 — Dispute an adjudication outcome
 
-A roster member opens a dispute (`POST /api/v1/missions/contracts/{contract_id}/disputes` with `{"objective_id", "reason"}`) targeting a specific objective from the contract's frozen terms; the dispute starts `OPEN`. While any dispute is `OPEN`, `leave`/`abandon` on the contract returns `422 DISPUTES_PENDING`. Moderators resolve via `POST .../disputes/{dispute_id}/resolve` (`admin`/`moderator` only); resolution is immutable — re-resolving returns `422 DISPUTE_STATE_INVALID`. Reviewers list disputes via `GET .../disputes` (`403 FORBIDDEN` otherwise); unknown ids return `404 DISPUTE_NOT_FOUND`. Outsiders raising a dispute get `403 FORBIDDEN`; an objective outside the terms gets `422 OBJECTIVE_NOT_IN_CONTRACT`.
+A roster member opens a dispute (`POST /api/v1/missions/contracts/{contract_id}/disputes` with `{"objective_id", "reason"}`) targeting a specific objective from the contract's frozen terms; the dispute starts `OPEN`. A dispute identity is unique for the triple `(contract, objective, member)`: creating a second dispute for that triple — whether the existing one is open or resolved — is rejected with `422 DISPUTE_ALREADY_EXISTS`. While any dispute is `OPEN`, `leave`/`abandon` on the contract returns `422 DISPUTES_PENDING`. Moderators resolve via `POST .../disputes/{dispute_id}/resolve` (`admin`/`moderator` only); resolution is immutable — re-resolving returns `422 DISPUTE_STATE_INVALID`. Reviewers list disputes via `GET .../disputes` (`403 FORBIDDEN` otherwise); unknown ids return `404 DISPUTE_NOT_FOUND`. Outsiders raising a dispute get `403 FORBIDDEN`; an objective outside the terms gets `422 OBJECTIVE_NOT_IN_CONTRACT`.
+
+Dispute creation appends only its own entry under an atomic uniqueness guard; resolution updates only the targeted entry. Neither write rewrites the surrounding contract aggregate, and every whole-aggregate contract write requires the stored dispute set to equal exactly the snapshot's dispute set — so a write computed before any dispute mutation conflicts instead of erasing the committed dispute or resolution.
 
 #### SCN-MCF-DISPUTE-RAISE — Member raises dispute
 
@@ -489,6 +507,14 @@ Given a contract with an OPEN dispute, when a member leaves, then it returns `42
 #### SCN-MCF-DISPUTE-RESOLVE — Moderator resolves
 
 Given an OPEN dispute, when a moderator resolves it, then the dispute is RESOLVED and exit is unblocked.
+
+#### SCN-MCF-DISPUTE-DUPLICATE — Duplicate dispute is rejected
+
+Given `player-1` already raised a dispute for objective `obj-a`, when they submit another dispute for the same objective, then the response is `422 DISPUTE_ALREADY_EXISTS` and the original dispute is unchanged.
+
+#### SCN-MCF-DISPUTE-RESOLUTION-IMMUTABLE — Create cannot erase resolution
+
+Given a moderator resolved `player-1`'s dispute for `obj-a`, when `player-1` submits another dispute for `obj-a`, then the response is `422 DISPUTE_ALREADY_EXISTS`, the stored dispute remains `RESOLVED`, and the moderator attribution is preserved.
 
 ### REQ-MCF-026 — Select the language of contract content
 

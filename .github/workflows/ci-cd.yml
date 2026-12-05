@@ -34,7 +34,7 @@ jobs:
   sdd-policy:
     name: SDD policy
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -114,7 +114,7 @@ jobs:
           echo "DynamoDB Local failed to start"
           exit 1
       - name: Run integration tests
-        run: go test -p=1 ./tests/integration/...
+        run: go test -tags=integration -p=1 ./tests/integration/...
         env:
           AWS_ACCESS_KEY_ID: test
           AWS_SECRET_ACCESS_KEY: test

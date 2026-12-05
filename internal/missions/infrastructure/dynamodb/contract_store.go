@@ -24,6 +24,10 @@ func NewContractStore(client *DynamoDBClient, tableName string) *ContractStore {
 
 // Get loads a contract by identity.
 func (s *ContractStore) Get(contractID string) (*domain.MissionContract, error) {
+	return s.get(contractID, false)
+}
+
+func (s *ContractStore) get(contractID string, consistent bool) (*domain.MissionContract, error) {
 	ctx := context.Background()
 
 	result, err := s.client.Client().GetItem(ctx, &dynamodb.GetItemInput{
@@ -32,6 +36,7 @@ func (s *ContractStore) Get(contractID string) (*domain.MissionContract, error) 
 			"PK": &types.AttributeValueMemberS{Value: "CONTRACT"},
 			"SK": &types.AttributeValueMemberS{Value: contractID},
 		},
+		ConsistentRead: aws.Bool(consistent),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("failed to get contract: %w", err)
@@ -55,15 +60,30 @@ func (s *ContractStore) Save(contract *domain.MissionContract) error {
 
 	names := map[string]string{}
 	values := map[string]types.AttributeValue{}
-	condition := departedSetMatch(contract.Departures(), names, values)
+	condition := departedSetMatch(contract.Departures(), names, values) + " AND " + disputeSetMatch(contract.Disputes(), names, values)
 
 	if !contract.State.IsTerminal() {
+		names["#state"] = "State"
+		values[":stored_accepted"] = &types.AttributeValueMemberS{Value: string(domain.ContractAccepted)}
+		values[":stored_in_progress"] = &types.AttributeValueMemberS{Value: string(domain.ContractInProgress)}
+		condition += " AND (attribute_not_exists(PK) OR #state = :stored_accepted OR #state = :stored_in_progress)"
+		put := types.TransactWriteItem{Put: &types.Put{
+			TableName: aws.String(s.tableName), Item: contractItem(contract),
+			ConditionExpression:      aws.String(condition),
+			ExpressionAttributeNames: names, ExpressionAttributeValues: values,
+		}}
+		items := []types.TransactWriteItem{put}
+		if contract.State == domain.ContractPendingValidation {
+			items = append(items, rosterReleaseTx(contract, s.tableName)...)
+		}
 		if len(contract.PendingCredits()) > 0 {
-			return s.saveCreditBearing(ctx, contract.SeasonID, []types.TransactWriteItem{{Put: &types.Put{
-				TableName: aws.String(s.tableName), Item: contractItem(contract),
-				ConditionExpression:      aws.String(condition),
-				ExpressionAttributeNames: names, ExpressionAttributeValues: values,
-			}}})
+			return s.saveCreditBearing(ctx, contract.SeasonID, items)
+		}
+		if len(items) > 1 {
+			if _, err := s.client.Client().TransactWriteItems(ctx, &dynamodb.TransactWriteItemsInput{TransactItems: items}); err != nil {
+				return fmt.Errorf("failed to save contract: %w", err)
+			}
+			return nil
 		}
 		_, err := s.client.Client().PutItem(ctx, &dynamodb.PutItemInput{
 			TableName:                 aws.String(s.tableName),
@@ -78,6 +98,11 @@ func (s *ContractStore) Save(contract *domain.MissionContract) error {
 		return nil
 	}
 
+	names["#state"] = "State"
+	values[":stored_accepted"] = &types.AttributeValueMemberS{Value: string(domain.ContractAccepted)}
+	values[":stored_in_progress"] = &types.AttributeValueMemberS{Value: string(domain.ContractInProgress)}
+	values[":stored_pending_validation"] = &types.AttributeValueMemberS{Value: string(domain.ContractPendingValidation)}
+	condition += " AND (attribute_not_exists(PK) OR #state = :stored_accepted OR #state = :stored_in_progress OR #state = :stored_pending_validation)"
 	items := []types.TransactWriteItem{
 		{Put: &types.Put{
 			TableName:                 aws.String(s.tableName),
@@ -96,27 +121,6 @@ func (s *ContractStore) Save(contract *domain.MissionContract) error {
 		return fmt.Errorf("failed to save contract: %w", err)
 	}
 	return nil
-}
-
-// departedSetMatch returns the shared write fence fragment: the stored
-// Departed list must equal exactly expected (order-independent size plus a
-// contains per member). A missing Departed attribute is tolerated only when
-// expected is empty — which also lets an absent row pass for the legacy
-// create path, while a candidate with departed members can never create one.
-// Placeholders are added to names/values in the same step they are referenced.
-func departedSetMatch(expected []string, names map[string]string, values map[string]types.AttributeValue) string {
-	names["#departed"] = "Departed"
-	values[":departedCount"] = &types.AttributeValueMemberN{Value: fmt.Sprintf("%d", len(expected))}
-	if len(expected) == 0 {
-		return "(attribute_not_exists(#departed) OR size(#departed) = :departedCount)"
-	}
-	condition := "size(#departed) = :departedCount"
-	for i, member := range expected {
-		key := fmt.Sprintf(":departed%d", i)
-		condition += fmt.Sprintf(" AND contains(#departed, %s)", key)
-		values[key] = &types.AttributeValueMemberS{Value: member}
-	}
-	return "(" + condition + ")"
 }
 
 // ListPendingReview lists every contract awaiting reviewer adjudication —

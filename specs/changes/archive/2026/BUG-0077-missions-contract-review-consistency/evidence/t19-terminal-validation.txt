@@ -1,0 +1,128 @@
+SDK 2026/12/04 17:30:31 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:31 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 3854199120
+SDK 2026/12/04 17:30:31 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:31 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:31 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:31 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1258534856
+SDK 2026/12/04 17:30:31 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 3340565194
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1139970490
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1139970490
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1139970490
+SDK 2026/12/04 17:30:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:33 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:33 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1139970490
+--- FAIL: TestContractStore_ListByPlayer_FiltersRosterSeasonAndStatus (0.00s)
+    contract_store_list_test.go:33: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_store_list_test.go:33
+        	Error:      	Received unexpected error:
+        	            	failed to save contract: operation error DynamoDB: TransactWriteItems, https response error StatusCode: 400, RequestID: 4c50d4c9-a0a2-41ec-b249-246cdf6993d4, TransactionCanceledException: Transaction cancelled, please refer cancellation reasons for specific reasons [ConditionalCheckFailed, None, None]
+        	Test:       	TestContractStore_ListByPlayer_FiltersRosterSeasonAndStatus
+SDK 2026/12/04 17:30:33 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:33 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1139970490
+SDK 2026/12/04 17:30:35 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:35 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:35 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 3340565194
+SDK 2026/12/04 17:30:35 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:35 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:35 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1186653093
+SDK 2026/12/04 17:30:35 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:35 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1851232364
+SDK 2026/12/04 17:30:35 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2516180124
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2630894760
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 4294753100
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 932911407
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 3854199120
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1139970490
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1258534856
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 4294753100
+SDK 2026/12/04 17:30:36 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/04 17:30:37 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2801172217
+SDK 2026/12/04 17:30:37 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2421017788
+SDK 2026/12/04 17:30:37 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:37 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:37 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:37 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:37 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:37 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:37 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:37 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:37 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:37 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:37 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:38 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:38 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:38 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:38 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:38 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:38 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:38 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:38 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:38 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:38 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:39 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:39 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:39 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:39 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:39 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:39 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:39 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 964572741
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1139970490
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/04 17:30:40 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	8.748s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/composition	2.139s
+ok  	github.com/hbk/hbk-missions-service/tests/integration/http	0.153s
+FAIL
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/application	0.131s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/domain	0.127s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/dynamodb	0.159s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/infrastructure/session	0.130s
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/interface/http	0.137s

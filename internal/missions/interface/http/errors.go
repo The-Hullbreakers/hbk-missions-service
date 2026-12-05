@@ -87,6 +87,8 @@ func PublicCode(err error) string {
 		return "PHASE_NOT_UNLOCKED"
 	case errors.Is(err, domain.ErrDisputesPending):
 		return "DISPUTES_PENDING"
+	case errors.Is(err, domain.ErrDisputeAlreadyExists):
+		return "DISPUTE_ALREADY_EXISTS"
 	case errors.Is(err, domain.ErrDisputeStateInvalid):
 		return "DISPUTE_STATE_INVALID"
 	case errors.Is(err, domain.ErrDisputeNotFound):

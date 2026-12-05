@@ -1,0 +1,8 @@
+ Network hbk-missions-service-bug-0076_default Creating 
+ Network hbk-missions-service-bug-0076_default Creating 
+ Network hbk-missions-service-bug-0076_default Created 
+ Network hbk-missions-service-bug-0076_default Created 
+ Container hbk-missions-s3-test Creating 
+ Container hbk-missions-dynamodb-test Creating 
+ service:dynamodb-local:1 Error response from daemon: Conflict. The container name "/hbk-missions-dynamodb-test" is already in use by container "9e3b146e635d858552139885054315a279c315cc7a9981281be4ea65dbb4b158". You have to remove (or rename) that container to be able to reuse that name. 
+Error response from daemon: Conflict. The container name "/hbk-missions-dynamodb-test" is already in use by container "9e3b146e635d858552139885054315a279c315cc7a9981281be4ea65dbb4b158". You have to remove (or rename) that container to be able to reuse that name.

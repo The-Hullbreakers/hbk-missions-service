@@ -1,0 +1,8 @@
+project coverage: 90.30% (4663/5164 statements)
+domain coverage: 95.65% (967/1011 statements)
+application coverage: 93.13% (841/903 statements)
+dynamodb coverage: 89.22% (1655/1855 statements)
+required project coverage: >= 90.00%
+result: PASS
+command: go test -count=1 -tags=integration -p=1 -coverpkg=./internal/... -coverprofile=evidence/dispute-set-fence/coverage-project.out ./tests/unit/... ./tests/integration/...
+note: measured after replacing DisputeRevision fencing with exact dispute-set fencing; statement totals shifted because the revision field/methods/attribute were removed.

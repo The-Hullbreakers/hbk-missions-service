@@ -41,6 +41,9 @@ This document defines business identities and queries, not a provider schema.
 - The same-definition uniqueness is held by a reservation owned by the creating contract; it is written with the contract in one transaction and released only by its owner when the contract ends or the member departs.
 - The definition reservation is distinct from the player's active-slot count, which the same transaction maintains separately.
 - Every contract write is fenced on the stored departed-member set matching the candidate's, and the departure write additionally requires the persisted pre-leave state; a stale snapshot can never overwrite a committed departure or mint credits from an outdated roster.
+- Verdict writes additionally require the stored contract to remain `PENDING_VALIDATION`; only the first approval or rejection can commit its contract, roster-release, reservation-release, and credit effects.
+- Dispute creation appends only the new entry and carries a uniqueness tombstone for its deterministic contract/objective/author identity. Resolution updates only that entry. The tombstone survives resolution, so neither a duplicate create nor a stale resolution snapshot can reopen or overwrite moderator truth or unrelated contract state.
+- Review-queue reads consume the complete contract result set across storage pagination before filtering pending validations.
 - Participant membership in an active team contract contributes to active count.
 - Confirmation uniqueness precedes merit credit.
 - Every credit references one confirmation or declared completion bonus.

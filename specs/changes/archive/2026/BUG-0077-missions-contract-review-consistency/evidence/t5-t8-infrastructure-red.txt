@@ -1,0 +1,8 @@
+$ go test -count=1 ./tests/integration/infrastructure/dynamodb -run ^^(TestContractStore_RejectionCannotOverwriteCommittedApproval|TestContractStore_ApprovalCannotOverwriteCommittedRejection|TestContractStore_StaleDisputeCreateCannotOverwriteResolution)$
+# github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb_test [github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb.test]
+tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go:31:27: store.SaveNewDispute undefined (type *"github.com/hbk/hbk-missions-service/internal/missions/infrastructure/dynamodb".ContractStore has no field or method SaveNewDispute)
+tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go:40:14: store.SaveNewDispute undefined (type *"github.com/hbk/hbk-missions-service/internal/missions/infrastructure/dynamodb".ContractStore has no field or method SaveNewDispute)
+tests/integration/infrastructure/dynamodb/contract_verdict_race_test.go:29:14: store.SaveRejected undefined (type *"github.com/hbk/hbk-missions-service/internal/missions/infrastructure/dynamodb".ContractStore has no field or method SaveRejected)
+tests/integration/infrastructure/dynamodb/contract_verdict_race_test.go:52:27: store.SaveRejected undefined (type *"github.com/hbk/hbk-missions-service/internal/missions/infrastructure/dynamodb".ContractStore has no field or method SaveRejected)
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb [build failed]
+FAIL

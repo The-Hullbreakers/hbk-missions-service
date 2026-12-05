@@ -1,0 +1,203 @@
+domain-duplicate-dispute-check: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-9l9u25r8/overlay.json ./tests/unit/missions/domain -run ^TestRaiseDispute_DuplicateResolvedRejected$
+--- FAIL: TestRaiseDispute_DuplicateResolvedRejected (0.00s)
+    contract_dispute_immutability_test.go:38: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/unit/missions/domain/contract_dispute_immutability_test.go:38
+        	Error:      	Received unexpected error:
+        	            	dispute already exists
+        	Test:       	TestRaiseDispute_DuplicateResolvedRejected
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/unit/missions/domain	0.154s
+FAIL
+
+http-duplicate-dispute-public-code: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-gg1bi6yr/overlay.json ./tests/integration/http -run ^TestDisputeEndpoint_ReraiseResolvedDisputeRejected$
+--- FAIL: TestDisputeEndpoint_ReraiseResolvedDisputeRejected (0.00s)
+    contract_disputes_test.go:113: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/http/contract_disputes_test.go:113
+        	Error:      	Not equal: 
+        	            	expected: "DISPUTE_ALREADY_EXISTS"
+        	            	actual  : "INVALID_REQUEST"
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-DISPUTE_ALREADY_EXISTS
+        	            	+INVALID_REQUEST
+        	Test:       	TestDisputeEndpoint_ReraiseResolvedDisputeRejected
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/http	0.168s
+FAIL
+
+approval-prior-state-fence: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-oc2lld9v/overlay.json ./tests/integration/infrastructure/dynamodb -run ^TestContractStore_ApprovalCannotOverwriteCommittedRejection$
+SDK 2026/12/05 09:00:53 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_ApprovalCannotOverwriteCommittedRejection (1.27s)
+    contract_verdict_race_test.go:60: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_verdict_race_test.go:60
+        	Error:      	Expected error with "contract is not pending validation" in chain but got nil.
+        	Test:       	TestContractStore_ApprovalCannotOverwriteCommittedRejection
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	1.458s
+FAIL
+
+rejection-prior-state-fence: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-91z9eveo/overlay.json ./tests/integration/infrastructure/dynamodb -run ^TestContractStore_RejectionCannotOverwriteCommittedApproval$
+SDK 2026/12/05 09:00:55 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_RejectionCannotOverwriteCommittedApproval (1.20s)
+    contract_verdict_race_test.go:32: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_verdict_race_test.go:32
+        	Error:      	Expected error with "contract is not pending validation" in chain but got nil.
+        	Test:       	TestContractStore_RejectionCannotOverwriteCommittedApproval
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	1.389s
+FAIL
+
+submit-active-slot-release: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-1lh62s1m/overlay.json ./tests/integration/infrastructure/dynamodb -run ^TestContractStore_SubmitReleasesActiveSlotsAndKeepsDefinitionReservation$
+SDK 2026/12/05 09:00:57 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_SubmitReleasesActiveSlotsAndKeepsDefinitionReservation (1.30s)
+    contract_store_submit_test.go:45: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_store_submit_test.go:45
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestContractStore_SubmitReleasesActiveSlotsAndKeepsDefinitionReservation
+        	Messages:   	submit must free the active-contract slot
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	1.489s
+FAIL
+
+review-pagination-loop: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-bhzwvdh0/overlay.json ./tests/integration/infrastructure/dynamodb -run ^TestContractStore_ListPendingReviewReadsAllPages$
+SDK 2026/12/05 09:00:59 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_ListPendingReviewReadsAllPages (1.37s)
+    contract_store_list_pagination_test.go:51: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_store_list_pagination_test.go:51
+        	Error:      	[]string{} does not contain "zz-pending"
+        	Test:       	TestContractStore_ListPendingReviewReadsAllPages
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	1.553s
+FAIL
+
+dispute-uniqueness-guard: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-fk4yv3b2/overlay.json ./tests/integration/infrastructure/dynamodb -run ^TestContractStore_StaleDisputeCreateCannotOverwriteResolution$
+SDK 2026/12/05 09:01:01 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_StaleDisputeCreateCannotOverwriteResolution (1.38s)
+    contract_dispute_immutability_test.go:44: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go:44
+        	Error:      	Expected error with "dispute already exists" in chain but got nil.
+        	Test:       	TestContractStore_StaleDisputeCreateCannotOverwriteResolution
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	1.569s
+FAIL
+
+dispute-conflict-index-classification: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-26_czts9/overlay.json ./tests/integration/infrastructure/dynamodb -run ^TestContractStore_StaleDisputeCreateCannotOverwriteResolution$
+SDK 2026/12/05 09:01:03 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/05 09:01:04 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 3854199120
+--- FAIL: TestContractStore_StaleDisputeCreateCannotOverwriteResolution (1.28s)
+    contract_dispute_immutability_test.go:44: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go:44
+        	Error:      	Target error should be in err chain:
+        	            	expected: "dispute already exists"
+        	            	in chain: "failed to save new dispute: operation error DynamoDB: TransactWriteItems, https response error StatusCode: 400, RequestID: 9aa3c19d-70a7-474e-ada0-d72407c40ee2, TransactionCanceledException: Transaction cancelled, please refer cancellation reasons for specific reasons [None, ConditionalCheckFailed]"
+        	            		"operation error DynamoDB: TransactWriteItems, https response error StatusCode: 400, RequestID: 9aa3c19d-70a7-474e-ada0-d72407c40ee2, TransactionCanceledException: Transaction cancelled, please refer cancellation reasons for specific reasons [None, ConditionalCheckFailed]"
+        	            		"https response error StatusCode: 400, RequestID: 9aa3c19d-70a7-474e-ada0-d72407c40ee2, TransactionCanceledException: Transaction cancelled, please refer cancellation reasons for specific reasons [None, ConditionalCheckFailed]"
+        	            		"TransactionCanceledException: Transaction cancelled, please refer cancellation reasons for specific reasons [None, ConditionalCheckFailed]"
+        	Test:       	TestContractStore_StaleDisputeCreateCannotOverwriteResolution
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	1.478s
+FAIL
+
+approval-retry-equivalence: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-l9ovzcvn/overlay.json ./tests/integration/infrastructure/dynamodb -run ^TestContractStore_ExactApprovalRetryIsDuplicate$
+SDK 2026/12/05 09:01:05 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/05 09:01:06 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 4294753100
+--- FAIL: TestContractStore_ExactApprovalRetryIsDuplicate (1.46s)
+    contract_verdict_race_test.go:85: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_verdict_race_test.go:85
+        	Error:      	Target error should be in err chain:
+        	            	expected: "duplicate confirmation"
+        	            	in chain: "contract is not pending validation"
+        	Test:       	TestContractStore_ExactApprovalRetryIsDuplicate
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	1.640s
+FAIL
+
+dispute-append-only-create: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-j_jcwwtx/overlay.json ./tests/integration/infrastructure/dynamodb -run ^TestContractStore_DisputeCreatePreservesOtherResolvedDispute$
+SDK 2026/12/05 09:01:07 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/05 09:01:08 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 3521415566
+--- FAIL: TestContractStore_DisputeCreatePreservesOtherResolvedDispute (1.38s)
+    contract_dispute_immutability_test.go:105: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go:105
+        	Error:      	Received unexpected error:
+        	            	failed to save new dispute: operation error DynamoDB: TransactWriteItems, https response error StatusCode: 400, RequestID: 653011f3-8bda-4647-9ebe-05b0568d0fd3, api error ValidationException: Value provided in ExpressionAttributeValues unused in expressions: keys: {:new_dispute}
+        	Test:       	TestContractStore_DisputeCreatePreservesOtherResolvedDispute
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	1.565s
+FAIL
+
+resolution-open-state-fence: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-wbws3_ss/overlay.json ./tests/integration/infrastructure/dynamodb -run ^TestContractStore_DisputeResolutionRejectsSecondWrite$
+SDK 2026/12/05 09:01:10 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/05 09:01:11 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+SDK 2026/12/05 09:01:11 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 837963753
+--- FAIL: TestContractStore_DisputeResolutionRejectsSecondWrite (1.73s)
+    contract_dispute_resolution_test.go:69: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_dispute_resolution_test.go:69
+        	Error:      	Received unexpected error:
+        	            	dispute is already resolved
+        	Test:       	TestContractStore_DisputeResolutionRejectsSecondWrite
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	1.918s
+FAIL
+
+aggregate-write-dispute-set-fence: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-4jsk48vj/overlay.json ./tests/integration/infrastructure/dynamodb -run ^TestContractStore_StaleAggregateWriteCannotEraseCommittedDispute$
+SDK 2026/12/05 09:01:12 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_StaleAggregateWriteCannotEraseCommittedDispute (1.93s)
+    contract_dispute_immutability_test.go:189: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go:189
+        	Error:      	An error is expected but got nil.
+        	Test:       	TestContractStore_StaleAggregateWriteCannotEraseCommittedDispute
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	2.104s
+FAIL
+
+verdict-dispute-set-fence: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-948b5yi1/overlay.json ./tests/integration/infrastructure/dynamodb -run ^TestContractStore_StaleVerdictCannotEraseCommittedDispute$
+SDK 2026/12/05 09:01:15 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_StaleVerdictCannotEraseCommittedDispute (1.97s)
+    contract_dispute_immutability_test.go:155: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go:155
+        	Error:      	Expected error with "contract state transition is invalid" in chain but got nil.
+        	Test:       	TestContractStore_StaleVerdictCannotEraseCommittedDispute
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	2.152s
+FAIL
+
+submit-state-regression-fence: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-o2k7dqti/overlay.json ./tests/integration/infrastructure/dynamodb -run ^TestContractStore_StaleInProgressWriteCannotRegressPendingReview$
+SDK 2026/12/05 09:01:18 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_StaleInProgressWriteCannotRegressPendingReview (1.77s)
+    contract_store_submit_test.go:79: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_store_submit_test.go:79
+        	Error:      	An error is expected but got nil.
+        	Test:       	TestContractStore_StaleInProgressWriteCannotRegressPendingReview
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	1.961s
+FAIL
+
+terminal-state-regression-fence: KILLED
+$ go test -count=1 -overlay /var/folders/qg/7d9b7ry90fs0c7sh6fkkwws80000gn/T/bug0077-mutant-3g_zh8e2/overlay.json ./tests/integration/infrastructure/dynamodb -run ^TestContractStore_StaleWritesCannotRegressCommittedVerdict$
+SDK 2026/12/05 09:01:20 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+SDK 2026/12/05 09:01:21 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2801172217
+--- FAIL: TestContractStore_StaleWritesCannotRegressCommittedVerdict (1.84s)
+    contract_verdict_race_test.go:111: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_verdict_race_test.go:111
+        	Error:      	An error is expected but got nil.
+        	Test:       	TestContractStore_StaleWritesCannotRegressCommittedVerdict
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	2.023s
+FAIL

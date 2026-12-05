@@ -1,0 +1,9 @@
+$ go test -coverpkg=./internal/missions/domain -coverprofile=<evidence>/coverage-domain.out ./tests/unit/missions/domain
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/domain	0.165s	coverage: 93.0% of statements in ./internal/missions/domain
+domain_exit:0
+$ go test -coverpkg=./internal/missions/application -coverprofile=<evidence>/coverage-application.out ./tests/unit/missions/application
+ok  	github.com/hbk/hbk-missions-service/tests/unit/missions/application	0.168s	coverage: 91.7% of statements in ./internal/missions/application
+application_exit:0
+$ go test -coverpkg=./internal/missions/infrastructure/dynamodb -coverprofile=<evidence>/coverage-dynamodb.out ./tests/integration/infrastructure/dynamodb
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	5.362s	coverage: 73.2% of statements in ./internal/missions/infrastructure/dynamodb
+dynamodb_exit:0

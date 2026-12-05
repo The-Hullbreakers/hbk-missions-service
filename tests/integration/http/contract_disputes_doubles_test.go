@@ -39,6 +39,14 @@ func (s *disputeStore) SaveDeparture(c *domain.MissionContract, _ string, _ doma
 	return s.Save(c)
 }
 
+func (s *disputeStore) SaveNewDispute(c *domain.MissionContract, _ string) error {
+	return s.Save(c)
+}
+
+func (s *disputeStore) SaveResolvedDispute(c *domain.MissionContract, _, _ string) error {
+	return s.Save(c)
+}
+
 // memberSession authenticates as player-1 with no privileged roles.
 type memberSession struct{}
 

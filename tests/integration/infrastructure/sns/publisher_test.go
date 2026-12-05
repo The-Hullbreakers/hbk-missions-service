@@ -56,7 +56,9 @@ func messageAttributes(t *testing.T, body url.Values) map[string]string {
 
 func TestDomainEventPublisher_PublishesEnvelopeWithFilterAttributes(t *testing.T) {
 	sns := newFakeSNS(t, http.StatusOK)
-	publisher := missionsns.NewPublisher(sns.server.URL, "arn:aws:sns:us-east-1:000000000000:domain-events")
+	client, clientErr := missionsns.NewClient(context.Background(), "us-east-1", sns.server.URL)
+	require.NoError(t, clientErr)
+	publisher := missionsns.NewPublisherWithClient(client, "arn:aws:sns:us-east-1:000000000000:domain-events")
 	intent := application.PendingIntent{
 		EventID:   "evt-1",
 		EventType: "missions.season.placement-awarded",

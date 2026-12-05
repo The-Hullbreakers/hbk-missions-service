@@ -1,0 +1,18 @@
+$ go test -count=1 ./tests/integration/http -run ^^TestDisputeEndpoint_ReraiseResolvedDisputeRejected$
+--- FAIL: TestDisputeEndpoint_ReraiseResolvedDisputeRejected (0.00s)
+    contract_disputes_test.go:113: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/http/contract_disputes_test.go:113
+        	Error:      	Not equal: 
+        	            	expected: "DISPUTE_ALREADY_EXISTS"
+        	            	actual  : "INVALID_REQUEST"
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-DISPUTE_ALREADY_EXISTS
+        	            	+INVALID_REQUEST
+        	Test:       	TestDisputeEndpoint_ReraiseResolvedDisputeRejected
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/http	0.184s
+FAIL

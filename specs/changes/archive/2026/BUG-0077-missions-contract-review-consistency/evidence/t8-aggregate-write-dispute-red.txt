@@ -1,0 +1,15 @@
+SDK 2026/12/04 17:04:27 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_StaleVerdictCannotEraseCommittedDispute (0.07s)
+    contract_dispute_immutability_test.go:155: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go:155
+        	Error:      	An error is expected but got nil.
+        	Test:       	TestContractStore_StaleVerdictCannotEraseCommittedDispute
+SDK 2026/12/04 17:04:27 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 2080965641
+--- FAIL: TestContractStore_StaleAggregateWriteCannotEraseCommittedDispute (0.10s)
+    contract_dispute_immutability_test.go:189: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-bug-0076/tests/integration/infrastructure/dynamodb/contract_dispute_immutability_test.go:189
+        	Error:      	An error is expected but got nil.
+        	Test:       	TestContractStore_StaleAggregateWriteCannotEraseCommittedDispute
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb	0.490s
+FAIL
