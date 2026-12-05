@@ -57,7 +57,7 @@ func main() {
 			fmt.Fprintf(os.Stderr, "failed to create S3 client: %v\n", err)
 			os.Exit(1)
 		}
-		evidence = missions3.NewEvidenceStore(bucket, s3Client)
+		evidence = missions3.NewEvidenceStoreForPresignEndpoint(bucket, s3Client, os.Getenv("S3_PRESIGN_ENDPOINT_URL"))
 	}
 
 	var domainEvents application.DomainEventPublisher
