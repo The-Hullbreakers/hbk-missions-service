@@ -18,9 +18,11 @@ func NewRequestEvidenceReadHandler(contracts ContractReader, objects EvidenceObj
 
 // Handle authorizes the caller as a reviewer or as an active roster member,
 // validates that the media reference belongs to the contract and exists, and
-// returns a read grant. A member additionally requires the reference to be
-// recorded on a pending credit staged under their own recipient; that gate
-// runs before the existence check so members cannot probe stored objects.
+// returns a read grant. A reference recorded removed on a pending credit is
+// retracted media and resolves ErrEvidenceMediaInvalid — but only after the
+// member ownership gate, so a member sees the same ErrCallerNotAuthorized
+// whether a teammate's credit is live or removed. Both member gates run
+// before the existence check so members cannot probe stored objects.
 func (h *RequestEvidenceReadHandler) Handle(identity domain.CallerIdentity, contractID, mediaURI string) (ReadGrant, error) {
 	contract, err := h.contracts.Get(contractID)
 	if err != nil {
@@ -37,8 +39,17 @@ func (h *RequestEvidenceReadHandler) Handle(identity domain.CallerIdentity, cont
 		return ReadGrant{}, err
 	}
 
+	// The member path checks ownership before removal state so a member
+	// probing a teammate's media sees the same denial whether the credit
+	// is live or removed — removal state never leaks across recipients.
+	// A member's own removed credit fails ownership too: removed media
+	// never qualifies for member readback.
 	if !reviewer && !contract.CanReadOwnEvidence(identity, uri) {
 		return ReadGrant{}, domain.ErrCallerNotAuthorized
+	}
+
+	if contract.EvidenceRemoved(uri) {
+		return ReadGrant{}, domain.ErrEvidenceMediaInvalid
 	}
 
 	exists, err := h.objects.Exists(uri)

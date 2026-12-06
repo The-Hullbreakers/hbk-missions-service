@@ -87,6 +87,24 @@ func (s *EvidenceStore) Exists(uri domain.MediaURI) (bool, error) {
 	return false, fmt.Errorf("failed to check evidence object: %w", err)
 }
 
+// Delete removes the referenced object from the bucket. S3 deletes are
+// idempotent — a missing key resolves as success.
+func (s *EvidenceStore) Delete(uri domain.MediaURI) error {
+	_, err := s.client.DeleteObject(context.Background(), &awss3.DeleteObjectInput{
+		Bucket: aws.String(s.bucket),
+		Key:    aws.String(string(uri)),
+	})
+	if err == nil {
+		return nil
+	}
+	var notFound *types.NotFound
+	var noSuchKey *types.NoSuchKey
+	if errors.As(err, &notFound) || errors.As(err, &noSuchKey) {
+		return nil
+	}
+	return fmt.Errorf("failed to delete evidence object: %w", err)
+}
+
 // PresignRead returns a presigned GET URL for the stored object, valid for
 // fifteen minutes.
 func (s *EvidenceStore) PresignRead(uri domain.MediaURI) (application.ReadGrant, error) {

@@ -5,7 +5,7 @@
 | Capability | Path | Last consolidated change | Status |
 | --- | --- | --- | --- |
 | Mission Board | [specs/capabilities/mission-board/spec.md](./capabilities/mission-board/spec.md) | [CHG-0055-local-season-preview-scenarios](./changes/archive/2026/CHG-0055-local-season-preview-scenarios/change.md) | current |
-| Mission Contract Fulfillment | [specs/capabilities/mission-contract-fulfillment/spec.md](./capabilities/mission-contract-fulfillment/spec.md) | [CHG-0078-member-evidence-readback](./changes/archive/2026/CHG-0078-member-evidence-readback/change.md) | current |
+| Mission Contract Fulfillment | [specs/capabilities/mission-contract-fulfillment/spec.md](./capabilities/mission-contract-fulfillment/spec.md) | [CHG-0080-remove-mission-evidence](./changes/archive/2026/CHG-0080-remove-mission-evidence/change.md) | current |
 | Seasonal Category Competition | [specs/capabilities/seasonal-category-competition/spec.md](./capabilities/seasonal-category-competition/spec.md) | [CHG-0072-recipient-standing-read](./changes/archive/2026/CHG-0072-recipient-standing-read/change.md) | current |
 
 ## Active Changes
@@ -19,6 +19,7 @@
 
 | Change | Canonical action | Risk | Archived |
 | --- | --- | --- | --- |
+| [CHG-0080-remove-mission-evidence](./changes/archive/2026/CHG-0080-remove-mission-evidence/change.md) | Modify `mission-contract-fulfillment` | L2 | 2026-12-05 |
 | [CHG-0078-member-evidence-readback](./changes/archive/2026/CHG-0078-member-evidence-readback/change.md) | Modify `mission-contract-fulfillment` | L3 | 2026-12-05 |
 | [CHG-0077-hbk-mission-catalog-refresh](./changes/archive/2026/CHG-0077-hbk-mission-catalog-refresh/change.md) | No canonical change — 203-mission HBK seed collection, First Blood preservation, and bounded legacy prune tooling | L2 | 2026-12-05 |
 | [BUG-0077-missions-contract-review-consistency](./changes/archive/2026/BUG-0077-missions-contract-review-consistency/change.md) | Modify `mission-contract-fulfillment` | L3 | 2026-12-05 |

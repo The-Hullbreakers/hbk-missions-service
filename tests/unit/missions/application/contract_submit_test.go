@@ -1,8 +1,10 @@
 package application_test
 
 import (
-	"github.com/stretchr/testify/require"
+	"errors"
 	"testing"
+
+	"github.com/stretchr/testify/require"
 
 	"github.com/hbk/hbk-missions-service/internal/missions/application"
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
@@ -56,4 +58,25 @@ func TestSubmitContract_RejectsNonInProgress(t *testing.T) {
 	err := handler.Handle(lifecycleMember(t), "c-1")
 
 	require.ErrorIs(t, err, domain.ErrContractStateInvalid)
+}
+
+// TEST-0080-APP-011: a submit raced by a concurrent submit hits the
+// fenced Save — the recheck sees the stored contract already out of
+// IN_PROGRESS, so the conflict resolves ErrContractNotInProgress instead
+// of a generic write error.
+func TestSubmitContract_RacedSubmitReturnsNotInProgress(t *testing.T) {
+	// Arrange — first read is in progress; the post-failure recheck sees
+	// the contract the racing submit already moved to PENDING_VALIDATION.
+	store := &flippingStore{contracts: []*domain.MissionContract{
+		inProgressContractWithEvidence(t), pendingValidationContract(t),
+	}}
+	journal := &removalJournal{}
+	writer := &journalWriter{journal: journal, err: errors.New("conditional check failed")}
+	handler := application.NewSubmitContractHandler(store, writer)
+
+	// Act
+	err := handler.Handle(testIdentity(t, "player-1", nil), "c-1")
+
+	// Assert
+	require.ErrorIs(t, err, domain.ErrContractNotInProgress)
 }

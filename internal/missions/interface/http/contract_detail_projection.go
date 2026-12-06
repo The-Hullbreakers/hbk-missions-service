@@ -5,13 +5,15 @@ import (
 )
 
 // detailCredit projects a staged credit for reviewer inspection — the
-// media_uri is a reference the reviewer opens via the read grant.
+// media_uri is a reference the reviewer opens via the read grant; removed
+// marks media retracted while the credit was staged.
 type detailCredit struct {
 	ObjectiveID string `json:"objective_id"`
 	UnitID      string `json:"unit_id"`
 	RecipientID string `json:"recipient_id"`
 	Amount      int    `json:"amount"`
 	MediaURI    string `json:"media_uri,omitempty"`
+	Removed     bool   `json:"removed,omitempty"`
 }
 
 // detailObjective exposes the frozen objective snapshot on the contract.
@@ -69,6 +71,7 @@ func toContractDetail(c *domain.MissionContract) contractDetail {
 			RecipientID: credit.RecipientID,
 			Amount:      credit.Amount,
 			MediaURI:    string(credit.MediaURI),
+			Removed:     credit.Removed,
 		})
 	}
 	return contractDetail{

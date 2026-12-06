@@ -392,11 +392,23 @@ Emite una URL firmada de descarga (GET, ~15 min). **Solo `admin`/`moderator`** �
 { "download_url": "https://<bucket>.s3...signed..." }
 ```
 
-Errores: `FORBIDDEN` (403), `EVIDENCE_MEDIA_INVALID` (422, referencia ajena o inexistente).
+Errores: `FORBIDDEN` (403), `EVIDENCE_MEDIA_INVALID` (422, referencia ajena, inexistente o marcada como removida).
 
 ---
 
-### 7c. Listar cola de revisión (reviewer)
+### 7c. Eliminar evidencia adjuntada
+
+`DELETE /api/v1/missions/contracts/{contract_id}/evidence/{object_id}`
+
+Retracta un objeto multimedia adjuntado a un crédito staged pendiente de adjudicación. Requiere roster member o `admin`/`moderator` y contrato `IN_PROGRESS`. El `object_id` es el último segmento del `media_uri` (`evidence/{contract_id}/{object_id}`); no lleva body.
+
+**Response `204 No Content`** — sin cuerpo. El crédito queda marcado `removed: true` en el detalle (sección 7e) y el objeto ya no resuelve `media-url` ni satisface el requisito de evidencia al `submit`. El delete del objeto en storage es best-effort: si falla, la respuesta sigue siendo `204`.
+
+Errores: `FORBIDDEN` (403), `CONTRACT_NOT_IN_PROGRESS` (422), `EVIDENCE_MEDIA_INVALID` (422, objeto ajeno al contrato o crédito ya removido), `CONTRACT_NOT_FOUND` (422).
+
+---
+
+### 7d. Listar cola de revisión (reviewer)
 
 `GET /api/v1/missions/review-queue`
 
@@ -425,7 +437,7 @@ Lista todos los contratos `PENDING_VALIDATION` esperando adjudicación. **Solo `
 
 ---
 
-### 7d. Detalle de contrato (reviewer)
+### 7e. Detalle de contrato (reviewer)
 
 `GET /api/v1/missions/contracts/{contract_id}`
 
@@ -455,7 +467,7 @@ Devuelve el detalle completo del contrato para informar la adjudicación. **Solo
 }
 ```
 
-`media_uri` es la referencia del objeto de evidencia — los bytes se descargan con `evidence/media-url` (sección 7b). Errores: `401` sin sesión, `403 FORBIDDEN`, `404 CONTRACT_NOT_FOUND`.
+`media_uri` es la referencia del objeto de evidencia — los bytes se descargan con `evidence/media-url` (sección 7b). Cuando un crédito fue retractado vía `DELETE .../evidence/{object_id}` (sección 7c) el item incluye `"removed": true` y el objeto ya no resuelve `media-url`. Errores: `401` sin sesión, `403 FORBIDDEN`, `404 CONTRACT_NOT_FOUND`.
 
 ---
 

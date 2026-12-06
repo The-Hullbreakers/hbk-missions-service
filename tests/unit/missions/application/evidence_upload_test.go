@@ -12,14 +12,16 @@ import (
 
 // fakeEvidenceStore is a hand-written double for the evidence blob ports.
 type fakeEvidenceStore struct {
-	exists    map[string]bool
-	existsErr error
-	uploadErr error
-	readErr   error
-	uploadKey string
-	uploadCT  string
-	uploadMax int64
-	readURI   domain.MediaURI
+	exists     map[string]bool
+	existsErr  error
+	uploadErr  error
+	readErr    error
+	deleteErr  error
+	uploadKey  string
+	uploadCT   string
+	uploadMax  int64
+	readURI    domain.MediaURI
+	deletedURI domain.MediaURI
 }
 
 func (f *fakeEvidenceStore) PresignUpload(key, contentType string, maxBytes int64) (application.UploadGrant, error) {
@@ -50,6 +52,12 @@ func storedEvidence(contractID string, objects ...string) (*fakeEvidenceStore, [
 func (f *fakeEvidenceStore) PresignRead(uri domain.MediaURI) (application.ReadGrant, error) {
 	f.readURI = uri
 	return application.ReadGrant{URL: "https://signed.example/read"}, f.readErr
+}
+
+func (f *fakeEvidenceStore) Delete(uri domain.MediaURI) error {
+	f.deletedURI = uri
+	delete(f.exists, string(uri))
+	return f.deleteErr
 }
 
 func TestRequestEvidenceUploadHandler_MemberReceivesGrant(t *testing.T) {

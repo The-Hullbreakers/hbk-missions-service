@@ -9,30 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hbk/hbk-missions-service/internal/missions/application"
 	missioncomposition "github.com/hbk/hbk-missions-service/internal/missions/composition"
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
 	missiondynamo "github.com/hbk/hbk-missions-service/internal/missions/infrastructure/dynamodb"
 )
-
-// blobStoreFake simulates a blob backend: issued upload grants mark the key
-// as stored (as a successful client upload would), Exists sees stored keys.
-type blobStoreFake struct {
-	stored map[string]bool
-}
-
-func (f *blobStoreFake) PresignUpload(key, _ string, _ int64) (application.UploadGrant, error) {
-	f.stored[key] = true
-	return application.UploadGrant{URL: "https://signed.example/upload?key=" + key, MediaURI: domain.MediaURI(key)}, nil
-}
-
-func (f *blobStoreFake) Exists(uri domain.MediaURI) (bool, error) {
-	return f.stored[string(uri)], nil
-}
-
-func (f *blobStoreFake) PresignRead(uri domain.MediaURI) (application.ReadGrant, error) {
-	return application.ReadGrant{URL: "https://signed.example/read?key=" + string(uri)}, nil
-}
 
 // Evidence media journey (critical path): upload grant → evidence with
 // media_uri → reviewer read grant; members stay denied.

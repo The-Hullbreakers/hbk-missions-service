@@ -25,5 +25,21 @@ func (h *SubmitContractHandler) Handle(identity domain.CallerIdentity, contractI
 	if err := contract.Submit(identity); err != nil {
 		return err
 	}
-	return h.writer.Save(contract)
+	if err := h.writer.Save(contract); err != nil {
+		return recheckInProgress(h.contracts, contractID, err)
+	}
+	return nil
+}
+
+// recheckInProgress distinguishes a fenced-save conflict caused by the
+// contract leaving IN_PROGRESS (a raced submit or lifecycle write) from an
+// unrelated write failure: the stored state is re-read once and a state
+// mismatch resolves ErrContractNotInProgress instead of the generic error.
+// Shared by the in-progress write paths.
+func recheckInProgress(contracts ContractReader, contractID string, writeErr error) error {
+	stored, err := contracts.Get(contractID)
+	if err == nil && stored.State != domain.ContractInProgress {
+		return domain.ErrContractNotInProgress
+	}
+	return writeErr
 }

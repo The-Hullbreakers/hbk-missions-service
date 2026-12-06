@@ -239,6 +239,12 @@ Resources:
       <<: *RouteProps
       RouteKey: POST /api/v1/missions/contracts/{contract_id}/evidence/media-url
 
+  MissionsEvidenceRemoveRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: DELETE /api/v1/missions/contracts/{contract_id}/evidence/{object_id}
+
   MissionsCreateDefinitionRoute:
     Type: AWS::ApiGatewayV2::Route
     Properties:

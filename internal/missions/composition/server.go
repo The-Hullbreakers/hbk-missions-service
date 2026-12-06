@@ -3,9 +3,7 @@ package composition
 import (
 	"context"
 	"fmt"
-	"log"
 	"net/http"
-	"time"
 
 	"github.com/hbk/hbk-missions-service/internal/missions/application"
 
@@ -43,6 +41,8 @@ func NewServer(cfg Config) (http.Handler, error) {
 	confirmApp := application.NewConfirmObjectiveHandlerWithEvidence(contractStore, contractStore, seasonStore, cfg.Evidence)
 	uploadApp := application.NewRequestEvidenceUploadHandler(contractStore, cfg.Evidence, maxBytes)
 	readApp := application.NewRequestEvidenceReadHandler(contractStore, cfg.Evidence)
+	removeApp := application.NewRemoveEvidenceHandler(contractStore, contractStore, cfg.Evidence).
+		WithDeleteFailureReporter(evidenceDeleteFailure)
 	publishApp := application.NewPublishMissionHandler(offerStore, definitionStore, seasonStore)
 	var membershipReader application.TeamMembershipReader = membership.DenyAllReader{}
 	if cfg.PartyManagerURL != "" {
@@ -92,15 +92,7 @@ func NewServer(cfg Config) (http.Handler, error) {
 	resolveDisputeApp := application.NewResolveDisputeHandler(contractStore, contractStore)
 	listDisputesApp := application.NewListDisputesHandler(contractStore)
 
-	var outbox application.PendingIntentDrainer
-	if cfg.DomainEvents != nil {
-		outbox = application.NewPlacementFactPublisher(seasonStore, seasonStore, cfg.DomainEvents, seasonStore, seasonStore)
-	}
-	scheduler := application.NewSeasonScheduler(seasonStore, application.NewRealClock(), freezeApp, finalizeApp, createScheduledSeasonApp, outbox)
-	scheduler.WithOrphanSweep(adjudicationLock, orphanLogReporter{}, 24*time.Hour)
-	scheduler.Start(cfg.ShutdownContext, cfg.SchedulerTick, func(err error) {
-		log.Printf("season scheduler tick failed: %v", err)
-	})
+	startSeasonScheduler(cfg, seasonStore, freezeApp, finalizeApp, createScheduledSeasonApp, adjudicationLock)
 
 	auth := missionhttp.NewAuthMiddleware(cfg.UserSession)
 	adminOnly := missionhttp.RequireRole(cfg.UserSession, "admin")
@@ -112,6 +104,7 @@ func NewServer(cfg Config) (http.Handler, error) {
 	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence", auth.Authenticate(missionhttp.ConfirmEvidenceHandler(confirmApp)))
 	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence/upload-url", auth.Authenticate(missionhttp.RequestEvidenceUploadHandler(uploadApp)))
 	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence/media-url", auth.Authenticate(missionhttp.RequestEvidenceReadHandler(readApp)))
+	mux.Handle("DELETE /api/v1/missions/contracts/{contract_id}/evidence/{object_id}", auth.Authenticate(missionhttp.RemoveEvidenceHandler(removeApp)))
 	mux.Handle("POST /api/v1/missions/definitions", auth.Authenticate(adminOrModerator(missionhttp.CreateMissionDefinitionHandler(createDefinitionApp))))
 	mux.Handle("POST /api/v1/missions/definitions/{definition_code}/publish", auth.Authenticate(adminOrModerator(missionhttp.PublishMissionDefinitionHandler(publishDefinitionApp))))
 	mux.Handle("GET /api/v1/missions/definitions", auth.Authenticate(adminOrModerator(missionhttp.ListDefinitionsHandler(listDefinitionsApp))))

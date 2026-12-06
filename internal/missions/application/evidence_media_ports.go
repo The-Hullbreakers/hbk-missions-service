@@ -26,9 +26,15 @@ type EvidenceObjectReader interface {
 	PresignRead(uri domain.MediaURI) (ReadGrant, error)
 }
 
+// EvidenceObjectRemover deletes a stored evidence object.
+type EvidenceObjectRemover interface {
+	Delete(uri domain.MediaURI) error
+}
+
 // EvidenceBlobStore is the combined storage port the composition injects
 // into the evidence use cases.
 type EvidenceBlobStore interface {
 	EvidenceUploadPresigner
 	EvidenceObjectReader
+	EvidenceObjectRemover
 }
