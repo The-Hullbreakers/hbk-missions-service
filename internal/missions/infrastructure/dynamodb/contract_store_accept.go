@@ -86,5 +86,6 @@ func (s *ContractStore) CommitAcceptance(contract *domain.MissionContract, offer
 		}
 		return fmt.Errorf("failed to commit acceptance: %w", err)
 	}
+	contract.RestoreRevision(contract.Revision() + 1)
 	return nil
 }

@@ -1,0 +1,210 @@
+---
+change_id: BUG-0081
+artifact: traceability
+status: active
+updated: 2026-12-06
+---
+
+canonical:
+  - capability: mission-contract-fulfillment
+    path: specs/capabilities/mission-contract-fulfillment/spec.md
+    action: modify
+
+defects:
+  - bug_id: BUG-0081-01
+    title: Verdicts reopen retracted evidence access
+    classification: production_defect_security_cwe_863
+    reg_id: REG-0081-01
+    requirements: [REQ-MCF-016, REQ-MCF-028]
+    stories: [US-0081-01]
+  - bug_id: BUG-0081-02
+    title: No replacement for retracted evidence
+    classification: production_defect_missing_behavior
+    reg_id: REG-0081-02
+    requirements: [REQ-MCF-029, REQ-MCF-028]
+    stories: [US-0081-02]
+  - bug_id: BUG-0081-03
+    title: Stale submission restores retracted evidence
+    classification: production_defect_concurrency
+    reg_id: REG-0081-03
+    requirements: [REQ-MCF-019, REQ-MCF-028]
+    stories: [US-0081-03]
+  - bug_id: BUG-0081-04
+    title: Unstaged deletion breaks confirmed evidence
+    classification: production_defect_concurrency_toctou
+    reg_id: REG-0081-04
+    requirements: [REQ-MCF-028]
+    stories: [US-0081-04]
+  - bug_id: BUG-0081-05
+    title: Season closure blocks evidence retraction
+    classification: production_defect
+    reg_id: REG-0081-05
+    requirements: [REQ-MCF-028]
+    stories: [US-0081-05]
+  - bug_id: BUG-0081-06
+    title: Deleted uploads remain in versioned storage
+    classification: production_defect_operations
+    reg_id: REG-0081-06
+    requirements: [REQ-MCF-018, REQ-MCF-028]
+    stories: [US-0081-06]
+
+requirements:
+  - req_id: REQ-MCF-016
+    title: Read grant for stored evidence media — durable retraction
+    scenarios: [SCN-0081-READ-AFTER-VERDICT]
+    tasks: [T-1, T-6, T-13]
+    tests: [TEST-DOM-MCF-016-001, TEST-INF-MCF-016-001]
+    production_files:
+      - internal/missions/domain/mission_contract_evidence.go
+      - internal/missions/domain/mission_contract.go
+      - internal/missions/infrastructure/dynamodb/contract_item.go
+      - internal/missions/infrastructure/dynamodb/contract_store_mapping.go
+    gates: [Gate 3-DOMAIN, Gate 3-BOUNDARY]
+  - req_id: REQ-MCF-019
+    title: Submit a contract for review — revision-fenced writes
+    scenarios: [SCN-0081-SUBMIT-STALE]
+    tasks: [T-5, T-6, T-7, T-13, T-15]
+    tests: [TEST-APP-MCF-019-001, TEST-INF-MCF-019-001, TEST-INF-MCF-019-002]
+    production_files:
+      - internal/missions/application/submit_contract.go
+      - internal/missions/infrastructure/dynamodb/contract_store.go
+      - internal/missions/domain/errors.go
+    gates: [Gate 3-APPLICATION, Gate 3-BOUNDARY]
+  - req_id: REQ-MCF-028
+    title: Remove staged evidence media — durable, fenced, replaceable
+    scenarios: [SCN-0081-REMOVE-AFTER-FINALIZE, SCN-0081-UNSTAGED-RACE, SCN-0081-REPLACE-OLD-STAYS-RETRACTED]
+    tasks: [T-1, T-4, T-6, T-8, T-9, T-13, T-14, T-15, T-16]
+    tests: [TEST-APP-MCF-028-001, TEST-APP-MCF-028-002, TEST-INF-MCF-028-001, TEST-INF-MCF-028-002, TEST-INF-MCF-028-003, TEST-E2E-MCF-028-001]
+    production_files:
+      - internal/missions/application/remove_evidence.go
+      - internal/missions/application/evidence_media_ports.go
+      - internal/missions/domain/mission_contract_evidence.go
+      - internal/missions/infrastructure/dynamodb/contract_store_evidence_removal.go
+      - internal/missions/infrastructure/dynamodb/contract_store.go
+    gates: [Gate 3-APPLICATION, Gate 3-BOUNDARY]
+  - req_id: REQ-MCF-029
+    title: Replace retracted evidence media
+    scenarios: [SCN-0081-REPLACE-ATTACH, SCN-0081-REPLACE-LIVE-REJECTED]
+    tasks: [T-2, T-3, T-6, T-10, T-15, T-16]
+    tests: [TEST-DOM-MCF-029-001, TEST-APP-MCF-029-001, TEST-HTTP-MCF-029-001, TEST-E2E-MCF-029-001]
+    production_files:
+      - internal/missions/domain/mission_contract_evidence.go
+      - internal/missions/application/evidence_replace.go
+      - internal/missions/interface/http/evidence_replace.go
+      - internal/missions/composition/server.go
+    gates: [Gate 3-DOMAIN, Gate 3-APPLICATION, Gate 3-BOUNDARY]
+  - req_id: REQ-MCF-018
+    title: Evidence store adapter — bounded noncurrent retention
+    scenarios: [SCN-0081-S3-NONCURRENT]
+    tasks: [T-11]
+    tests: [TEST-INF-MCF-018-001]
+    production_files:
+      - template.yaml
+    gates: [Gate 3-BOUNDARY]
+
+tests:
+  - test_id: TEST-DOM-MCF-016-001
+    title: Retraction survives adjudication and stays ineligible
+    layer: domain
+    task: T-1
+    path: tests/unit/missions/domain/contract_evidence_remove_test.go
+    command: go test -count=1 ./tests/unit/missions/domain -run '^TestRemoveEvidence_(SurvivesAdjudication|StaysIneligibleAfterVerdict)'
+    expected_red: EvidenceRemoved false after verdict drains pending credits
+  - test_id: TEST-DOM-MCF-029-001
+    title: ReplaceEvidence swaps media on a retracted staged credit only
+    layer: domain
+    task: T-2
+    path: tests/unit/missions/domain/contract_evidence_replace_test.go
+    command: go test -count=1 ./tests/unit/missions/domain -run '^TestReplaceEvidence_'
+    expected_red: compile/behavioral failure — no attach path exists
+  - test_id: TEST-APP-MCF-029-001
+    title: Replace handler authorizes, validates, saves once
+    layer: application
+    task: T-3
+    path: tests/unit/missions/application/evidence_replace_test.go
+    command: go test -count=1 ./tests/unit/missions/application -run '^TestReplaceEvidence'
+    expected_red: compile failure on missing handler
+  - test_id: TEST-APP-MCF-028-001
+    title: Removal uses focused write; unstaged uses marker protocol
+    layer: application
+    task: T-4
+    path: tests/unit/missions/application/evidence_remove_test.go
+    command: go test -count=1 ./tests/unit/missions/application -run '^TestRemoveEvidence_'
+    expected_red: missing focused writer and marker port
+  - test_id: TEST-APP-MCF-019-001
+    title: Submit reloads and re-evaluates on write conflict
+    layer: application
+    task: T-5
+    path: tests/unit/missions/application/contract_submit_test.go
+    command: go test -count=1 ./tests/unit/missions/application -run '^TestSubmitContract_.*(Conflict|Reload|Stale)'
+    expected_red: conflict surfaces without re-evaluation
+  - test_id: TEST-INF-MCF-019-001
+    title: Stale submit cannot overwrite committed removal
+    layer: infrastructure
+    task: T-7
+    path: tests/integration/infrastructure/dynamodb/contract_revision_fence_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_.*Revision'
+    expected_red: stale write commits and erases removed flags
+  - test_id: TEST-INF-MCF-019-002
+    title: Stale confirm cannot overwrite committed removal
+    layer: infrastructure
+    task: T-7
+    path: tests/integration/infrastructure/dynamodb/contract_revision_fence_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_.*Revision'
+    expected_red: stale write commits live credit over retracted media
+  - test_id: TEST-INF-MCF-028-001
+    title: Focused removal write works after season finalize
+    layer: infrastructure
+    task: T-8
+    path: tests/integration/infrastructure/dynamodb/contract_store_evidence_removal_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_SaveEvidenceRemoval'
+    expected_red: compile failure on missing method
+  - test_id: TEST-INF-MCF-028-002
+    title: Marker blocks credit staging atomically
+    layer: infrastructure
+    task: T-9
+    path: tests/integration/infrastructure/dynamodb/contract_evidence_tombstone_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_.*(Tombstone|RetractionMarker)'
+    expected_red: staging commits over a committed marker
+  - test_id: TEST-INF-MCF-028-003
+    title: Unstaged protocol keeps media when a credit references it
+    layer: infrastructure
+    task: T-9
+    path: tests/integration/infrastructure/dynamodb/contract_evidence_tombstone_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_.*(Tombstone|RetractionMarker)'
+    expected_red: marker/blob protocol missing
+  - test_id: TEST-INF-MCF-016-001
+    title: Reviewer read denied for retracted media after verdict
+    layer: infrastructure
+    task: T-13
+    path: tests/integration/infrastructure/dynamodb/contract_revision_fence_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/dynamodb -run '^TestContractStore_RetractedEvidenceSurvivesVerdict'
+    expected_red: retraction set lost on adjudication write
+  - test_id: TEST-HTTP-MCF-029-001
+    title: Replace route end-to-end at HTTP boundary
+    layer: http
+    task: T-10
+    path: tests/integration/http/evidence_replace_test.go
+    command: go test -count=1 ./tests/integration/http -run '^TestEvidenceReplace'
+    expected_red: route missing (404)
+  - test_id: TEST-INF-MCF-018-001
+    title: Bucket lifecycle expires noncurrent versions
+    layer: infrastructure
+    task: T-11
+    path: tests/integration/infrastructure/s3/evidence_store_test.go
+    command: go test -count=1 ./tests/integration/infrastructure/s3 -run '^TestEvidenceStore_Delete'
+    expected_red: no noncurrent-version expiration configured/verified
+  - test_id: TEST-E2E-MCF-028-001
+    title: One-unit journey: confirm, retract, replace, submit
+    layer: composition-e2e
+    task: T-16
+    path: tests/integration/composition/evidence_remove_e2e_test.go
+    command: go test -count=1 ./tests/integration/composition -run '^TestEvidenceRemovalJourney_'
+    expected_red: submit blocked after retraction (EVIDENCE_REQUIRED)
+  - test_id: TEST-E2E-MCF-029-001
+    title: Replacement media reaches review and adjudicates
+    layer: composition-e2e
+    task: T-16
+    path: tests/integration/composition/evidence_remove_e2e_test.go
+    command: go test -count=1 ./tests/integration/composition -run '^TestEvidenceRemovalJourney_'
+    expected_red: no replace route; contract cannot enter review

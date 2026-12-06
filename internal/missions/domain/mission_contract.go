@@ -23,6 +23,8 @@ type MissionContract struct {
 	invitedAt      time.Time
 	currentPhase   int
 	disputes       map[string]Dispute
+	retracted      map[string]bool
+	revision       uint64
 }
 
 // CurrentPhase returns the index of the phase whose objectives are eligible.
@@ -79,17 +81,8 @@ func NewMissionContractFromState(contractID string, offer MissionOffer, roster [
 		confirmedUnits: confirmedUnits,
 		rejectedUnits:  map[string]bool{},
 		pendingCredits: pendingCredits,
+		retracted:      map[string]bool{},
 	}
-}
-
-// CanSubmitEvidence reports whether the caller may submit evidence for this
-// contract: the caller must be a roster member. Privileged roles are evaluated
-// by the application layer on top of this rule.
-func (c *MissionContract) CanSubmitEvidence(identity CallerIdentity) bool {
-	if c == nil {
-		return false
-	}
-	return c.IncludesPlayer(identity.PlayerID()) && !c.IsDeparted(identity.PlayerID())
 }
 
 // Summary returns a lightweight, policy-ready value object for acceptance decisions.
@@ -138,24 +131,4 @@ func (c *MissionContract) PendingCredits() []MeritCredit {
 		credits = append(credits, credit)
 	}
 	return credits
-}
-
-// CanReadOwnEvidence reports whether an active roster member may read back
-// the evidence media referenced by uri: the reference must be recorded on a
-// pending credit staged under the caller's own player recipient. Member
-// readback is solo-only — team credits accrue under the team recipient and
-// MeritCredit records no submitter, so no team member qualifies. Terminal
-// contracts have no pending work: credits already adjudicated away never
-// qualify. Privileged reviewer access is evaluated by the application layer
-// on top of this rule.
-func (c *MissionContract) CanReadOwnEvidence(identity CallerIdentity, uri MediaURI) bool {
-	if c == nil || c.State.IsTerminal() || !c.CanSubmitEvidence(identity) {
-		return false
-	}
-	for _, credit := range c.pendingCredits {
-		if credit.RecipientID == identity.PlayerID() && credit.MediaURI == uri {
-			return true
-		}
-	}
-	return false
 }

@@ -157,6 +157,7 @@ POST /api/v1/missions/contracts/{contract_id}/start
 POST /api/v1/missions/contracts/{contract_id}/evidence
 POST /api/v1/missions/contracts/{contract_id}/evidence/upload-url
 POST /api/v1/missions/contracts/{contract_id}/evidence/media-url
+DELETE /api/v1/missions/contracts/{contract_id}/evidence/{object_id}
 POST /api/v1/missions/contracts/{contract_id}/submit
 POST /api/v1/missions/contracts/{contract_id}/leave
 POST /api/v1/missions/contracts/{contract_id}/abandon
@@ -172,6 +173,16 @@ declared oversize return `400 INVALID_REQUEST`. Grants require roster
 membership or `admin`/`moderator`; read grants
 (`{media_uri}` → `200 {download_url}`) are restricted to
 `admin`/`moderator` reviewers.
+
+While the contract is `IN_PROGRESS`, a roster member or adjudicator may
+retract a media object with `DELETE .../evidence/{object_id}` (`204`):
+media recorded on pending credits keeps `removed: true` in the contract
+detail, the object no longer resolves read grants and no longer satisfies
+the evidence requirement on `submit`, and the blob delete is best-effort.
+An uploaded object no pending credit references (an upload never
+confirmed) has no flag to commit — the delete is the whole operation and
+its failure propagates. Objects that exist neither on a pending credit
+nor in storage return `422 EVIDENCE_MEDIA_INVALID`.
 
 Confirmed merit is staged on the contract — it does not pay until review.
 `POST .../submit` moves an `IN_PROGRESS` contract to `PENDING_VALIDATION`

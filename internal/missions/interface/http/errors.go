@@ -19,7 +19,8 @@ func PublicCode(err error) string {
 		return "CONTRACT_NOT_IN_PROGRESS"
 	case errors.Is(err, domain.ErrContractTerminal):
 		return "CONTRACT_TERMINAL"
-	case errors.Is(err, domain.ErrContractStateInvalid):
+	case errors.Is(err, domain.ErrContractStateInvalid),
+		errors.Is(err, domain.ErrContractWriteConflict):
 		return "CONTRACT_STATE_INVALID"
 	case errors.Is(err, domain.ErrContractNotPendingValidation):
 		return "CONTRACT_NOT_PENDING_VALIDATION"

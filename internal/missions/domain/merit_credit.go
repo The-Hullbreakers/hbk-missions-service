@@ -41,4 +41,8 @@ type MeritCredit struct {
 	ConfirmationID string
 	// MediaURI references the stored evidence object, when one was attached.
 	MediaURI MediaURI
+	// Removed marks evidence media retracted while the credit was staged;
+	// MediaURI is preserved for audit. A removed reference satisfies no
+	// read grant and no submit evidence bar.
+	Removed bool
 }

@@ -10,6 +10,7 @@ import (
 	"os"
 	"testing"
 
+	"github.com/aws/aws-sdk-go-v2/aws"
 	awss3 "github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
 
@@ -75,4 +76,24 @@ func TestEvidenceStore_ExistsPhantom(t *testing.T) {
 	exists, err := store.Exists(domain.MediaURI("evidence/contract-x/never-uploaded"))
 	require.NoError(t, err)
 	require.False(t, exists, "exists = true for phantom key")
+}
+
+// TEST-0080-INF-001: Delete removes a stored object and tolerates a
+// second delete on the now-phantom key.
+func TestEvidenceStore_Delete(t *testing.T) {
+	// Arrange
+	store, client := newEvidenceStore(t, "hbk-evidence-test")
+	key := "evidence/contract-x/obj-del"
+	_, err := client.PutObject(context.Background(), &awss3.PutObjectInput{
+		Bucket: aws.String("hbk-evidence-test"), Key: &key})
+	require.NoError(t, err)
+
+	// Act / Assert — stored object disappears.
+	require.NoError(t, store.Delete(domain.MediaURI(key)))
+	exists, err := store.Exists(domain.MediaURI(key))
+	require.NoError(t, err)
+	require.False(t, exists)
+
+	// Act / Assert — deleting the phantom key is still a success.
+	require.NoError(t, store.Delete(domain.MediaURI(key)))
 }

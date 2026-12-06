@@ -45,6 +45,9 @@ func creditItem(credit domain.MeritCredit) map[string]types.AttributeValue {
 	if credit.MediaURI != "" {
 		item["MediaURI"] = &types.AttributeValueMemberS{Value: string(credit.MediaURI)}
 	}
+	if credit.Removed {
+		item["Removed"] = &types.AttributeValueMemberBOOL{Value: true}
+	}
 	return item
 }
 

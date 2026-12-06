@@ -12,14 +12,16 @@ import (
 
 // fakeEvidenceStore is a hand-written double for the evidence blob ports.
 type fakeEvidenceStore struct {
-	exists    map[string]bool
-	existsErr error
-	uploadErr error
-	readErr   error
-	uploadKey string
-	uploadCT  string
-	uploadMax int64
-	readURI   domain.MediaURI
+	exists     map[string]bool
+	existsErr  error
+	uploadErr  error
+	readErr    error
+	deleteErr  error
+	uploadKey  string
+	uploadCT   string
+	uploadMax  int64
+	readURI    domain.MediaURI
+	deletedURI domain.MediaURI
 }
 
 func (f *fakeEvidenceStore) PresignUpload(key, contentType string, maxBytes int64) (application.UploadGrant, error) {
@@ -50,6 +52,12 @@ func storedEvidence(contractID string, objects ...string) (*fakeEvidenceStore, [
 func (f *fakeEvidenceStore) PresignRead(uri domain.MediaURI) (application.ReadGrant, error) {
 	f.readURI = uri
 	return application.ReadGrant{URL: "https://signed.example/read"}, f.readErr
+}
+
+func (f *fakeEvidenceStore) Delete(uri domain.MediaURI) error {
+	f.deletedURI = uri
+	delete(f.exists, string(uri))
+	return f.deleteErr
 }
 
 func TestRequestEvidenceUploadHandler_MemberReceivesGrant(t *testing.T) {
@@ -120,6 +128,22 @@ func TestRequestEvidenceUploadHandler_PropagatesPresignError(t *testing.T) {
 	_, err := handler.Handle(testIdentity(t, "player-1", nil), "contract-1", "image/png", 1024)
 
 	require.ErrorIs(t, err, broken)
+}
+
+// TEST-0080-APP-017: without a presigner the upload grant resolves
+// ErrEvidenceMediaInvalid instead of panicking — evidence storage is not
+// configured in this deployment.
+func TestRequestEvidenceUploadHandler_NilPresignerRejected(t *testing.T) {
+	// Arrange
+	contract := newInProgressContract()
+	handler := application.NewRequestEvidenceUploadHandler(
+		fixedContractStore{contract: contract}, nil, 50<<20)
+
+	// Act
+	_, err := handler.Handle(testIdentity(t, "player-1", nil), "contract-1", "image/png", 1024)
+
+	// Assert
+	require.ErrorIs(t, err, domain.ErrEvidenceMediaInvalid)
 }
 
 func TestRequestEvidenceUploadHandler_RejectsMediaType(t *testing.T) {

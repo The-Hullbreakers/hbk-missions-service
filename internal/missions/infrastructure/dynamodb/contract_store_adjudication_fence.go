@@ -12,10 +12,36 @@ import (
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
 )
 
-// saveCreditBearing checks the season lock in the same transaction as the
-// contract write. A read followed by a separate put would admit a raced lock.
-func (s *ContractStore) saveCreditBearing(ctx context.Context, seasonID string, writes []types.TransactWriteItem) error {
-	items := append([]types.TransactWriteItem{seasonUnlockedCheck(s.tableName, seasonID)}, writes...)
+// saveCreditBearing checks the season lock and the per-object retraction
+// markers in the same transaction as the contract write. A read followed by
+// a separate put would admit a raced lock or a raced unstaged deletion.
+// Marker checks are appended after the writes so the contract put keeps its
+// established cancellation index for callers' conflict mapping.
+func (s *ContractStore) saveCreditBearing(ctx context.Context, contract *domain.MissionContract, writes []types.TransactWriteItem) error {
+	return s.saveFenced(ctx, contract, writes, true)
+}
+
+// saveAdjudicated persists an adjudication verdict. Approval materializes
+// already-staged credits and attaches no new evidence, so the per-object
+// marker checks are omitted: they would only consume transaction slots and
+// overflow DynamoDB's 100-action limit at maximum fulfillment scale. The
+// season and revision fences still apply.
+func (s *ContractStore) saveAdjudicated(ctx context.Context, contract *domain.MissionContract, writes []types.TransactWriteItem) error {
+	return s.saveFenced(ctx, contract, writes, false)
+}
+
+// saveFenced runs the season-fenced transaction and classifies cancellation
+// by region: the season check first, then any write-range conditional
+// failure returned raw so callers map contract-put conflicts and duplicate
+// credits from the original item positions, then marker-check failures as
+// the evidence error. Write-range failures therefore always outrank a
+// simultaneous marker failure instead of being masked by it.
+func (s *ContractStore) saveFenced(ctx context.Context, contract *domain.MissionContract, writes []types.TransactWriteItem, checkMarkers bool) error {
+	items := append([]types.TransactWriteItem{seasonUnlockedCheck(s.tableName, contract.SeasonID)}, writes...)
+	markerStart := len(items)
+	if checkMarkers {
+		items = append(items, retractionMarkerChecks(s.tableName, contract.PendingCredits())...)
+	}
 	_, err := s.client.Client().TransactWriteItems(ctx, &dynamodb.TransactWriteItemsInput{
 		TransactItems: items,
 	})
@@ -23,9 +49,15 @@ func (s *ContractStore) saveCreditBearing(ctx context.Context, seasonID string, 
 		return nil
 	}
 	if seasonLockCheckFailed(err) {
-		return adjudicationFenceError(ctx, s.client, s.tableName, seasonID, true)
+		return adjudicationFenceError(ctx, s.client, s.tableName, contract.SeasonID, true)
 	}
-	return fmt.Errorf("failed to save credit-bearing contract: %w", err)
+	if conditionalCheckFailedInRange(err, 1, markerStart) {
+		return fmt.Errorf("failed to save fenced contract write: %w", err)
+	}
+	if checkMarkers && conditionalCheckFailedInRange(err, markerStart, len(items)) {
+		return domain.ErrEvidenceMediaInvalid
+	}
+	return fmt.Errorf("failed to save fenced contract write: %w", err)
 }
 
 func seasonUnlockedCheck(tableName, seasonID string) types.TransactWriteItem {
@@ -96,14 +128,8 @@ func duplicateOnConditionalFail(err error, creditStart, creditEnd int) error {
 	if err == nil {
 		return nil
 	}
-	var canceled *types.TransactionCanceledException
-	if errors.As(err, &canceled) {
-		for i, reason := range canceled.CancellationReasons {
-			if reason.Code != nil && *reason.Code == "ConditionalCheckFailed" &&
-				i >= creditStart && i < creditEnd {
-				return domain.ErrDuplicateConfirmation
-			}
-		}
+	if conditionalCheckFailedInRange(err, creditStart, creditEnd) {
+		return domain.ErrDuplicateConfirmation
 	}
 	return nil
 }

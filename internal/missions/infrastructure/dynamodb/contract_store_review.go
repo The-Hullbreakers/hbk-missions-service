@@ -3,7 +3,6 @@ package dynamodb
 import (
 	"context"
 	"slices"
-	"strconv"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
@@ -27,7 +26,7 @@ func (s *ContractStore) SaveApproved(contract *domain.MissionContract, credits [
 	values := map[string]types.AttributeValue{
 		":pending_validation": &types.AttributeValueMemberS{Value: string(domain.ContractPendingValidation)},
 	}
-	condition := "attribute_exists(PK) AND #state = :pending_validation AND " + departedSetMatch(contract.Departures(), names, values) + " AND " + disputeSetMatch(contract.Disputes(), names, values)
+	condition := "attribute_exists(PK) AND #state = :pending_validation AND " + departedSetMatch(contract.Departures(), names, values) + " AND " + disputeSetMatch(contract.Disputes(), names, values) + " AND " + revisionMatch(contract.Revision(), names, values)
 	items := []types.TransactWriteItem{
 		{Put: &types.Put{
 			TableName:                 aws.String(s.tableName),
@@ -50,15 +49,20 @@ func (s *ContractStore) SaveApproved(contract *domain.MissionContract, credits [
 
 	// Even a verdict that materializes zero new credits can complete the
 	// contract, and completed-contract count is a standing tie-break input.
-	// Approval therefore always carries the season adjudication fence.
-	err := s.saveCreditBearing(ctx, contract.SeasonID, items)
+	// Approval therefore always carries the season adjudication fence — but
+	// no marker checks: it attaches no new evidence.
+	err := s.saveAdjudicated(ctx, contract, items)
 	if conditionalCheckFailedAt(err, 1) {
 		return s.approvalStateConflict(contract)
 	}
 	if dup := duplicateOnConditionalFail(err, creditStart+1, len(items)+1); dup != nil {
 		return dup
 	}
-	return err
+	if err != nil {
+		return err
+	}
+	contract.RestoreRevision(contract.Revision() + 1)
+	return nil
 }
 
 // approvalStateConflict preserves the existing exactly-once signal for a true
@@ -100,56 +104,4 @@ func rosterReleaseTx(contract *domain.MissionContract, tableName string) []types
 		}})
 	}
 	return items
-}
-
-// pendingCreditsToAttribute serializes staged credits as a list of maps so the
-// contract item carries the full adjudication context.
-func pendingCreditsToAttribute(credits []domain.MeritCredit) types.AttributeValue {
-	items := make([]types.AttributeValue, 0, len(credits))
-	for _, c := range credits {
-		m := map[string]types.AttributeValue{
-			"ConfirmationID": &types.AttributeValueMemberS{Value: c.ConfirmationID},
-			"ObjectiveID":    &types.AttributeValueMemberS{Value: c.ObjectiveID},
-			"UnitID":         &types.AttributeValueMemberS{Value: c.UnitID},
-			"RecipientID":    &types.AttributeValueMemberS{Value: c.RecipientID},
-			"SeasonID":       &types.AttributeValueMemberS{Value: c.SeasonID},
-			"Category":       &types.AttributeValueMemberS{Value: c.Category},
-			"Track":          &types.AttributeValueMemberS{Value: string(c.Track)},
-			"ContractID":     &types.AttributeValueMemberS{Value: c.ContractID},
-			"Amount":         &types.AttributeValueMemberN{Value: strconv.Itoa(c.Amount)},
-		}
-		if c.MediaURI != "" {
-			m["MediaURI"] = &types.AttributeValueMemberS{Value: string(c.MediaURI)}
-		}
-		items = append(items, &types.AttributeValueMemberM{Value: m})
-	}
-	return &types.AttributeValueMemberL{Value: items}
-}
-
-// pendingCreditsFromItem restores staged credits from a persisted contract item.
-func pendingCreditsFromItem(item map[string]types.AttributeValue) []domain.MeritCredit {
-	list, ok := item["PendingCredits"].(*types.AttributeValueMemberL)
-	if !ok || len(list.Value) == 0 {
-		return nil
-	}
-	credits := make([]domain.MeritCredit, 0, len(list.Value))
-	for _, v := range list.Value {
-		m, ok := v.(*types.AttributeValueMemberM)
-		if !ok {
-			continue
-		}
-		credits = append(credits, domain.MeritCredit{
-			ConfirmationID: getString(m.Value, "ConfirmationID"),
-			ObjectiveID:    getString(m.Value, "ObjectiveID"),
-			UnitID:         getString(m.Value, "UnitID"),
-			RecipientID:    getString(m.Value, "RecipientID"),
-			SeasonID:       getString(m.Value, "SeasonID"),
-			Category:       getString(m.Value, "Category"),
-			Track:          domain.Track(getString(m.Value, "Track")),
-			ContractID:     getString(m.Value, "ContractID"),
-			Amount:         getInt(m.Value, "Amount"),
-			MediaURI:       domain.MediaURI(getString(m.Value, "MediaURI")),
-		})
-	}
-	return credits
 }

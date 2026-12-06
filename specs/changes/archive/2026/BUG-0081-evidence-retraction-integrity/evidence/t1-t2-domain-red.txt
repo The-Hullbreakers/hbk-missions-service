@@ -1,0 +1,12 @@
+# github.com/hbk/hbk-missions-service/tests/unit/missions/domain_test [github.com/hbk/hbk-missions-service/tests/unit/missions/domain.test]
+tests/unit/missions/domain/contract_evidence_remove_test.go:172:11: reloaded.RestoreRetractedEvidence undefined (type *domain.MissionContract has no field or method RestoreRetractedEvidence)
+tests/unit/missions/domain/contract_evidence_remove_test.go:172:45: contract.RetractedEvidence undefined (type *domain.MissionContract has no field or method RetractedEvidence)
+tests/unit/missions/domain/contract_evidence_replace_test.go:29:26: contract.ReplaceEvidence undefined (type *domain.MissionContract has no field or method ReplaceEvidence)
+tests/unit/missions/domain/contract_evidence_replace_test.go:56:17: live.ReplaceEvidence undefined (type *domain.MissionContract has no field or method ReplaceEvidence)
+tests/unit/missions/domain/contract_evidence_replace_test.go:63:20: contract.ReplaceEvidence undefined (type *domain.MissionContract has no field or method ReplaceEvidence)
+tests/unit/missions/domain/contract_evidence_replace_test.go:67:20: contract.ReplaceEvidence undefined (type *domain.MissionContract has no field or method ReplaceEvidence)
+tests/unit/missions/domain/contract_evidence_replace_test.go:79:21: contract.ReplaceEvidence undefined (type *domain.MissionContract has no field or method ReplaceEvidence)
+tests/unit/missions/domain/contract_evidence_replace_test.go:105:21: contract.ReplaceEvidence undefined (type *domain.MissionContract has no field or method ReplaceEvidence)
+FAIL	github.com/hbk/hbk-missions-service/tests/unit/missions/domain [build failed]
+FAIL
+exit=1

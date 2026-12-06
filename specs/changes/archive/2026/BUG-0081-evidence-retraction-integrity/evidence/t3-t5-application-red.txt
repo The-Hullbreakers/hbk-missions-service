@@ -1,0 +1,33 @@
+# github.com/hbk/hbk-missions-service/tests/unit/missions/application_test [github.com/hbk/hbk-missions-service/tests/unit/missions/application.test]
+tests/unit/missions/application/contract_submit_test.go:97:46: undefined: domain.ErrContractWriteConflict
+tests/unit/missions/application/evidence_remove_test.go:23:85: too many arguments in call to application.NewRemoveEvidenceHandler
+	have (fixedContractStore, *journalWriter, *journalMarker, *journalRemover)
+	want (application.ContractReader, application.ContractWriter, application.EvidenceObjectStore)
+tests/unit/missions/application/evidence_remove_test.go:46:71: too many arguments in call to application.NewRemoveEvidenceHandler
+	have (fixedContractStore, *journalWriter, *journalMarker, *journalRemover)
+	want (application.ContractReader, application.ContractWriter, application.EvidenceObjectStore)
+tests/unit/missions/application/evidence_remove_test.go:66:71: too many arguments in call to application.NewRemoveEvidenceHandler
+	have (fixedContractStore, *journalWriter, *journalMarker, *journalRemover)
+	want (application.ContractReader, application.ContractWriter, application.EvidenceObjectStore)
+tests/unit/missions/application/evidence_remove_test.go:83:71: too many arguments in call to application.NewRemoveEvidenceHandler
+	have (fixedContractStore, *journalWriter, *journalMarker, *journalRemover)
+	want (application.ContractReader, application.ContractWriter, application.EvidenceObjectStore)
+tests/unit/missions/application/evidence_remove_test.go:101:71: too many arguments in call to application.NewRemoveEvidenceHandler
+	have (fixedContractStore, *journalWriter, *journalMarker, *journalRemover)
+	want (application.ContractReader, application.ContractWriter, application.EvidenceObjectStore)
+tests/unit/missions/application/evidence_remove_test.go:121:85: too many arguments in call to application.NewRemoveEvidenceHandler
+	have (fixedContractStore, *journalWriter, *journalMarker, *journalRemover)
+	want (application.ContractReader, application.ContractWriter, application.EvidenceObjectStore)
+tests/unit/missions/application/evidence_remove_test.go:142:71: too many arguments in call to application.NewRemoveEvidenceHandler
+	have (fixedContractStore, *journalWriter, *journalMarker, *journalRemover)
+	want (application.ContractReader, application.ContractWriter, application.EvidenceObjectStore)
+tests/unit/missions/application/evidence_remove_test.go:163:71: too many arguments in call to application.NewRemoveEvidenceHandler
+	have (fixedContractStore, *journalWriter, *journalMarker, *journalRemover)
+	want (application.ContractReader, application.ContractWriter, application.EvidenceObjectStore)
+tests/unit/missions/application/evidence_remove_test.go:191:81: too many arguments in call to application.NewRemoveEvidenceHandler
+	have (*sequenceContractStore, *flakyWriter, *journalMarker, *journalRemover)
+	want (application.ContractReader, application.ContractWriter, application.EvidenceObjectStore)
+tests/unit/missions/application/evidence_remove_test.go:191:81: too many errors
+FAIL	github.com/hbk/hbk-missions-service/tests/unit/missions/application [build failed]
+FAIL
+exit=1

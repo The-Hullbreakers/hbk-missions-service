@@ -161,6 +161,8 @@ Resources:
             Status: Enabled
             Prefix: evidence/
             ExpirationInDays: 365
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 30
 
   MissionsAPIFunction:
     Type: AWS::Serverless::Function
@@ -238,6 +240,18 @@ Resources:
     Properties:
       <<: *RouteProps
       RouteKey: POST /api/v1/missions/contracts/{contract_id}/evidence/media-url
+
+  MissionsEvidenceRemoveRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: DELETE /api/v1/missions/contracts/{contract_id}/evidence/{object_id}
+
+  MissionsEvidenceReplaceRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: POST /api/v1/missions/contracts/{contract_id}/evidence/replace
 
   MissionsCreateDefinitionRoute:
     Type: AWS::ApiGatewayV2::Route

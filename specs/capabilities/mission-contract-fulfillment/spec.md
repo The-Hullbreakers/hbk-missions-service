@@ -2,8 +2,8 @@
 capability_id: CAP-MISSION-CONTRACT-FULFILLMENT
 title: Mission Contract Fulfillment
 status: current
-last_consolidated_change: BUG-0077-missions-contract-review-consistency
-updated: 2026-12-05
+last_consolidated_change: BUG-0082-evidence-verdict-marker-integrity
+updated: 2026-12-06
 ---
 
 # Mission Contract Fulfillment
@@ -169,6 +169,8 @@ Every contract write — the approval write and the ordinary non-departure save 
 
 While a season's adjudication lock is engaged (see `seasonal-category-competition` REQ-SCC-004), every rank-changing credit write MUST be rejected atomically in the same write — contract and ledger untouched — surfacing `422 SEASON_ADJUDICATING`, never a false 200; a post-`FINALIZED` retry cannot add to the standing. Pre-lock, eligible `FREEZING` credit writes proceed unchanged. Zero-credit writes changing no tie-break-relevant state are NOT blocked.
 
+Credit-bearing transactions classify cancellation by region: the season fence, the write items (contract put, roster and reservation releases, credit puts), and the per-object retraction-marker checks each map to their own signal. A cancellation spanning a write condition and a marker check surfaces the write-range outcome — write conflict or duplicate confirmation — never the evidence error.
+
 #### SCN-MCF-ADJ-001 — Pre-lock approval with eligible credit succeeds
 Given a `FREEZING` season whose lock is NOT yet engaged and a `PENDING_VALIDATION` contract, when a moderator approves, then credits commit normally — freeze holds until finalization starts.
 
@@ -282,7 +284,7 @@ The list accepts `lang` per REQ-MCF-026: each item's embedded `Offer` and its fr
 
 ### REQ-MCF-007 — Confirm evidence only within caller authority
 
-`POST /api/v1/missions/contracts/{contract_id}/evidence` resolves the player from the session. Submission — and evidence media upload grants — is authorized only when the session player is in the contract roster or the caller holds `admin`/`moderator`; otherwise the response is `403` with `FORBIDDEN`. Media read grants additionally require either the `admin`/`moderator` role or an active roster member reading a `media_uri` recorded on a pending credit staged under their own player `recipient_id` — see `REQ-MCF-016`.
+`POST /api/v1/missions/contracts/{contract_id}/evidence` resolves the player from the session. Submission — and evidence media upload grants — is authorized only when the session player is in the contract roster or the caller holds `admin`/`moderator`; otherwise the response is `403` with `FORBIDDEN`. The same roster-or-privileged authority guards evidence media removal (`REQ-MCF-028`). Media read grants additionally require either the `admin`/`moderator` role or an active roster member reading a `media_uri` recorded on a pending credit staged under their own player `recipient_id` — see `REQ-MCF-016`.
 
 #### SCN-SEC-EVIDENCE-ROSTER — Roster member confirms
 
@@ -318,7 +320,7 @@ Given a member requests an upload grant with `content_type: application/x-msdown
 
 ### REQ-MCF-016 — Read grant for stored evidence media
 
-`POST /api/v1/missions/contracts/{contract_id}/evidence/media-url` accepts `{"media_uri": "..."}` and returns `200` with `{"download_url"}` — a presigned GET with ~15-minute expiry — when either the caller holds `admin` or `moderator` and the `media_uri` belongs to this contract and exists, or the caller is an active roster member and the `media_uri` is recorded on a pending credit of that contract staged under the caller's own player `recipient_id` and the object exists. Member readback is solo-only: team contract credits are staged under the team `recipient_id` and `MeritCredit` has no submitter field, so no team member qualifies. A roster member requesting media not staged under their own player recipient — including media staged under a teammate's recipient, any team-staged media, or any contract-prefix object that was never staged to them — receives `403 FORBIDDEN`; a caller outside the roster without a privileged role receives `403 FORBIDDEN`; an unknown or foreign `media_uri` resolves `422` with `EVIDENCE_MEDIA_INVALID` for every caller class. A `media_uri` left behind by adjudication is no longer pending, so member readback of it is denied.
+`POST /api/v1/missions/contracts/{contract_id}/evidence/media-url` accepts `{"media_uri": "..."}` and returns `200` with `{"download_url"}` — a presigned GET with ~15-minute expiry — when either the caller holds `admin` or `moderator` and the `media_uri` belongs to this contract and exists, or the caller is an active roster member and the `media_uri` is recorded on a pending credit of that contract staged under the caller's own player `recipient_id` and the object exists. Member readback is solo-only: team contract credits are staged under the team `recipient_id` and `MeritCredit` has no submitter field, so no team member qualifies. A roster member requesting media not staged under their own player recipient — including media staged under a teammate's recipient, any team-staged media, or any contract-prefix object that was never staged to them — receives `403 FORBIDDEN`; a caller outside the roster without a privileged role receives `403 FORBIDDEN`; an unknown or foreign `media_uri` resolves `422` with `EVIDENCE_MEDIA_INVALID` for every caller class. A `media_uri` left behind by adjudication is no longer pending, so member readback of it is denied. A `media_uri` recorded `removed` on a pending credit — or recorded in the contract's durable retraction set (see `REQ-MCF-028`) — is retracted media at every contract lifecycle stage, including after adjudication drains pending credits: for `admin`/`moderator` it resolves `422` `EVIDENCE_MEDIA_INVALID` before the existence check, while the member path applies the ownership gate first — a member sees the same `403 FORBIDDEN` whether the credit carrying the reference is live or removed, so removal state never leaks across recipients. Retraction survives approve, reject, and per-unit verdicts because it is persisted independently of the pending-credit set: every adjudication path that drops or rewrites a pending credit — full reject, per-unit verdict, and evidence replacement — first records the credit's retracted `media_uri` in the durable retraction set when absent, so even a legacy row whose only retraction record was the `removed` flag can never reopen read access.
 
 #### SCN-MCF-MEDIA-READ-REVIEWER — Moderator opens the media
 
@@ -354,7 +356,7 @@ Given an origin not in the CORS allowlist, when a page on that origin attempts t
 
 ### REQ-MCF-019 — Submit a contract for review
 
-`POST /api/v1/missions/contracts/{contract_id}/submit` transitions an `IN_PROGRESS` contract to `PENDING_VALIDATION` for a roster member still active on it (`403 FORBIDDEN` outsider/departed; `422` `CONTRACT_STATE_INVALID` or `CONTRACT_NOT_IN_PROGRESS` otherwise). At least one staged credit must carry a stored media reference; otherwise the service returns `422` `EVIDENCE_REQUIRED` and the contract remains `IN_PROGRESS`. Partial fulfillment remains eligible, and contracts already pending review are unchanged. The transition to `PENDING_VALIDATION` and the release of every roster member's active-contract slot are one atomic write: a successful submit makes capacity available for a different mission definition immediately, while the per-player+definition reservation remains held and continues to block retaking the submitted definition; if the contract write cannot commit, no active-slot entry is released. A stale pre-submit write cannot regress the stored contract from `PENDING_VALIDATION` back to `IN_PROGRESS`, and neither stale non-terminal nor stale terminal aggregate writes can overwrite a committed terminal verdict.
+`POST /api/v1/missions/contracts/{contract_id}/submit` transitions an `IN_PROGRESS` contract to `PENDING_VALIDATION` for a roster member still active on it (`403 FORBIDDEN` outsider/departed; `422` `CONTRACT_STATE_INVALID` or `CONTRACT_NOT_IN_PROGRESS` otherwise). At least one staged credit must carry a stored media reference that is not marked `removed` (`REQ-MCF-028`); otherwise the service returns `422` `EVIDENCE_REQUIRED` and the contract remains `IN_PROGRESS`. A submit raced by a concurrent write that already moved the stored contract out of `IN_PROGRESS` resolves `422` `CONTRACT_NOT_IN_PROGRESS` — the failed fenced save re-reads the stored state once rather than surfacing a generic write error. Partial fulfillment remains eligible, and contracts already pending review are unchanged. Every whole-contract write — submit included — commits only while the stored contract revision equals the revision the writer loaded. A write computed on a stale snapshot (for example before a committed evidence removal) conflicts atomically instead of restoring pre-removal flags; the handler reloads the contract once and re-evaluates the domain transition — including the staged-evidence bar — against current state before surfacing an error, so a stale submit can never send review a contract whose only proof was already retracted. The transition to `PENDING_VALIDATION` and the release of every roster member's active-contract slot are one atomic write: a successful submit makes capacity available for a different mission definition immediately, while the per-player+definition reservation remains held and continues to block retaking the submitted definition; if the contract write cannot commit, no active-slot entry is released. A stale pre-submit write cannot regress the stored contract from `PENDING_VALIDATION` back to `IN_PROGRESS`, and neither stale non-terminal nor stale terminal aggregate writes can overwrite a committed terminal verdict.
 
 #### SCN-MCF-SUBMIT-EVIDENCE — Review requires media-backed evidence
 
@@ -370,7 +372,7 @@ Given `player-1` is at the active-contract limit with an `IN_PROGRESS` contract 
 
 ### REQ-MCF-020 — Adjudicate a pending contract
 
-`POST /api/v1/missions/contracts/{contract_id}/approve` and `/reject` require `admin`/`moderator` (`403 FORBIDDEN` otherwise) and `PENDING_VALIDATION` state (`422 CONTRACT_NOT_PENDING_VALIDATION`). Approval and rejection are exclusive verdicts: each write requires the stored contract to still be `PENDING_VALIDATION` in addition to the departed-set and season fences, so a verdict computed on a stale snapshot conflicts atomically — `CONTRACT_NOT_PENDING_VALIDATION` when the stored row is no longer pending — and the losing write persists no contract transition, releases no slots or reservations, and writes no credits; the first committed verdict remains the coherent truth. `approve` accepts an optional verdict body `{"rejected_units": [{"objective_id", "unit_id"}]}`: the reviewer adjudicates each staged unit — units not listed commit their frozen credit, listed units are recorded on the contract's `rejected_units` and pay nothing. A verdict naming a unit that was never staged resolves `422 UNIT_NOT_STAGED` and writes nothing. `approve` returns `200` with the written credits, transitions to `COMPLETED`, and atomically materializes every surviving staged unit credit plus the completion reward on full fulfillment; `reject` returns `200`, transitions to terminal `DISQUALIFIED`, and writes zero credits. Retried approvals are idempotent — duplicate `ConfirmationID`s make repeated writes no-ops. Approval operates on an existing contract row: the contract put requires the row to exist and its stored departed set to match the adjudicated snapshot, so a stale review can neither resurrect a departed member nor attach credits to a roster state that no longer holds.
+`POST /api/v1/missions/contracts/{contract_id}/approve` and `/reject` require `admin`/`moderator` (`403 FORBIDDEN` otherwise) and `PENDING_VALIDATION` state (`422 CONTRACT_NOT_PENDING_VALIDATION`). Approval and rejection are exclusive verdicts: each write requires the stored contract to still be `PENDING_VALIDATION` in addition to the departed-set and season fences, so a verdict computed on a stale snapshot conflicts atomically — `CONTRACT_NOT_PENDING_VALIDATION` when the stored row is no longer pending — and the losing write persists no contract transition, releases no slots or reservations, and writes no credits; the first committed verdict remains the coherent truth. `approve` accepts an optional verdict body `{"rejected_units": [{"objective_id", "unit_id"}]}`: the reviewer adjudicates each staged unit — units not listed commit their frozen credit, listed units are recorded on the contract's `rejected_units` and pay nothing. A verdict naming a unit that was never staged resolves `422 UNIT_NOT_STAGED` and writes nothing. `approve` returns `200` with the written credits, transitions to `COMPLETED`, and atomically materializes every surviving staged unit credit plus the completion reward on full fulfillment; `reject` returns `200`, transitions to terminal `DISQUALIFIED`, and writes zero credits. Retried approvals are idempotent — duplicate `ConfirmationID`s make repeated writes no-ops. Approval operates on an existing contract row: the contract put requires the row to exist and its stored departed set to match the adjudicated snapshot, so a stale review can neither resurrect a departed member nor attach credits to a roster state that no longer holds. Approval attaches no new evidence, so the per-object retraction-marker checks that guard evidence staging writes do not apply to the approval transaction — the season and revision fences still do, and the write stays within the DynamoDB transaction action limit for adjudications up to ~96 staged credits (a single-transaction ceiling that predates this behavior and would need a batching redesign beyond it).
 
 #### SCN-MCF-APPROVE-UNITS — Approval commits the approved subset
 
@@ -446,7 +448,7 @@ The queue accepts `lang` per REQ-MCF-026: each entry's `title` resolves the effe
 
 ### REQ-MCF-018 — Evidence store adapter verified against an emulator
 
-CI runs a `localstack` S3 service in `docker-compose.test.yml`; the infrastructure contract test performs presign-PUT → upload → `Exists` → presign-GET round-trips against it, including the phantom-key negative.
+CI runs a `localstack` S3 service in `docker-compose.test.yml`; the infrastructure contract test performs presign-PUT → upload → `Exists` → presign-GET round-trips against it, including the phantom-key negative. The adapter contract additionally covers object deletion for evidence removal (`REQ-MCF-028`): `Delete` issues a `DeleteObject` and treats a missing object as success. The bucket lifecycle bounds retention of deleted objects: besides expiring current objects, it expires noncurrent versions within a bounded window so a successful `Delete` cannot leave bytes accumulating behind a delete marker indefinitely, and the storage contract verifies version-aware deletion rather than only the delete-marker-hidden current view.
 
 #### SCN-MCF-ADAPTER-ROUNDTRIP — Grant, upload, read back
 
@@ -470,7 +472,7 @@ Given an invitee never responds, when the confirmation window lapses, then the p
 
 ### REQ-MCF-022 — Read own contract detail
 
-`GET /api/v1/missions/contracts/{contract_id}` is readable by adjudicators and by active roster members. Reviewers receive the full projection; members receive a minimized view whose `pending_credits` are filtered to their own `recipient_id` and keep `media_uri` so the member can open the evidence read-grant flow (`REQ-MCF-016`) — credits staged under other recipients still surface no `media_uri` and are scoped out entirely. The projection also exposes `rejected_units` — `{objective_id, unit_id, recipient_id}` entries recorded by the adjudicating approve; reviewers see all of them, members only those staged under their own recipient. The embedded offer exposes the same frozen `objectives` and `merit_summary` as the list projection. Departed members and outsiders receive `403 FORBIDDEN`; unknown ids return `404`.
+`GET /api/v1/missions/contracts/{contract_id}` is readable by adjudicators and by active roster members. Reviewers receive the full projection; members receive a minimized view whose `pending_credits` are filtered to their own `recipient_id` and keep `media_uri` so the member can open the evidence read-grant flow (`REQ-MCF-016`) — credits staged under other recipients still surface no `media_uri` and are scoped out entirely. A staged credit whose media was retracted carries `removed: true` in member and reviewer projections, alongside the preserved `media_uri`. The projection also exposes `rejected_units` — `{objective_id, unit_id, recipient_id}` entries recorded by the adjudicating approve; reviewers see all of them, members only those staged under their own recipient. The embedded offer exposes the same frozen `objectives` and `merit_summary` as the list projection. Departed members and outsiders receive `403 FORBIDDEN`; unknown ids return `404`.
 
 #### SCN-MCF-DETAIL-MEMBER — Member reads own contract
 
@@ -560,6 +562,93 @@ A local mid-season preview contains deterministic examples of in-progress and co
 
 Given the reviewer selects the local mid-season dataset, when a participating member reads their contracts and standings, then the existing readers show sample ongoing and completed work with matching merit totals; the reviewer's prior contracts remain untouched in the original dataset.
 
+### REQ-MCF-028 — Remove staged evidence media
+
+`DELETE /api/v1/missions/contracts/{contract_id}/evidence/{object_id}` retracts the stored media object referenced by a staged pending credit while the contract is `IN_PROGRESS`. The caller must satisfy `REQ-MCF-007` authority — an active roster member or `admin`/`moderator` (`403 FORBIDDEN` otherwise). The `object_id` is the last segment of the `media_uri` (`evidence/{contract_id}/{object_id}`); references that are unknown, foreign, traversal-shaped, or already removed resolve `422` `EVIDENCE_MEDIA_INVALID`, and a contract that is not `IN_PROGRESS` resolves `422` `CONTRACT_NOT_IN_PROGRESS` — including a removal raced by a concurrent submit, which is re-read once after the fenced save fails.
+
+On success the response is `204`: **every** pending credit carrying that media reference is marked `removed` (`confirm` does not dedupe media references, so a shared object must not leave an un-removed twin still satisfying the evidence bar), the contract is persisted, and the stored object is deleted. `media_uri` is preserved for audit and the credit itself stays staged for adjudication; the flag also materializes onto the ledger item on approval. Flag+persist commits before the blob delete — a delete failure is reported and still resolves `204` because the persisted flag already blocks every read path (`REQ-MCF-016`) and the evidence bar (`REQ-MCF-019`). Retraction is durable and fenced:
+
+- Every retracted `media_uri` is additionally recorded in the contract's persisted retraction set, which survives adjudication and is never removed by replacement — the old object can never become readable or eligible again.
+- Flag-only removal persists through a focused conditional update of the pending-credit attributes and retraction set only. It requires the stored contract to remain `IN_PROGRESS` with the same departed set, dispute set, and revision the caller loaded, and it is not subject to the season adjudication fence — retraction changes no merit or standing, so it remains available on in-progress contracts after season finalization.
+- Removing an uploaded object that no *live* pending credit references first writes a durable per-object retraction marker, then re-reads the contract consistently: if any live credit now references the object the marker is withdrawn and the blob is kept; if every referencing credit is already retracted the marker is likewise withdrawn and the blob is deleted — the retry path that cleans up after a failed best-effort delete; otherwise the blob is deleted with the marker left in place. Every credit-staging write (confirmation and replacement) carries a transactional check that no retraction marker exists for media referenced by a *live* pending credit, so a confirmation racing unstaged deletion conflicts atomically instead of staging deleted evidence. A `removed` credit's URI is already retracted and can never be re-attached, so a stranded marker on such a URI never blocks unrelated staging writes.
+- Whole-contract writes that can overwrite pending credits require the stored contract revision to match the loaded snapshot's revision, so a stale write cannot erase committed retraction flags in either ordering.
+
+#### SCN-0080-REMOVE — Authorized caller retracts staged media
+
+Given an `IN_PROGRESS` contract with a pending credit carrying `evidence/contract-1/obj-1`, when a roster member (or `admin`/`moderator`) issues `DELETE`, then every pending credit recording that reference is marked `removed: true` with `media_uri` preserved, the contract is persisted, the stored object is deleted, and the response is `204`.
+
+#### SCN-0080-REMOVE-AUTH — Outsider cannot remove
+
+Given `player-9` outside the roster holding no privileged role, when they DELETE the object's reference, then the response is `403 FORBIDDEN` and nothing changes.
+
+#### SCN-0080-REMOVE-STATE — Removal requires an in-progress contract
+
+Given a contract in `ACCEPTED`, `PENDING_VALIDATION` or a terminal state, when an authorized caller DELETEs a staged media reference, then the response is `422 CONTRACT_NOT_IN_PROGRESS`.
+
+#### SCN-0080-REMOVE-INVALID — Unknown or spent references are rejected
+
+Given no un-removed pending credit carries the referenced media — including unknown, foreign, traversal-shaped, empty, or already-removed references whose blob is already gone — when DELETE is issued, then the response is `422 EVIDENCE_MEDIA_INVALID`; a repeated DELETE of a just-removed object whose blob still exists resolves `204` and deletes it (the cleanup retry).
+
+#### SCN-0080-REMOVE-READBACK — Removed media grants no read
+
+Given a pending credit marked `removed`, when a reviewer requests a `media-url` grant for that reference, then the response is `422 EVIDENCE_MEDIA_INVALID` without consulting object storage; a member sees `403 FORBIDDEN` — the same denial as for any media not on their own live credit.
+
+#### SCN-0080-REMOVE-SUBMIT — Removed media does not clear the review bar
+
+Given an `IN_PROGRESS` contract whose only media-backed staged credit is marked `removed`, when a member submits for review, then the response is `422 EVIDENCE_REQUIRED` and the contract stays `IN_PROGRESS`.
+
+#### SCN-0080-REMOVE-DURABLE — The flag survives persistence and approval
+
+Given a removed staged credit, when the contract is saved and reloaded, then `removed` is restored; when the contract is later approved, the materialized ledger item carries `removed: true` for audit.
+
+#### SCN-0080-REMOVE-HYGIENE — Blob delete failure still removes
+
+Given flag+persist succeeded, when the object delete fails, then the failure is reported and the use case still returns success — the persisted `removed` flag already blocks every read path.
+
+#### SCN-0081-REMOVE-AFTER-FINALIZE — Retraction survives season close
+
+Given a contract still `IN_PROGRESS` after its season finalized, when a roster member retracts staged media that was never submitted, then the removal commits `204`, the flag persists, and no merit or standing changes.
+
+#### SCN-0081-UNSTAGED-RACE — Racing confirm cannot orphan deleted media
+
+Given an uploaded object no credit references and a confirmation attaching that object in flight, when unstaged deletion runs, then exactly one side commits: either the confirmation stages the media and the deletion withdraws, or the deletion commits the marker and deletes the blob and the confirmation conflicts — never a live credit over a deleted object.
+
+#### SCN-0081-S3-NONCURRENT — Deleted uploads expire noncurrent versions
+
+Given versioning enabled on the evidence bucket, when an object is deleted, then the bucket lifecycle configuration carries a bounded noncurrent-version expiration and the storage test observes version state, not only the delete-marker-hidden current view.
+
+#### SCN-0082-VERDICT-DURABLE — Verdicts cannot reopen retracted media
+
+Given a pending credit flagged `removed` whose URI is recorded only by the flag (a legacy row with no retraction-set entry), when a reviewer rejects the contract or that unit, or a member replaces the retracted media, then the URI is first recorded in the durable retraction set and every later read-grant attempt for it resolves `422 EVIDENCE_MEDIA_INVALID`.
+
+#### SCN-0082-APPROVAL-SCALE — Approval succeeds at partial-fulfillment scale
+
+Given a pending solo contract with 49 staged credits carrying distinct media references, when a reviewer approves, then the contract completes, all staged credits materialize to the ledger, and the active-slot and definition-reservation releases commit atomically — the approval transaction carries no per-object marker checks because it attaches no new evidence.
+
+#### SCN-0082-MARKER-REMOVED — Removed credits do not strand submissions
+
+Given a contract whose removed credits share a URI with a stranded retraction marker while another credit carries independent live media, when the contract is submitted or a removed attachment is replaced, then the write commits and the live evidence continues to satisfy the review bar.
+
+#### SCN-0082-TX-ERRORS — Write failures keep their own signal
+
+Given a credit-bearing write whose transaction is cancelled on both a write condition and a retraction marker, when the error is classified, then the caller observes the write-range failure — write conflict or duplicate confirmation — rather than `EVIDENCE_MEDIA_INVALID`.
+
+### REQ-MCF-029 — Replace retracted evidence media
+
+`POST /api/v1/missions/contracts/{contract_id}/evidence/replace` accepts `{"objective_id", "unit_id", "media_uri"}` and attaches a freshly uploaded, stored media reference to the existing staged credit for that unit whose media was retracted (`removed: true`). The caller must satisfy the `REQ-MCF-007` authority rule and the contract must be `IN_PROGRESS` (`403 FORBIDDEN` / `422 CONTRACT_NOT_IN_PROGRESS` otherwise). The `media_uri` must be a contract-owned object that exists in storage (`422 EVIDENCE_MEDIA_INVALID` for foreign, unknown, missing, traversal, or previously retracted references). On success the pending credit records the new `media_uri` with `removed` cleared and the response is `200` with the credit projection. The operation never creates a second credit, never advances phase progression, and never consumes additional unit limit — the unit was already confirmed. The retracted `media_uri` remains permanently ineligible: it stays recorded as retracted and can never satisfy a read grant or be re-staged. A unit with no retracted staged credit — unknown, live-media, adjudicated, or never confirmed — resolves `422` `EVIDENCE_MEDIA_INVALID`.
+
+#### SCN-0081-REPLACE-ATTACH — Replacement media satisfies the evidence bar
+
+Given an `IN_PROGRESS` contract whose only staged credit carries retracted media, when a roster member uploads a corrected object and calls replace with the same `objective_id`/`unit_id`, then the credit records the new `media_uri`, `removed` clears, the contract still holds exactly one staged credit for the unit, and `submit` succeeds.
+
+#### SCN-0081-REPLACE-OLD-STAYS-RETRACTED — Old reference never revives
+
+Given a credit whose media was replaced, when a reviewer or member requests a read grant for the old `media_uri`, then it resolves `422` `EVIDENCE_MEDIA_INVALID` (reviewer) or `403 FORBIDDEN` (member); confirming the old `media_uri` again resolves `422 EVIDENCE_MEDIA_INVALID`.
+
+#### SCN-0081-REPLACE-LIVE-REJECTED — Live media cannot be replaced
+
+Given a staged credit with live (non-retracted) media, when replace is called for that unit, then the response is `422 EVIDENCE_MEDIA_INVALID` and the credit is unchanged.
+
 ## Related Capability
 
 - `seasonal-category-competition` owns the seasonal ledger and standings.
@@ -575,6 +664,8 @@ Given the reviewer selects the local mid-season dataset, when a participating me
 - A `FREEZING` or `FINALIZED` season rejects new credits except for eligible work started in time.
 - Individual standing shows the derived ledger total.
 - A team credits the team track, not each member's individual standing.
+- An authorized caller may retract a staged evidence object while the contract is `IN_PROGRESS`; every pending credit carrying the reference is marked `removed`, which persists through save and approval, withdraws the media from the review bar and all read grants, and keeps `media_uri` for audit.
+- A roster member or adjudicator may attach fresh stored media to a retracted staged credit via the replace endpoint — the same credit is updated in place with no second credit, no progress advance, and the old reference stays permanently retracted; stale whole-contract writes conflict on the contract revision instead of resurrecting removed media.
 
 ## HTTP Boundary
 
@@ -582,7 +673,9 @@ Given the reviewer selects the local mid-season dataset, when a participating me
 - `POST /api/v1/missions/contracts/{contract_id}/evidence`
 - Request body: `objective_id`, `unit_id`, `season_id`, required `media_uri`.
 - `POST /api/v1/missions/contracts/{contract_id}/evidence/upload-url` — `201 {upload_url, media_uri}`; `400` disallowed type/oversize; `403` outsider; `422` not-in-progress.
-- `POST /api/v1/missions/contracts/{contract_id}/evidence/media-url` — `200 {download_url}` for a reviewer on any contract media or for an active roster member reading media staged under their own player `recipient_id`; `403` for media not staged to the caller (including all team-staged media) or non-member non-reviewer callers; `422` `EVIDENCE_MEDIA_INVALID`.
+- `POST /api/v1/missions/contracts/{contract_id}/evidence/media-url` — `200 {download_url}` for a reviewer on any contract media or for an active roster member reading media staged under their own player `recipient_id`; `403` for media not staged to the caller (including all team-staged media and any `removed` reference) or non-member non-reviewer callers; `422` `EVIDENCE_MEDIA_INVALID` for unknown, foreign, or — reviewers only — removed references.
+- `DELETE /api/v1/missions/contracts/{contract_id}/evidence/{object_id}` — `204` on retraction of the staged media reference (roster member or `admin`/`moderator`), including the cleanup retry for already-retracted media whose blob still exists; `403` outsider; `422` `EVIDENCE_MEDIA_INVALID` (unknown/foreign/already-removed object whose blob is gone), `CONTRACT_NOT_IN_PROGRESS`, `CONTRACT_NOT_FOUND`.
+- `POST /api/v1/missions/contracts/{contract_id}/evidence/replace` — `200` with the updated credit when a roster member or `admin`/`moderator` attaches fresh stored media to a retracted staged credit (`REQ-MCF-029`); `403` outsider; `422` `EVIDENCE_MEDIA_INVALID` (unknown/live/already-retracted target or invalid media), `CONTRACT_NOT_IN_PROGRESS`, `CONTRACT_NOT_FOUND`.
 - `POST /api/v1/missions/contracts/{contract_id}/start` — roster member transitions `ACCEPTED` to `IN_PROGRESS`.
 - `POST /api/v1/missions/contracts/{contract_id}/submit` — roster member transitions `IN_PROGRESS` to `PENDING_VALIDATION` when at least one staged credit is media-backed; otherwise `422` `EVIDENCE_REQUIRED`; the active slot is released.
 - `POST /api/v1/missions/contracts/{contract_id}/approve` — `admin`/`moderator` transitions `PENDING_VALIDATION` to `COMPLETED`; one atomic write materializes the staged credits plus the frozen `completion_reward` credit (`objective_id` `COMPLETION`) when non-zero and fully confirmed; `200` returns the written credits.
@@ -609,6 +702,8 @@ Given the reviewer selects the local mid-season dataset, when a participating me
 - `internal/missions/domain/mission_contract_projection.go`
 - `internal/missions/domain/mission_contract_lifecycle.go`
 - `internal/missions/domain/mission_contract_confirm.go`
+- `internal/missions/domain/mission_contract_evidence.go`
+- `internal/missions/domain/mission_contract_completion.go`
 - `internal/missions/domain/season.go`
 - `internal/missions/domain/objective.go`
 - `internal/missions/application/confirm_objective.go`
@@ -626,10 +721,14 @@ Given the reviewer selects the local mid-season dataset, when a participating me
 - `internal/missions/interface/http/contract_detail.go`
 - `internal/missions/interface/http/evidence_upload.go`
 - `internal/missions/interface/http/evidence_read.go`
+- `internal/missions/interface/http/evidence_remove.go`
 - `internal/missions/domain/media_uri.go`
 - `internal/missions/application/evidence_media_ports.go`
 - `internal/missions/application/request_evidence_upload.go`
 - `internal/missions/application/request_evidence_read.go`
+- `internal/missions/application/remove_evidence.go`
+- `internal/missions/application/remove_evidence_unstaged.go`
+- `internal/missions/application/evidence_replace.go`
 - `internal/missions/infrastructure/merit_ledger_repository.go`
 - `internal/missions/infrastructure/dynamodb/*.go`
 - `internal/missions/infrastructure/session/*.go`
@@ -656,6 +755,7 @@ Given the reviewer selects the local mid-season dataset, when a participating me
 
 ## Implementation Notes
 
+- Evidence retraction is fenced end to end: the contract carries a `Revision` incremented by every whole-contract write (conditional `Put` maps stale snapshots to `ErrContractWriteConflict`, and handlers reload once and re-evaluate), a durable `RetractedEvidence` URI set that survives adjudication, per-object `EVIDENCE_OBJECT` tombstones checked transactionally by every credit-staging write, and a focused `SaveEvidenceRemoval` update for flag-only removals that stays available after season finalization.
 - `MissionContract.Confirm` owns the confirmation policy against the frozen `ContractTerms` and stages the computed `MeritCredit` in the contract's `pendingCredits` map; `ConfirmWithMedia` attaches a validated `MediaURI` on the staged credit.
 - Evidence media uses presigned S3 URLs: `EvidenceUploadPresigner` issues contract-prefixed PUT grants (key + content-type bound, ~5min); `EvidenceObjectReader` performs `HeadObject` existence checks and issues GET grants (~15min) — reviewer-scoped for any contract media, member-scoped only to media on pending credits under the caller's own player `recipient_id` (`MissionContract.CanReadOwnEvidence`, solo-only). The `media_uri` attribute on the `MeritCredit` item is optional and additive — no migration.
 - `ConfirmObjectiveHandler` persists the contract with its staged credits via `ContractWriter.Save`; `ApproveContractHandler` commits the adjudicated contract plus every materialized credit via `ContractCreditsWriter.SaveApproved`, and the DynamoDB adapter runs one `TransactWriteItems` whose conditional credit puts map `TransactionCanceledException/ConditionalCheckFailed` to `ErrDuplicateConfirmation`.

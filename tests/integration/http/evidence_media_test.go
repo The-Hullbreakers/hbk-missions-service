@@ -31,6 +31,12 @@ func (f *evidenceBlobFake) PresignRead(uri domain.MediaURI) (application.ReadGra
 	return application.ReadGrant{URL: "https://signed.example/read?key=" + string(uri)}, nil
 }
 
+// Delete drops the object from the fake backend, mirroring a real blob delete.
+func (f *evidenceBlobFake) Delete(uri domain.MediaURI) error {
+	delete(f.exists, string(uri))
+	return nil
+}
+
 // roleSessionFake is a session double whose roles are configurable.
 type roleSessionFake struct {
 	playerID string
