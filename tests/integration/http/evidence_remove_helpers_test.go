@@ -12,12 +12,28 @@ import (
 	missionhttp "github.com/hbk/hbk-missions-service/internal/missions/interface/http"
 )
 
+// retractionMarkerFake is an EvidenceRetractionMarker double for boundary tests.
+type retractionMarkerFake struct {
+	marked    []domain.MediaURI
+	withdrawn []domain.MediaURI
+}
+
+func (m *retractionMarkerFake) MarkRetracted(uri domain.MediaURI) error {
+	m.marked = append(m.marked, uri)
+	return nil
+}
+
+func (m *retractionMarkerFake) WithdrawRetracted(uri domain.MediaURI) error {
+	m.withdrawn = append(m.withdrawn, uri)
+	return nil
+}
+
 // newRemovalTestServer wires the evidence read and removal routes the way
 // the composition does.
 func newRemovalTestServer(session roleSessionFake, contract *domain.MissionContract,
 	blobs *evidenceBlobFake, writer *stagedContractWriter) *httptest.Server {
 	read := application.NewRequestEvidenceReadHandler(fixedContractStore{contract: contract}, blobs)
-	remove := application.NewRemoveEvidenceHandler(fixedContractStore{contract: contract}, writer, blobs)
+	remove := application.NewRemoveEvidenceHandler(fixedContractStore{contract: contract}, writer, &retractionMarkerFake{}, blobs)
 	auth := missionhttp.NewAuthMiddleware(session)
 
 	mux := http.NewServeMux()

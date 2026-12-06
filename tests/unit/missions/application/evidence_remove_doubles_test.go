@@ -30,6 +30,42 @@ func (w *journalWriter) Save(c *domain.MissionContract) error {
 	return nil
 }
 
+// SaveEvidenceRemoval is the focused flag-only write the removal use case
+// must prefer over the whole-contract Save.
+func (w *journalWriter) SaveEvidenceRemoval(c *domain.MissionContract) error {
+	w.journal.record("save-removal")
+	if w.err != nil {
+		return w.err
+	}
+	w.saved = c
+	return nil
+}
+
+// journalMarker is an EvidenceRetractionMarker double that journals each
+// mark/withdraw so tests can prove the unstaged-delete protocol order.
+type journalMarker struct {
+	journal     *removalJournal
+	marked      []domain.MediaURI
+	withdrawn   []domain.MediaURI
+	err         error
+	withdrawErr error
+}
+
+func (m *journalMarker) MarkRetracted(uri domain.MediaURI) error {
+	m.journal.record("mark")
+	m.marked = append(m.marked, uri)
+	return m.err
+}
+
+func (m *journalMarker) WithdrawRetracted(uri domain.MediaURI) error {
+	m.journal.record("withdraw")
+	m.withdrawn = append(m.withdrawn, uri)
+	if m.withdrawErr != nil {
+		return m.withdrawErr
+	}
+	return m.err
+}
+
 // journalRemover is an EvidenceObjectStore double that journals each
 // Delete and can be armed to fail; stored simulates an uploaded blob that
 // no pending credit references.

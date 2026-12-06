@@ -8,18 +8,20 @@ import (
 
 // RemoveEvidenceHandler orchestrates the evidence-removal use case: an
 // authorized caller retracts stored media while the contract is still in
-// progress — staged media is flagged removed on its pending credits, and an
-// uploaded object no credit references is deleted outright.
+// progress — staged media is flagged removed on its pending credits through
+// a focused write that survives season finalization, and an uploaded object
+// no credit references is tombstoned then deleted outright.
 type RemoveEvidenceHandler struct {
 	contracts ContractReader
-	writer    ContractWriter
+	removals  EvidenceRemovalWriter
+	markers   EvidenceRetractionMarker
 	objects   EvidenceObjectStore
 	report    func(error)
 }
 
 // NewRemoveEvidenceHandler creates a handler with the required ports.
-func NewRemoveEvidenceHandler(contracts ContractReader, writer ContractWriter, objects EvidenceObjectStore) *RemoveEvidenceHandler {
-	return &RemoveEvidenceHandler{contracts: contracts, writer: writer, objects: objects}
+func NewRemoveEvidenceHandler(contracts ContractReader, removals EvidenceRemovalWriter, markers EvidenceRetractionMarker, objects EvidenceObjectStore) *RemoveEvidenceHandler {
+	return &RemoveEvidenceHandler{contracts: contracts, removals: removals, markers: markers, objects: objects}
 }
 
 // WithDeleteFailureReporter registers a callback invoked when the
@@ -32,12 +34,11 @@ func (h *RemoveEvidenceHandler) WithDeleteFailureReporter(report func(error)) *R
 
 // Handle authorizes the caller as a roster member or privileged role,
 // validates the object id as a contract-owned media reference, and retracts
-// the stored object. Media recorded on pending credits is flagged Removed
-// and persisted first — every read path and the submit evidence bar honor
-// the flag — then the blob delete runs best-effort because the committed
-// flag already blocks reads even when the delete fails. An object no
-// pending credit references (an upload never confirmed) has no flag to
-// commit, so the delete is the whole operation and its failure propagates.
+// the stored object. Media recorded on pending credits is flagged Removed,
+// recorded in the durable retraction set, and persisted through the focused
+// removal write before the blob delete runs best-effort. An object no
+// pending credit references is tombstoned first so a racing confirmation
+// conflicts atomically, then deleted.
 func (h *RemoveEvidenceHandler) Handle(identity domain.CallerIdentity, contractID, objectID string) error {
 	contract, err := h.contracts.Get(contractID)
 	if err != nil {
@@ -61,13 +62,40 @@ func (h *RemoveEvidenceHandler) Handle(identity domain.CallerIdentity, contractI
 		if !errors.Is(err, domain.ErrEvidenceMediaInvalid) {
 			return err
 		}
-		return h.deleteUnstaged(uri)
+		return h.deleteUnstaged(contractID, uri)
 	}
 
-	if err := h.writer.Save(contract); err != nil {
+	if err := h.removals.SaveEvidenceRemoval(contract); err != nil {
+		if errors.Is(err, domain.ErrContractWriteConflict) {
+			return h.retryStaged(identity, contractID, uri)
+		}
 		return recheckInProgress(h.contracts, contractID, err)
 	}
 
+	h.deleteBestEffort(uri)
+	return nil
+}
+
+// retryStaged reloads the contract once after a fenced-write conflict and
+// re-applies the removal against current state — re-checking authority so a
+// committed departure still denies the write.
+func (h *RemoveEvidenceHandler) retryStaged(identity domain.CallerIdentity, contractID string, uri domain.MediaURI) error {
+	fresh, err := reloadContract(h.contracts, contractID)
+	if err != nil {
+		return err
+	}
+	if !canAdjudicate(identity, fresh) {
+		return domain.ErrCallerNotAuthorized
+	}
+	if err := fresh.RemoveEvidence(uri); err != nil {
+		if errors.Is(err, domain.ErrEvidenceMediaInvalid) {
+			return h.deleteUnstaged(contractID, uri)
+		}
+		return err
+	}
+	if err := h.removals.SaveEvidenceRemoval(fresh); err != nil {
+		return err
+	}
 	h.deleteBestEffort(uri)
 	return nil
 }
@@ -79,19 +107,4 @@ func (h *RemoveEvidenceHandler) deleteBestEffort(uri domain.MediaURI) {
 	if err := h.objects.Delete(uri); err != nil && h.report != nil {
 		h.report(err)
 	}
-}
-
-// deleteUnstaged retracts an uploaded object no pending credit references.
-// With nothing to flag, the delete is the entire effect — a missing object
-// resolves ErrEvidenceMediaInvalid and a failed delete propagates so the
-// caller can retry.
-func (h *RemoveEvidenceHandler) deleteUnstaged(uri domain.MediaURI) error {
-	exists, err := h.objects.Exists(uri)
-	if err != nil {
-		return err
-	}
-	if !exists {
-		return domain.ErrEvidenceMediaInvalid
-	}
-	return h.objects.Delete(uri)
 }

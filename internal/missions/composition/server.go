@@ -41,8 +41,9 @@ func NewServer(cfg Config) (http.Handler, error) {
 	confirmApp := application.NewConfirmObjectiveHandlerWithEvidence(contractStore, contractStore, seasonStore, cfg.Evidence)
 	uploadApp := application.NewRequestEvidenceUploadHandler(contractStore, cfg.Evidence, maxBytes)
 	readApp := application.NewRequestEvidenceReadHandler(contractStore, cfg.Evidence)
-	removeApp := application.NewRemoveEvidenceHandler(contractStore, contractStore, cfg.Evidence).
+	removeApp := application.NewRemoveEvidenceHandler(contractStore, contractStore, contractStore, cfg.Evidence).
 		WithDeleteFailureReporter(evidenceDeleteFailure)
+	replaceApp := application.NewReplaceEvidenceHandler(contractStore, contractStore, cfg.Evidence)
 	publishApp := application.NewPublishMissionHandler(offerStore, definitionStore, seasonStore)
 	var membershipReader application.TeamMembershipReader = membership.DenyAllReader{}
 	if cfg.PartyManagerURL != "" {
@@ -105,6 +106,7 @@ func NewServer(cfg Config) (http.Handler, error) {
 	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence/upload-url", auth.Authenticate(missionhttp.RequestEvidenceUploadHandler(uploadApp)))
 	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence/media-url", auth.Authenticate(missionhttp.RequestEvidenceReadHandler(readApp)))
 	mux.Handle("DELETE /api/v1/missions/contracts/{contract_id}/evidence/{object_id}", auth.Authenticate(missionhttp.RemoveEvidenceHandler(removeApp)))
+	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence/replace", auth.Authenticate(missionhttp.ReplaceEvidenceHandler(replaceApp)))
 	mux.Handle("POST /api/v1/missions/definitions", auth.Authenticate(adminOrModerator(missionhttp.CreateMissionDefinitionHandler(createDefinitionApp))))
 	mux.Handle("POST /api/v1/missions/definitions/{definition_code}/publish", auth.Authenticate(adminOrModerator(missionhttp.PublishMissionDefinitionHandler(publishDefinitionApp))))
 	mux.Handle("GET /api/v1/missions/definitions", auth.Authenticate(adminOrModerator(missionhttp.ListDefinitionsHandler(listDefinitionsApp))))

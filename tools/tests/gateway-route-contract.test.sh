@@ -85,10 +85,22 @@ duplicate_template_routes() {
   template_api_route_lines | sort | uniq -d | sed 's/^/duplicate Gateway template route: /'
 }
 
+# TEST-INF-MCF-018-001: the expire-evidence lifecycle rule must bound
+# noncurrent versions left behind by deletes on the versioned bucket.
+lifecycle_versioning_violations() {
+  local rule
+  rule=$(sed -n '/Id: expire-evidence/,+8p' "$TEMPLATE")
+  grep -Fq 'NoncurrentVersionExpiration' <<< "$rule" ||
+    echo 'expire-evidence lifecycle missing NoncurrentVersionExpiration'
+  grep -Fq 'NoncurrentDays:' <<< "$rule" ||
+    echo 'expire-evidence lifecycle missing bounded NoncurrentDays'
+}
+
 collect_gateway_route_violations() {
   invalid_route_blocks
   route_inventory_drift
   duplicate_template_routes
+  lifecycle_versioning_violations
 }
 
 # Arrange

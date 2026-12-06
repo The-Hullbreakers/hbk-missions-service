@@ -33,6 +33,7 @@ func contractItem(contract *domain.MissionContract) map[string]types.AttributeVa
 		"Confirmed":         stringSliceToAttribute(contract.Confirmations()),
 		"SeasonID":          &types.AttributeValueMemberS{Value: contract.SeasonID},
 		"Terms":             objectivesToAttribute(contract.Terms.Objectives()),
+		"Revision":          &types.AttributeValueMemberN{Value: fmt.Sprintf("%d", contract.Revision()+1)},
 	}
 	putEnglishContent(item, contract.Offer.ContentEn)
 	if phases := contract.Terms.Phases(); len(phases) > 1 {
@@ -44,6 +45,9 @@ func contractItem(contract *domain.MissionContract) map[string]types.AttributeVa
 	}
 	if pending := contract.PendingCredits(); len(pending) > 0 {
 		item["PendingCredits"] = pendingCreditsToAttribute(pending)
+	}
+	if retracted := contract.RetractedEvidence(); len(retracted) > 0 {
+		item["RetractedEvidence"] = stringSliceToAttribute(retracted)
 	}
 	if rejected := contract.RejectedUnits(); len(rejected) > 0 {
 		item["RejectedUnits"] = stringSliceToAttribute(rejected)

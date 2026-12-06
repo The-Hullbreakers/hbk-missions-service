@@ -12,10 +12,14 @@ import (
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
 )
 
-// saveCreditBearing checks the season lock in the same transaction as the
-// contract write. A read followed by a separate put would admit a raced lock.
-func (s *ContractStore) saveCreditBearing(ctx context.Context, seasonID string, writes []types.TransactWriteItem) error {
-	items := append([]types.TransactWriteItem{seasonUnlockedCheck(s.tableName, seasonID)}, writes...)
+// saveCreditBearing checks the season lock and the per-object retraction
+// markers in the same transaction as the contract write. A read followed by
+// a separate put would admit a raced lock or a raced unstaged deletion.
+// Marker checks are appended after the writes so the contract put keeps its
+// established cancellation index for callers' conflict mapping.
+func (s *ContractStore) saveCreditBearing(ctx context.Context, contract *domain.MissionContract, writes []types.TransactWriteItem) error {
+	items := append([]types.TransactWriteItem{seasonUnlockedCheck(s.tableName, contract.SeasonID)}, writes...)
+	items = append(items, retractionMarkerChecks(s.tableName, contract.PendingCredits())...)
 	_, err := s.client.Client().TransactWriteItems(ctx, &dynamodb.TransactWriteItemsInput{
 		TransactItems: items,
 	})
@@ -23,7 +27,10 @@ func (s *ContractStore) saveCreditBearing(ctx context.Context, seasonID string, 
 		return nil
 	}
 	if seasonLockCheckFailed(err) {
-		return adjudicationFenceError(ctx, s.client, s.tableName, seasonID, true)
+		return adjudicationFenceError(ctx, s.client, s.tableName, contract.SeasonID, true)
+	}
+	if retractionMarkerCheckFailed(err, 1+len(writes), len(items)) {
+		return domain.ErrEvidenceMediaInvalid
 	}
 	return fmt.Errorf("failed to save credit-bearing contract: %w", err)
 }

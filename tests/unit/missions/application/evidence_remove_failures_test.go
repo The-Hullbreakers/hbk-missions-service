@@ -18,7 +18,7 @@ func TestRemoveEvidenceHandler_RejectsTraversalObject(t *testing.T) {
 	journal := &removalJournal{}
 	handler := application.NewRemoveEvidenceHandler(
 		fixedContractStore{contract: contract},
-		&journalWriter{journal: journal}, &journalRemover{journal: journal})
+		&journalWriter{journal: journal}, &journalMarker{journal: journal}, &journalRemover{journal: journal})
 
 	// Act
 	err := handler.Handle(testIdentity(t, "player-1", nil), "contract-1", "../escape")
@@ -40,7 +40,7 @@ func TestRemoveEvidenceHandler_DeleteFailureStillSucceeds(t *testing.T) {
 	reported := []error{}
 	handler := application.NewRemoveEvidenceHandler(
 		fixedContractStore{contract: contract},
-		&journalWriter{journal: journal}, remover).
+		&journalWriter{journal: journal}, &journalMarker{journal: journal}, remover).
 		WithDeleteFailureReporter(func(err error) { reported = append(reported, err) })
 
 	// Act
@@ -49,7 +49,7 @@ func TestRemoveEvidenceHandler_DeleteFailureStillSucceeds(t *testing.T) {
 	// Assert
 	require.NoError(t, err)
 	require.Equal(t, []error{broken}, reported)
-	require.Equal(t, []string{"save", "delete"}, journal.events)
+	require.Equal(t, []string{"save-removal", "delete"}, journal.events)
 }
 
 // TEST-0080-APP-010: a removal raced against a concurrent submit hits the
@@ -64,14 +64,14 @@ func TestRemoveEvidenceHandler_RacedRemoveReturnsNotInProgress(t *testing.T) {
 	flip := &flippingStore{contracts: []*domain.MissionContract{
 		stagedMediaContract(t), pendingValidationContract(t),
 	}}
-	handler := application.NewRemoveEvidenceHandler(flip, writer, &journalRemover{journal: journal})
+	handler := application.NewRemoveEvidenceHandler(flip, writer, &journalMarker{journal: journal}, &journalRemover{journal: journal})
 
 	// Act
 	err := handler.Handle(testIdentity(t, "player-1", nil), "contract-1", "abc-123")
 
 	// Assert
 	require.ErrorIs(t, err, domain.ErrContractNotInProgress)
-	require.Equal(t, []string{"save"}, journal.events,
+	require.Equal(t, []string{"save-removal"}, journal.events,
 		"the blob delete must not run after a failed save")
 }
 
@@ -103,7 +103,7 @@ func TestRemoveEvidenceHandler_RacedRemoveReadsConsistent(t *testing.T) {
 		weak:   stagedMediaContract(t),
 		strong: pendingValidationContract(t),
 	}
-	handler := application.NewRemoveEvidenceHandler(store, writer, &journalRemover{journal: journal})
+	handler := application.NewRemoveEvidenceHandler(store, writer, &journalMarker{journal: journal}, &journalRemover{journal: journal})
 
 	// Act
 	err := handler.Handle(testIdentity(t, "player-1", nil), "contract-1", "abc-123")
@@ -111,5 +111,5 @@ func TestRemoveEvidenceHandler_RacedRemoveReadsConsistent(t *testing.T) {
 	// Assert
 	require.ErrorIs(t, err, domain.ErrContractNotInProgress)
 	require.Equal(t, 1, store.consistentReadCalls)
-	require.Equal(t, []string{"save"}, journal.events)
+	require.Equal(t, []string{"save-removal"}, journal.events)
 }

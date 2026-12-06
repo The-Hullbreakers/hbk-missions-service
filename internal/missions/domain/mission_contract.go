@@ -23,6 +23,8 @@ type MissionContract struct {
 	invitedAt      time.Time
 	currentPhase   int
 	disputes       map[string]Dispute
+	retracted      map[string]bool
+	revision       uint64
 }
 
 // CurrentPhase returns the index of the phase whose objectives are eligible.
@@ -79,6 +81,7 @@ func NewMissionContractFromState(contractID string, offer MissionOffer, roster [
 		confirmedUnits: confirmedUnits,
 		rejectedUnits:  map[string]bool{},
 		pendingCredits: pendingCredits,
+		retracted:      map[string]bool{},
 	}
 }
 

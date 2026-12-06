@@ -35,6 +35,8 @@ func mapToContract(item map[string]types.AttributeValue) (*domain.MissionContrac
 	contract.RestoreInvitationState(invitationsFromItem(item), getTime(item, "InvitedAt"))
 	contract.RestoreCurrentPhase(getInt(item, "CurrentPhase"))
 	contract.RestoreDisputes(disputesFromItem(item, "Disputes"))
+	contract.RestoreRevision(uint64(getInt(item, "Revision")))
+	contract.RestoreRetractedEvidence(getStringSlice(item, "RetractedEvidence"))
 	if phases := phasesFromItem(item, "Phases"); len(phases) > 0 {
 		if terms, err := domain.NewContractTermsPhased(phases); err == nil {
 			contract.Terms = terms

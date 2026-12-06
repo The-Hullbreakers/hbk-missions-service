@@ -26,7 +26,7 @@ func (s *ContractStore) SaveApproved(contract *domain.MissionContract, credits [
 	values := map[string]types.AttributeValue{
 		":pending_validation": &types.AttributeValueMemberS{Value: string(domain.ContractPendingValidation)},
 	}
-	condition := "attribute_exists(PK) AND #state = :pending_validation AND " + departedSetMatch(contract.Departures(), names, values) + " AND " + disputeSetMatch(contract.Disputes(), names, values)
+	condition := "attribute_exists(PK) AND #state = :pending_validation AND " + departedSetMatch(contract.Departures(), names, values) + " AND " + disputeSetMatch(contract.Disputes(), names, values) + " AND " + revisionMatch(contract.Revision(), names, values)
 	items := []types.TransactWriteItem{
 		{Put: &types.Put{
 			TableName:                 aws.String(s.tableName),
@@ -50,14 +50,18 @@ func (s *ContractStore) SaveApproved(contract *domain.MissionContract, credits [
 	// Even a verdict that materializes zero new credits can complete the
 	// contract, and completed-contract count is a standing tie-break input.
 	// Approval therefore always carries the season adjudication fence.
-	err := s.saveCreditBearing(ctx, contract.SeasonID, items)
+	err := s.saveCreditBearing(ctx, contract, items)
 	if conditionalCheckFailedAt(err, 1) {
 		return s.approvalStateConflict(contract)
 	}
 	if dup := duplicateOnConditionalFail(err, creditStart+1, len(items)+1); dup != nil {
 		return dup
 	}
-	return err
+	if err != nil {
+		return err
+	}
+	contract.RestoreRevision(contract.Revision() + 1)
+	return nil
 }
 
 // approvalStateConflict preserves the existing exactly-once signal for a true

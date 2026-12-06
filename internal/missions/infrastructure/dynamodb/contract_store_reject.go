@@ -23,7 +23,7 @@ func (s *ContractStore) SaveRejected(contract *domain.MissionContract) error {
 	values := map[string]types.AttributeValue{
 		":pending_validation": &types.AttributeValueMemberS{Value: string(domain.ContractPendingValidation)},
 	}
-	condition := "attribute_exists(PK) AND #state = :pending_validation AND " + departedSetMatch(contract.Departures(), names, values) + " AND " + disputeSetMatch(contract.Disputes(), names, values)
+	condition := "attribute_exists(PK) AND #state = :pending_validation AND " + departedSetMatch(contract.Departures(), names, values) + " AND " + disputeSetMatch(contract.Disputes(), names, values) + " AND " + revisionMatch(contract.Revision(), names, values)
 	items := []types.TransactWriteItem{{Put: &types.Put{
 		TableName:                 aws.String(s.tableName),
 		Item:                      contractItem(contract),
@@ -44,5 +44,6 @@ func (s *ContractStore) SaveRejected(contract *domain.MissionContract) error {
 		}
 		return fmt.Errorf("failed to save rejection: %w", err)
 	}
+	contract.RestoreRevision(contract.Revision() + 1)
 	return nil
 }

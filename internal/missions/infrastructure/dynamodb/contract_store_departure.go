@@ -58,6 +58,7 @@ func (s *ContractStore) SaveDeparture(contract *domain.MissionContract, departin
 	if _, err := s.client.Client().TransactWriteItems(ctx, &dynamodb.TransactWriteItemsInput{TransactItems: items}); err != nil {
 		return fmt.Errorf("failed to save departure: %w", err)
 	}
+	contract.RestoreRevision(contract.Revision() + 1)
 	return nil
 }
 
@@ -76,6 +77,6 @@ func departureWriteCondition(contract *domain.MissionContract, departingPlayerID
 	values := map[string]types.AttributeValue{
 		":state": &types.AttributeValueMemberS{Value: string(previousState)},
 	}
-	condition := "attribute_exists(PK) AND #state = :state AND " + departedSetMatch(prior, names, values) + " AND " + disputeSetMatch(contract.Disputes(), names, values)
+	condition := "attribute_exists(PK) AND #state = :state AND " + departedSetMatch(prior, names, values) + " AND " + disputeSetMatch(contract.Disputes(), names, values) + " AND " + revisionMatch(contract.Revision(), names, values)
 	return condition, names, values
 }

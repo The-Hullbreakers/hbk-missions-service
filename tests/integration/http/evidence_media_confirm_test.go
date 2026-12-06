@@ -22,6 +22,12 @@ func (w *stagedContractWriter) Save(c *domain.MissionContract) error {
 	return nil
 }
 
+// SaveEvidenceRemoval mirrors Save so the double satisfies the focused
+// removal writer port the removal use case requires.
+func (w *stagedContractWriter) SaveEvidenceRemoval(c *domain.MissionContract) error {
+	return w.Save(c)
+}
+
 func newEvidenceMediaServer(blobs *evidenceBlobFake) (*httptest.Server, *stagedContractWriter) {
 	contract := inProgressContract()
 	season := domain.NewSeason("season-1", domain.SeasonStateActive)

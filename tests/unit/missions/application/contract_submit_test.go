@@ -80,3 +80,30 @@ func TestSubmitContract_RacedSubmitReturnsNotInProgress(t *testing.T) {
 	// Assert
 	require.ErrorIs(t, err, domain.ErrContractNotInProgress)
 }
+
+// TEST-0081-APP-008: a submit whose fenced write conflicts on the contract
+// revision reloads once and re-evaluates the evidence bar against current
+// state — a teammate's committed retraction resolves EVIDENCE_REQUIRED
+// instead of resurrecting the removed flag.
+func TestSubmitContract_ReloadsAndReevaluatesOnWriteConflict(t *testing.T) {
+	// Arrange — stale snapshot still shows live media; the reloaded contract
+	// carries the retraction a teammate committed meanwhile.
+	stale := inProgressContractWithEvidence(t)
+	fresh := inProgressContractWithEvidence(t)
+	uri, err := domain.NewMediaURI("evidence/c-1/u1", "c-1")
+	require.NoError(t, err)
+	require.NoError(t, fresh.RemoveEvidence(uri))
+	store := &sequenceContractStore{contracts: []*domain.MissionContract{stale, fresh}}
+	writer := &flakyWriter{errs: []error{domain.ErrContractWriteConflict}}
+	handler := application.NewSubmitContractHandler(store, writer)
+
+	// Act
+	err = handler.Handle(lifecycleMember(t), "c-1")
+
+	// Assert — the reload re-evaluated the evidence bar: the retracted
+	// contract rejects before a second write is attempted.
+	require.ErrorIs(t, err, domain.ErrContractEvidenceRequired)
+	require.Equal(t, 2, store.gets)
+	require.Equal(t, 1, writer.calls)
+	require.Equal(t, domain.ContractInProgress, fresh.State)
+}

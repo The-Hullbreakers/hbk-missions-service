@@ -52,6 +52,27 @@ func disputeSetMatch(expected []domain.Dispute, names map[string]string, values 
 	return "(" + condition + ")"
 }
 
+// revisionMatch returns the optimistic fence on the contract revision: the
+// stored Revision must equal the revision the candidate was loaded with (a
+// missing attribute is tolerated only for rows written before revisions
+// existed — the first post-deploy write on such a row is the documented
+// residual window). Placeholders are added to names/values in the same step
+// they are referenced.
+func revisionMatch(expected uint64, names map[string]string, values map[string]types.AttributeValue) string {
+	names["#revision"] = "Revision"
+	values[":revision"] = &types.AttributeValueMemberN{Value: fmt.Sprintf("%d", expected)}
+	return "(attribute_not_exists(#revision) OR #revision = :revision)"
+}
+
+// wholeContractCondition composes the shared optimistic fence every
+// whole-aggregate contract write must satisfy: the departed set, the dispute
+// set, and the contract revision the candidate was loaded with.
+func wholeContractCondition(contract *domain.MissionContract, names map[string]string, values map[string]types.AttributeValue) string {
+	return departedSetMatch(contract.Departures(), names, values) + " AND " +
+		disputeSetMatch(contract.Disputes(), names, values) + " AND " +
+		revisionMatch(contract.Revision(), names, values)
+}
+
 // conditionalCheckFailedAt reports whether the transaction cancellation at
 // index is a conditional failure. Indices include every item in the exact
 // transaction order, including prepended condition checks.

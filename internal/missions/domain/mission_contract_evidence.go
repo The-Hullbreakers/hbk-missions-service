@@ -37,14 +37,61 @@ func (c *MissionContract) RemoveEvidence(uri MediaURI) error {
 	if !flagged {
 		return ErrEvidenceMediaInvalid
 	}
+	if c.retracted == nil {
+		c.retracted = map[string]bool{}
+	}
+	c.retracted[string(uri)] = true
 	return nil
 }
 
-// EvidenceRemoved reports whether a pending credit records uri as removed —
-// removed media grants no read and does not satisfy the review bar.
+// ReplaceEvidence attaches a fresh validated media reference to the staged
+// credit of an already-confirmed unit whose media was retracted. The
+// existing credit is updated in place — no second credit is created, phase
+// progression and unit limits are untouched — while the retracted reference
+// stays permanently ineligible through the durable retraction set. Only a
+// pending credit flagged Removed qualifies; live media, unknown units,
+// terminal states, empty references, and already-retracted targets are
+// rejected.
+func (c *MissionContract) ReplaceEvidence(objectiveID, unitID string, media MediaURI) (MeritCredit, error) {
+	if c == nil {
+		return MeritCredit{}, ErrContractNil
+	}
+	if c.State != ContractInProgress {
+		return MeritCredit{}, ErrContractNotInProgress
+	}
+	if media == "" || c.EvidenceRemoved(media) {
+		return MeritCredit{}, ErrEvidenceMediaInvalid
+	}
+	roster := c.Roster()
+	if len(roster) == 0 {
+		return MeritCredit{}, ErrRosterEmpty
+	}
+	confirmationID, err := NewConfirmationID(c.ContractID, objectiveID, unitID, c.recipient(roster))
+	if err != nil {
+		return MeritCredit{}, err
+	}
+	key := confirmationID.String()
+	credit, staged := c.pendingCredits[key]
+	if !staged || !credit.Removed {
+		return MeritCredit{}, ErrEvidenceMediaInvalid
+	}
+	credit.MediaURI = media
+	credit.Removed = false
+	c.pendingCredits[key] = credit
+	return credit, nil
+}
+
+// EvidenceRemoved reports whether a media reference was ever retracted on
+// this contract — the durable retraction set survives adjudication draining
+// pending credits, and a pending credit flagged Removed covers rows written
+// before the set existed. Removed media grants no read, cannot be re-staged,
+// and never satisfies the review bar.
 func (c *MissionContract) EvidenceRemoved(uri MediaURI) bool {
 	if c == nil {
 		return false
+	}
+	if c.retracted[string(uri)] {
+		return true
 	}
 	for _, credit := range c.pendingCredits {
 		if credit.MediaURI == uri && credit.Removed {

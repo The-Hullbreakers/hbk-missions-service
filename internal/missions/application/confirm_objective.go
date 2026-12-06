@@ -1,6 +1,10 @@
 package application
 
-import "github.com/hbk/hbk-missions-service/internal/missions/domain"
+import (
+	"errors"
+
+	"github.com/hbk/hbk-missions-service/internal/missions/domain"
+)
 
 // ContractReader loads a mission contract by identity.
 type ContractReader interface {
@@ -82,9 +86,45 @@ func (h *ConfirmObjectiveHandler) HandleWithMedia(identity domain.CallerIdentity
 	}
 
 	if err := h.writer.Save(contract); err != nil {
+		if errors.Is(err, domain.ErrContractWriteConflict) {
+			return h.retryOnFreshContract(identity, contractID, objectiveID, unitID, uri, seasonID)
+		}
 		return domain.MeritCredit{}, err
 	}
 
+	return credit, nil
+}
+
+// retryOnFreshContract reloads the contract once after a fenced-write
+// conflict and re-runs the full confirmation — authority, media existence,
+// season, and domain transition — against current state, so a stale snapshot
+// can never stage media a concurrent retraction already tombstoned.
+func (h *ConfirmObjectiveHandler) retryOnFreshContract(identity domain.CallerIdentity, contractID, objectiveID, unitID string, uri domain.MediaURI, seasonID string) (domain.MeritCredit, error) {
+	fresh, err := reloadContract(h.contracts, contractID)
+	if err != nil {
+		return domain.MeritCredit{}, err
+	}
+	if !canAdjudicate(identity, fresh) {
+		return domain.MeritCredit{}, domain.ErrCallerNotAuthorized
+	}
+	exists, err := h.evidence.Exists(uri)
+	if err != nil {
+		return domain.MeritCredit{}, err
+	}
+	if !exists {
+		return domain.MeritCredit{}, domain.ErrEvidenceMediaInvalid
+	}
+	season, err := h.seasons.Get(seasonID)
+	if err != nil {
+		return domain.MeritCredit{}, err
+	}
+	credit, err := fresh.ConfirmWithMedia(objectiveID, unitID, uri, season)
+	if err != nil {
+		return domain.MeritCredit{}, err
+	}
+	if err := h.writer.Save(fresh); err != nil {
+		return domain.MeritCredit{}, err
+	}
 	return credit, nil
 }
 

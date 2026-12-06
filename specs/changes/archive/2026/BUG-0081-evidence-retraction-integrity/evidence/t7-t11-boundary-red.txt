@@ -1,0 +1,40 @@
+=== dynamodb ===
+# github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb_test
+# [github.com/hbk/hbk-missions-service/tests/integration/infrastructure/dynamodb_test]
+vet: tests/integration/infrastructure/dynamodb/contract_evidence_tombstone_test.go:45:27: store.MarkRetracted undefined (type *"github.com/hbk/hbk-missions-service/internal/missions/infrastructure/dynamodb".ContractStore has no field or method MarkRetracted)
+=== http ===
+# github.com/hbk/hbk-missions-service/tests/integration/http_test
+# [github.com/hbk/hbk-missions-service/tests/integration/http_test]
+vet: tests/integration/http/evidence_remove_helpers_test.go:36:122: too many arguments in call to application.NewRemoveEvidenceHandler
+	have (fixedContractStore, *stagedContractWriter, *retractionMarkerFake, *evidenceBlobFake)
+	want (application.ContractReader, application.ContractWriter, application.EvidenceObjectStore)
+=== composition ===
+=== s3 ===
+=== composition e2e ===
+SDK 2026/12/06 09:58:13 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/06 09:58:16 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/06 09:58:28 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+SDK 2026/12/06 09:58:32 WARN failed to close HTTP response body, this may affect connection reuse: response did not match expected checksum, 0, 1756396488
+--- FAIL: TestEvidenceReplaceJourney_EndToEnd (13.37s)
+    evidence_replace_e2e_test.go:106: 
+        	Error Trace:	/Users/chiro/Projects/HBK/hbk-missions-service-chg-0080/tests/integration/composition/evidence_replace_e2e_test.go:106
+        	Error:      	Not equal: 
+        	            	expected: 200
+        	            	actual  : 405
+        	Test:       	TestEvidenceReplaceJourney_EndToEnd
+FAIL
+FAIL	github.com/hbk/hbk-missions-service/tests/integration/composition	29.236s
+FAIL
+=== s3 versions ===
+testing: warning: no tests to run
+PASS
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/s3	0.194s [no tests to run]
+=== gateway-route contract (lifecycle check) ===
+expire-evidence lifecycle missing NoncurrentVersionExpiration
+expire-evidence lifecycle missing bounded NoncurrentDays
+CONTRACT FAIL: template does not reconcile all documented missions Gateway routes
+=== s3 version retention ===
+=== RUN   TestEvidenceStore_DeleteLeavesBoundedNoncurrentRetention
+--- PASS: TestEvidenceStore_DeleteLeavesBoundedNoncurrentRetention (0.03s)
+PASS
+ok  	github.com/hbk/hbk-missions-service/tests/integration/infrastructure/s3	0.196s

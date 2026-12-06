@@ -39,6 +39,21 @@ type EvidenceObjectStore interface {
 	Delete(uri domain.MediaURI) error
 }
 
+// EvidenceRemovalWriter persists flag-only evidence retraction: a focused
+// conditional update of the pending-credit attributes that cannot alter
+// merit, standing, or lifecycle state — so it stays available after season
+// finalization.
+type EvidenceRemovalWriter interface {
+	SaveEvidenceRemoval(contract *domain.MissionContract) error
+}
+
+// EvidenceRetractionMarker records per-object retraction tombstones that
+// coordinate unstaged blob deletion with credit staging writes.
+type EvidenceRetractionMarker interface {
+	MarkRetracted(uri domain.MediaURI) error
+	WithdrawRetracted(uri domain.MediaURI) error
+}
+
 // EvidenceBlobStore is the combined storage port the composition injects
 // into the evidence use cases.
 type EvidenceBlobStore interface {
