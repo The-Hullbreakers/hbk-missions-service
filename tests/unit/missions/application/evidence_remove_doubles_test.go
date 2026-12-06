@@ -30,13 +30,19 @@ func (w *journalWriter) Save(c *domain.MissionContract) error {
 	return nil
 }
 
-// journalRemover is an EvidenceObjectRemover double that journals each
-// Delete and can be armed to fail.
+// journalRemover is an EvidenceObjectStore double that journals each
+// Delete and can be armed to fail; stored simulates an uploaded blob that
+// no pending credit references.
 type journalRemover struct {
 	journal *removalJournal
 	deleted domain.MediaURI
 	calls   int
+	stored  bool
 	err     error
+}
+
+func (r *journalRemover) Exists(domain.MediaURI) (bool, error) {
+	return r.stored, nil
 }
 
 func (r *journalRemover) Delete(uri domain.MediaURI) error {

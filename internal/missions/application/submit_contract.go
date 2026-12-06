@@ -31,13 +31,28 @@ func (h *SubmitContractHandler) Handle(identity domain.CallerIdentity, contractI
 	return nil
 }
 
+// consistentContractReader is implemented by readers that can re-read a
+// contract with strong consistency — the post-conflict recheck prefers it
+// so a just-committed transition is never masked by an eventually-consistent
+// read.
+type consistentContractReader interface {
+	GetConsistent(contractID string) (*domain.MissionContract, error)
+}
+
 // recheckInProgress distinguishes a fenced-save conflict caused by the
 // contract leaving IN_PROGRESS (a raced submit or lifecycle write) from an
-// unrelated write failure: the stored state is re-read once and a state
-// mismatch resolves ErrContractNotInProgress instead of the generic error.
-// Shared by the in-progress write paths.
+// unrelated write failure: the stored state is re-read once — strongly when
+// the reader supports it — and a state mismatch resolves
+// ErrContractNotInProgress instead of the generic error. Shared by the
+// in-progress write paths.
 func recheckInProgress(contracts ContractReader, contractID string, writeErr error) error {
-	stored, err := contracts.Get(contractID)
+	var stored *domain.MissionContract
+	var err error
+	if reader, ok := contracts.(consistentContractReader); ok {
+		stored, err = reader.GetConsistent(contractID)
+	} else {
+		stored, err = contracts.Get(contractID)
+	}
 	if err == nil && stored.State != domain.ContractInProgress {
 		return domain.ErrContractNotInProgress
 	}

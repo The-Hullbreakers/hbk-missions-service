@@ -74,3 +74,42 @@ func TestRemoveEvidenceHandler_RacedRemoveReturnsNotInProgress(t *testing.T) {
 	require.Equal(t, []string{"save"}, journal.events,
 		"the blob delete must not run after a failed save")
 }
+
+// consistentFlipStore returns the stale in-progress snapshot on Get but the
+// committed pending-validation state on GetConsistent — proving the
+// post-failure recheck uses the strong read when the store offers it.
+type consistentFlipStore struct {
+	weak, strong        *domain.MissionContract
+	consistentReadCalls int
+}
+
+func (s *consistentFlipStore) Get(string) (*domain.MissionContract, error) {
+	return s.weak, nil
+}
+
+func (s *consistentFlipStore) GetConsistent(string) (*domain.MissionContract, error) {
+	s.consistentReadCalls++
+	return s.strong, nil
+}
+
+// TEST-0080-APP-018: the raced-remove recheck reads strongly — an
+// eventually-consistent Get could still show IN_PROGRESS and mask the
+// committed submit as a generic write failure.
+func TestRemoveEvidenceHandler_RacedRemoveReadsConsistent(t *testing.T) {
+	// Arrange
+	journal := &removalJournal{}
+	writer := &journalWriter{journal: journal, err: errors.New("conditional check failed")}
+	store := &consistentFlipStore{
+		weak:   stagedMediaContract(t),
+		strong: pendingValidationContract(t),
+	}
+	handler := application.NewRemoveEvidenceHandler(store, writer, &journalRemover{journal: journal})
+
+	// Act
+	err := handler.Handle(testIdentity(t, "player-1", nil), "contract-1", "abc-123")
+
+	// Assert
+	require.ErrorIs(t, err, domain.ErrContractNotInProgress)
+	require.Equal(t, 1, store.consistentReadCalls)
+	require.Equal(t, []string{"save"}, journal.events)
+}

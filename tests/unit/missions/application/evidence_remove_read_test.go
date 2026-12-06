@@ -33,6 +33,22 @@ func TestRequestEvidenceReadHandler_RemovedMediaDenied(t *testing.T) {
 	require.Empty(t, store.readURI)
 }
 
+// TEST-0080-APP-016: without a blob store the read grant resolves
+// ErrEvidenceMediaInvalid instead of panicking — the same contract the
+// confirm handler applies to a missing evidence port.
+func TestRequestEvidenceReadHandler_NilStoreRejected(t *testing.T) {
+	// Arrange
+	contract := stagedMediaContract(t)
+	handler := application.NewRequestEvidenceReadHandler(
+		fixedContractStore{contract: contract}, nil)
+
+	// Act
+	_, err := handler.Handle(testIdentity(t, "player-1", nil), "contract-1", "evidence/contract-1/abc-123")
+
+	// Assert
+	require.ErrorIs(t, err, domain.ErrEvidenceMediaInvalid)
+}
+
 // TEST-0080-APP-009: a member probing media staged under a teammate's
 // recipient gets the same denial whether the credit is live or removed —
 // the member path checks ownership first so removal state never leaks

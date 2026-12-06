@@ -45,6 +45,10 @@ func (h *RequestEvidenceUploadHandler) Handle(identity domain.CallerIdentity, co
 		return UploadGrant{}, domain.ErrEvidenceUploadTooLarge
 	}
 
+	if h.presigner == nil {
+		return UploadGrant{}, domain.ErrEvidenceMediaInvalid
+	}
+
 	return h.presigner.PresignUpload(contract.MediaPrefix()+newObjectID(), contentType, h.maxBytes)
 }
 

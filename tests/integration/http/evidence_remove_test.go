@@ -59,9 +59,27 @@ func TestRemoveEvidenceEndpoint_NotInProgress(t *testing.T) {
 	require.Equal(t, "CONTRACT_NOT_IN_PROGRESS", body["code"])
 }
 
-// TEST-0080-HTTP-004: an object no pending credit records resolves 422.
-func TestRemoveEvidenceEndpoint_UnknownObject(t *testing.T) {
+// TEST-0080-HTTP-004: an uploaded object no pending credit references — an
+// upload never confirmed — is still retractable: 204 and the blob is gone,
+// with no credit flagged and nothing persisted.
+func TestRemoveEvidenceEndpoint_UnstagedUploadRemoved(t *testing.T) {
 	blobs := &evidenceBlobFake{exists: map[string]bool{"evidence/contract-1/ghost": true}}
+	writer := &stagedContractWriter{}
+	server := newRemovalTestServer(roleSessionFake{playerID: "player-1"}, stagedMediaContract(t), blobs, writer)
+	defer server.Close()
+
+	resp := deleteEvidence(t, server, "contract-1", "ghost")
+	defer resp.Body.Close()
+
+	require.Equal(t, http.StatusNoContent, resp.StatusCode)
+	require.False(t, blobs.exists["evidence/contract-1/ghost"])
+	require.Nil(t, writer.saved, "no credit changed — nothing persists")
+}
+
+// TEST-0080-HTTP-004b: an object that exists neither on a pending credit
+// nor in storage resolves 422.
+func TestRemoveEvidenceEndpoint_MissingObjectRejected(t *testing.T) {
+	blobs := &evidenceBlobFake{exists: map[string]bool{}}
 	server := newRemovalTestServer(roleSessionFake{playerID: "player-1"}, stagedMediaContract(t), blobs, &stagedContractWriter{})
 	defer server.Close()
 

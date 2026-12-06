@@ -46,6 +46,32 @@ func TestConfirmObjectiveHandler_WithMedia_StoresReference(t *testing.T) {
 	require.Equal(t, "evidence/contract-1/abc-123", string(writer.credit.MediaURI))
 }
 
+// TEST-0080-APP-015: a media reference already flagged removed on a pending
+// credit cannot be re-staged — even while the orphaned blob still exists in
+// storage after a failed best-effort delete.
+func TestConfirmObjectiveHandler_WithMedia_RejectsRemovedMedia(t *testing.T) {
+	// Arrange — the staged credit's media was retracted; the blob fake still
+	// reports the object as stored (the orphaned-delete case).
+	contract := stagedMediaContract(t)
+	season := domain.NewSeason("season-1", domain.SeasonStateActive)
+	removed, err := domain.NewMediaURI("evidence/contract-1/abc-123", "contract-1")
+	require.NoError(t, err)
+	require.NoError(t, contract.RemoveEvidence(removed))
+	writer := &atomicWriter{}
+	store := &fakeEvidenceStore{exists: map[string]bool{"evidence/contract-1/abc-123": true}}
+	handler := application.NewConfirmObjectiveHandlerWithEvidence(
+		fixedContractStore{contract: contract}, writer,
+		fixedSeasonStore{season: season}, store)
+
+	// Act
+	_, err = handler.HandleWithMedia(testIdentity(t, "player-1", nil),
+		"contract-1", "objective-1", "unit-2", "evidence/contract-1/abc-123", "season-1")
+
+	// Assert
+	require.ErrorIs(t, err, domain.ErrEvidenceMediaInvalid)
+	require.Equal(t, 0, writer.calls)
+}
+
 func TestConfirmObjectiveHandler_WithMedia_PhantomRejected(t *testing.T) {
 	contract := newInProgressContract()
 	season := domain.NewSeason("season-1", domain.SeasonStateActive)

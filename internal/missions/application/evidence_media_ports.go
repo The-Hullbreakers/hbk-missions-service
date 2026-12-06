@@ -31,6 +31,14 @@ type EvidenceObjectRemover interface {
 	Delete(uri domain.MediaURI) error
 }
 
+// EvidenceObjectStore verifies and deletes stored evidence objects — the
+// port the removal use case consumes: staged media is flagged then deleted,
+// while an uploaded object no pending credit references is deleted outright.
+type EvidenceObjectStore interface {
+	Exists(uri domain.MediaURI) (bool, error)
+	Delete(uri domain.MediaURI) error
+}
+
 // EvidenceBlobStore is the combined storage port the composition injects
 // into the evidence use cases.
 type EvidenceBlobStore interface {

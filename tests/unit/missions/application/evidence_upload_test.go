@@ -130,6 +130,22 @@ func TestRequestEvidenceUploadHandler_PropagatesPresignError(t *testing.T) {
 	require.ErrorIs(t, err, broken)
 }
 
+// TEST-0080-APP-017: without a presigner the upload grant resolves
+// ErrEvidenceMediaInvalid instead of panicking — evidence storage is not
+// configured in this deployment.
+func TestRequestEvidenceUploadHandler_NilPresignerRejected(t *testing.T) {
+	// Arrange
+	contract := newInProgressContract()
+	handler := application.NewRequestEvidenceUploadHandler(
+		fixedContractStore{contract: contract}, nil, 50<<20)
+
+	// Act
+	_, err := handler.Handle(testIdentity(t, "player-1", nil), "contract-1", "image/png", 1024)
+
+	// Assert
+	require.ErrorIs(t, err, domain.ErrEvidenceMediaInvalid)
+}
+
 func TestRequestEvidenceUploadHandler_RejectsMediaType(t *testing.T) {
 	contract := newInProgressContract()
 	store := &fakeEvidenceStore{}

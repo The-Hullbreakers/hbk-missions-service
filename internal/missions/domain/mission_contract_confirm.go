@@ -25,6 +25,12 @@ func (c *MissionContract) confirm(objectiveID, unitID string, media MediaURI, se
 	if c.State != ContractInProgress {
 		return MeritCredit{}, ErrContractNotInProgress
 	}
+	// A reference already flagged removed on a pending credit is retracted
+	// media — it must never be re-staged, even while an orphaned blob still
+	// exists in storage (a best-effort delete may have failed).
+	if media != "" && c.EvidenceRemoved(media) {
+		return MeritCredit{}, ErrEvidenceMediaInvalid
+	}
 	if !season.CanAcceptMerits(c) {
 		return MeritCredit{}, ErrSeasonNotActive
 	}

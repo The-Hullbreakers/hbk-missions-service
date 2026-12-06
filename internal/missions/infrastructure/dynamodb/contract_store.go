@@ -27,6 +27,13 @@ func (s *ContractStore) Get(contractID string) (*domain.MissionContract, error) 
 	return s.get(contractID, false)
 }
 
+// GetConsistent loads a contract with a strongly consistent read — used by
+// post-conflict re-checks where an eventually-consistent read could miss a
+// just-committed state transition.
+func (s *ContractStore) GetConsistent(contractID string) (*domain.MissionContract, error) {
+	return s.get(contractID, true)
+}
+
 func (s *ContractStore) get(contractID string, consistent bool) (*domain.MissionContract, error) {
 	ctx := context.Background()
 

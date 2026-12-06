@@ -52,6 +52,10 @@ func (h *RequestEvidenceReadHandler) Handle(identity domain.CallerIdentity, cont
 		return ReadGrant{}, domain.ErrEvidenceMediaInvalid
 	}
 
+	if h.objects == nil {
+		return ReadGrant{}, domain.ErrEvidenceMediaInvalid
+	}
+
 	exists, err := h.objects.Exists(uri)
 	if err != nil {
 		return ReadGrant{}, err

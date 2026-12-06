@@ -175,11 +175,14 @@ membership or `admin`/`moderator`; read grants
 `admin`/`moderator` reviewers.
 
 While the contract is `IN_PROGRESS`, a roster member or adjudicator may
-retract a staged media object with `DELETE .../evidence/{object_id}`
-(`204`): the credit keeps `removed: true` in the contract detail, the
-object no longer resolves read grants and no longer satisfies the
-evidence requirement on `submit`, and the blob delete is best-effort.
-Unknown or already-removed objects return `422 EVIDENCE_MEDIA_INVALID`.
+retract a media object with `DELETE .../evidence/{object_id}` (`204`):
+media recorded on pending credits keeps `removed: true` in the contract
+detail, the object no longer resolves read grants and no longer satisfies
+the evidence requirement on `submit`, and the blob delete is best-effort.
+An uploaded object no pending credit references (an upload never
+confirmed) has no flag to commit — the delete is the whole operation and
+its failure propagates. Objects that exist neither on a pending credit
+nor in storage return `422 EVIDENCE_MEDIA_INVALID`.
 
 Confirmed merit is staged on the contract — it does not pay until review.
 `POST .../submit` moves an `IN_PROGRESS` contract to `PENDING_VALIDATION`

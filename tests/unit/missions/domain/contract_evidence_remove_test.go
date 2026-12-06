@@ -129,3 +129,25 @@ func TestRemoveEvidence_FlagsAllCreditsSharingMedia(t *testing.T) {
 	require.True(t, contract.EvidenceRemoved(uri))
 	require.False(t, contract.CanReadOwnEvidence(contractMember(t, "player-1"), uri))
 }
+
+// TEST-0080-DOM-008: a reference flagged removed can never be re-staged —
+// confirm rejects it even while an orphaned blob still exists in storage.
+// A different, live reference still confirms normally.
+func TestConfirmWithMedia_RejectsRemovedMedia(t *testing.T) {
+	// Arrange
+	contract := readbackContract(t)
+	season := domain.NewSeason("season-1", domain.SeasonStateActive)
+	removed := readbackURI(t, "evidence/contract-1/abc-123", "contract-1")
+	require.NoError(t, contract.RemoveEvidence(removed))
+
+	// Act / Assert — the retracted reference is rejected...
+	_, err := contract.ConfirmWithMedia("objective-1", "unit-2", removed, season)
+	require.ErrorIs(t, err, domain.ErrEvidenceMediaInvalid)
+
+	// ...while fresh media on a new unit still stages.
+	fresh := readbackURI(t, "evidence/contract-1/def-456", "contract-1")
+	credit, err := contract.ConfirmWithMedia("objective-1", "unit-2", fresh, season)
+	require.NoError(t, err)
+	require.Equal(t, fresh, credit.MediaURI)
+	require.False(t, credit.Removed)
+}
