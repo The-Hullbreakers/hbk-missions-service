@@ -98,13 +98,19 @@ func evidenceObjectItem(uri domain.MediaURI) map[string]types.AttributeValue {
 }
 
 // retractionMarkerChecks returns one ConditionCheck per distinct media
-// reference staged on the contract's pending credits: the write conflicts
+// reference carried by a live pending credit: the write conflicts
 // atomically when an unstaged-deletion tombstone already exists for the
-// object, so a confirmation can never commit over a deleted blob.
+// object, so a confirmation can never commit over a deleted blob. Removed
+// credits are skipped — their media is already retracted and can never be
+// re-attached, so a stranded tombstone on such a URI must not block
+// unrelated staging writes.
 func retractionMarkerChecks(tableName string, credits []domain.MeritCredit) []types.TransactWriteItem {
 	seen := map[string]bool{}
 	var checks []types.TransactWriteItem
 	for _, credit := range credits {
+		if credit.Removed {
+			continue
+		}
 		uri := string(credit.MediaURI)
 		if uri == "" || seen[uri] {
 			continue
@@ -117,20 +123,4 @@ func retractionMarkerChecks(tableName string, credits []domain.MeritCredit) []ty
 		}})
 	}
 	return checks
-}
-
-// retractionMarkerCheckFailed reports whether the transaction cancellation
-// falls inside the appended marker-check range — the staged media references
-// an object whose retraction tombstone already committed.
-func retractionMarkerCheckFailed(err error, start, end int) bool {
-	var canceled *types.TransactionCanceledException
-	if !errors.As(err, &canceled) {
-		return false
-	}
-	for i := start; i < end && i < len(canceled.CancellationReasons); i++ {
-		if aws.ToString(canceled.CancellationReasons[i].Code) == "ConditionalCheckFailed" {
-			return true
-		}
-	}
-	return false
 }

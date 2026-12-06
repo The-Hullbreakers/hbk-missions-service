@@ -37,10 +37,7 @@ func (c *MissionContract) RemoveEvidence(uri MediaURI) error {
 	if !flagged {
 		return ErrEvidenceMediaInvalid
 	}
-	if c.retracted == nil {
-		c.retracted = map[string]bool{}
-	}
-	c.retracted[string(uri)] = true
+	c.retract(uri)
 	return nil
 }
 
@@ -75,6 +72,9 @@ func (c *MissionContract) ReplaceEvidence(objectiveID, unitID string, media Medi
 	if !staged || !credit.Removed {
 		return MeritCredit{}, ErrEvidenceMediaInvalid
 	}
+	// The outgoing reference is retracted media; preserve it in the durable
+	// set so a legacy credit whose only record was the flag stays denied.
+	c.retract(credit.MediaURI)
 	credit.MediaURI = media
 	credit.Removed = false
 	c.pendingCredits[key] = credit

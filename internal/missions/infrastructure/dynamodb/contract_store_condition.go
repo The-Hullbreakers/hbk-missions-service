@@ -77,9 +77,21 @@ func wholeContractCondition(contract *domain.MissionContract, names map[string]s
 // index is a conditional failure. Indices include every item in the exact
 // transaction order, including prepended condition checks.
 func conditionalCheckFailedAt(err error, index int) bool {
+	return conditionalCheckFailedInRange(err, index, index+1)
+}
+
+// conditionalCheckFailedInRange reports whether any cancellation reason in
+// [start, end) is a conditional failure — used to separate the season,
+// write, and marker-check regions of a credit-bearing transaction.
+func conditionalCheckFailedInRange(err error, start, end int) bool {
 	var canceled *types.TransactionCanceledException
-	if !errors.As(err, &canceled) || index >= len(canceled.CancellationReasons) {
+	if !errors.As(err, &canceled) {
 		return false
 	}
-	return aws.ToString(canceled.CancellationReasons[index].Code) == "ConditionalCheckFailed"
+	for i := start; i < end && i < len(canceled.CancellationReasons); i++ {
+		if aws.ToString(canceled.CancellationReasons[i].Code) == "ConditionalCheckFailed" {
+			return true
+		}
+	}
+	return false
 }

@@ -49,8 +49,9 @@ func (s *ContractStore) SaveApproved(contract *domain.MissionContract, credits [
 
 	// Even a verdict that materializes zero new credits can complete the
 	// contract, and completed-contract count is a standing tie-break input.
-	// Approval therefore always carries the season adjudication fence.
-	err := s.saveCreditBearing(ctx, contract, items)
+	// Approval therefore always carries the season adjudication fence — but
+	// no marker checks: it attaches no new evidence.
+	err := s.saveAdjudicated(ctx, contract, items)
 	if conditionalCheckFailedAt(err, 1) {
 		return s.approvalStateConflict(contract)
 	}

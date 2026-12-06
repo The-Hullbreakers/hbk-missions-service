@@ -42,9 +42,9 @@ func (h *RemoveEvidenceHandler) deleteUnstaged(contractID string, uri domain.Med
 	// Every reference is already retracted (or none exists): the URI sits
 	// in the durable retraction set so it can never stage again, and the
 	// blob delete is the pending cleanup — e.g. the original best-effort
-	// delete failed. The marker is withdrawn first: removed credits still
-	// carry the URI, so a lingering tombstone would conflict every later
-	// credit-bearing write, and a failed withdraw propagates for retry.
+	// delete failed. The marker is withdrawn first as tombstone hygiene —
+	// removed credits no longer trip the staging-write marker check, but a
+	// failed withdraw still propagates so the caller can retry.
 	if referenced := retractedReference(fresh, uri); referenced {
 		if err := h.markers.WithdrawRetracted(uri); err != nil {
 			return err

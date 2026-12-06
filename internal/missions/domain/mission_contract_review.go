@@ -99,6 +99,9 @@ func (c *MissionContract) applyVerdict(rejected []UnitRef) error {
 		keys = append(keys, key)
 	}
 	for _, key := range keys {
+		if credit, staged := c.pendingCredits[key]; staged && credit.Removed {
+			c.retract(credit.MediaURI)
+		}
 		delete(c.pendingCredits, key)
 		delete(c.confirmedUnits, key)
 		c.rejectedUnits[key] = true
@@ -119,6 +122,11 @@ func (c *MissionContract) Reject() error {
 		return ErrContractNotPendingValidation
 	}
 	c.State = ContractDisqualified
+	for _, credit := range c.pendingCredits {
+		if credit.Removed {
+			c.retract(credit.MediaURI)
+		}
+	}
 	c.pendingCredits = map[string]MeritCredit{}
 	return nil
 }

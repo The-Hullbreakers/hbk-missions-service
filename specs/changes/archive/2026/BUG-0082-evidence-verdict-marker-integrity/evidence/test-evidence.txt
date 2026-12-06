@@ -1,0 +1,18 @@
+BUG-0082 test evidence — 2026-12-06
+
+RED (pre-fix, production unchanged):
+- go test ./tests/unit/missions/domain/ -run 'TestReject_PreservesFlagOnlyRetraction|TestApproveVerdict_PreservesFlagOnlyRetraction|TestReplaceEvidence_PreservesFlagOnlyRetraction'
+  -> all 3 FAIL: EvidenceRemoved(uri) false after reject / verdict / replace
+     (retraction record lost for flag-only removed credits)
+- go test ./tests/integration/infrastructure/dynamodb/ -run 'TestContractStore_SaveApprovedCommits49DistinctEvidenceCredits|TestContractStore_StrandedMarkerDoesNotBlockSubmitOrReplace|TestContractStore_WriteConflictOutranksStrandedMarker'
+  -> SaveApprovedCommits49: FAIL ValidationException "Member must have length less than or equal to 100"
+  -> StrandedMarker: FAIL domain.ErrEvidenceMediaInvalid on replacement save
+  -> WriteConflictOutranks: FAIL got ErrEvidenceMediaInvalid, want ErrContractWriteConflict
+
+GREEN (post-fix):
+- go build ./... OK; go vet ./internal/... ./tests/... clean; gofmt clean
+- go test ./tests/unit/... -> all packages ok
+- go test ./tests/integration/infrastructure/dynamodb/ -run <3 new tests + RetractionMarker*> -> PASS
+- go test -p=1 ./tests/integration/infrastructure/dynamodb/ -> ok 168s
+- go test -p=1 ./tests/integration/... -> composition/http/infrastructure/s3/sns/session ok
+  (dynamodb package rerun after test-file split: see validation record)

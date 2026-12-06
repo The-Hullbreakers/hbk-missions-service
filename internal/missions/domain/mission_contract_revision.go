@@ -28,3 +28,16 @@ func (c *MissionContract) RestoreRetractedEvidence(uris []string) {
 		c.retracted[uri] = true
 	}
 }
+
+// retract records a media reference in the durable retraction set. Every
+// path that drops or rewrites a removed credit calls it first so a legacy
+// row whose only retraction record was the credit flag never loses it.
+func (c *MissionContract) retract(uri MediaURI) {
+	if uri == "" {
+		return
+	}
+	if c.retracted == nil {
+		c.retracted = map[string]bool{}
+	}
+	c.retracted[string(uri)] = true
+}
