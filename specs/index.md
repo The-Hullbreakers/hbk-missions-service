@@ -13,6 +13,7 @@
 | Change | Canonical action | Risk | Status |
 | --- | --- | --- | --- |
 | [CHG-0043-racing-catalog-deployment](./changes/CHG-0043-racing-catalog-deployment/change.md) | Modify `mission-board` deployment catalog | L2 | locally verified; deployment pending |
+| [CHG-0084-preview-remote-users-roster](./changes/CHG-0084-preview-remote-users-roster/change.md) | No canonical change — remote users-table source and HandlerName rosters for the season preview loader | L2 | implementation verified; PR pending |
 
 
 ## Archived Changes

@@ -158,6 +158,30 @@ class MidSeasonCalendarCliTest(unittest.TestCase):
         self.assertIsInstance(users.kwargs.get("env"), dict)
         self.assertEqual(destination.args, ("us-east-1", "http://localhost:8000"))
 
+    def test_users_remote_env_strips_endpoint_overrides(self):
+        # Arrange: ambient env tries to redirect the "remote" users read
+        with mock.patch.dict(os.environ, {"AWS_ENDPOINT_URL_DYNAMODB":
+                                          "http://localhost:4566"}):
+            # Act
+            self._run([[self.definition, dict(SCHEDULED)]],
+                      extra_argv=["--endpoint-url", "http://localhost:8000",
+                                  "--table", "hbk-missions-local",
+                                  "--users-table", "hbk-users-staging",
+                                  "--users-remote"],
+                      dest_endswith="local")
+        # Assert
+        users = next(aws for aws in FakeAWS.instances if aws.table == "hbk-users-staging")
+        self.assertNotIn("AWS_ENDPOINT_URL_DYNAMODB", users.kwargs["env"])
+
+    def test_users_table_outside_hbk_users_is_rejected_before_aws(self):
+        # Arrange
+        err = io.StringIO()
+        # Act / Assert
+        with self.assertRaises(SystemExit), redirect_stderr(err):
+            self._run([], extra_argv=["--users-table", "hbk-missions-stg"])
+        self.assertIn("hbk-users", err.getvalue())
+        self.assertFalse(FakeAWS.instances)
+
     def test_remote_apply_requires_confirm_remote_before_any_aws_call(self):
         # Arrange
         err = io.StringIO()

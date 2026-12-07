@@ -23,7 +23,7 @@ python3 -B scripts/seed_season_scenarios.py --scenario mid-season --apply
 
 ## Competidores del mid-season
 
-El roster sale de `--users-table` (predeterminado `hbk-users`): sin `--users` toma los `HandlerName` de todos los miembros `active`, hasta 12, y los usa como recipientes del escenario. En tablas que mezclan usuarios reales con cuentas generadas por pruebas, fija el roster explicito por username:
+El roster sale de `--users-table` (predeterminado `hbk-users`; solo se aceptan nombres `hbk-users*`): sin `--users` toma los `HandlerName` de todos los miembros `active`, hasta 12, y los usa como recipientes del escenario. En tablas que mezclan usuarios reales con cuentas generadas por pruebas, fija el roster explicito por username:
 
 ```sh
 python3 -B scripts/seed_season_scenarios.py --scenario mid-season \

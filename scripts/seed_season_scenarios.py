@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import sys
 
 from hbk_catalog import mission_catalogs
@@ -47,6 +48,8 @@ def main(argv=None):
     parser.add_argument("--confirm-remote", action="store_true",
                         help="Required for --apply when the destination is ambient AWS")
     args = parser.parse_args(argv)
+    if not re.fullmatch(r"hbk-users(-[a-z0-9-]+)?", args.users_table):
+        parser.error("--users-table must name an hbk-users* table")
 
     endpoint = args.endpoint_url
     if endpoint is None and args.table is None:
@@ -61,6 +64,9 @@ def main(argv=None):
     users_endpoint = None if args.users_remote else endpoint
     users_region = args.users_region or args.region
     users_env = dict(os.environ) if users_endpoint is None else None
+    if users_env is not None:
+        for var in ("AWS_ENDPOINT_URL", "AWS_ENDPOINT_URL_DYNAMODB"):
+            users_env.pop(var, None)
     if not remote:
         os.environ.update(AWS_ACCESS_KEY_ID="test", AWS_SECRET_ACCESS_KEY="test",
                           AWS_EC2_METADATA_DISABLED="true", AWS_DEFAULT_REGION="us-east-1")
@@ -81,8 +87,8 @@ def main(argv=None):
         return wanted
 
     definitions = catalog_definitions(ROOT)
-    user_ids = roster()
-    desired = build_scenario(args.scenario, definitions, user_ids)
+    usernames = roster()
+    desired = build_scenario(args.scenario, definitions, usernames)
     if desired is None:
         raise ValueError("Scenario requires valid catalog and at least one member")
     destination = AWS(table, args.region, endpoint)
@@ -108,7 +114,7 @@ def main(argv=None):
                                  "only hbk-missions-preview-* tables are created")
             create_preview_table(destination)
         # An identity change during a load must fail before the first write.
-        if args.scenario == "mid-season" and user_ids != roster():
+        if args.scenario == "mid-season" and usernames != roster():
             raise ValueError("Active members changed during preview generation")
         converge_rows(destination, pending, stale)
         if calendar is not None:

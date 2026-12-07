@@ -71,7 +71,7 @@ def plan_load(existing, desired):
     return pending, stale
 
 
-def build_scenario(scenario, definitions, user_ids):
+def build_scenario(scenario, definitions, usernames):
     if scenario not in PROFILES or not definitions:
         return None
     selected = sorted(definitions, key=lambda row: row["DefinitionCode"]["S"])
@@ -84,7 +84,7 @@ def build_scenario(scenario, definitions, user_ids):
     rows.extend(offers)
     if scenario == "fresh-start":
         return rows
-    users = sorted(set(user_ids))
+    users = sorted(set(usernames))
     if len(users) < 1 or any(not user or "~" in user for user in users):
         return None
     representatives = {}
