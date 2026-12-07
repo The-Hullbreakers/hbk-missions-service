@@ -89,6 +89,57 @@ func TestRequestEvidenceRead_MemberDeniedRetractedURI(t *testing.T) {
 	require.Empty(t, store.readURI)
 }
 
+// TEST-0083-APP-006: the read-grant path re-reads strongly — an
+// eventually-consistent snapshot taken before a committed departure must
+// not authorize a fresh download link for the departed member.
+func TestRequestEvidenceRead_MemberDepartureReadsConsistent(t *testing.T) {
+	// Arrange — the weak read still shows player-1 active; the strong read
+	// carries the committed departure.
+	offer := domain.NewMissionOffer("offer-1", "BOUNTY_HUNTING", "season-1")
+	credit := domain.MeritCredit{RecipientID: "player-1", MediaURI: "evidence/contract-1/abc", ConfirmationID: "conf-1"}
+	stale := domain.NewMissionContractFromState("contract-1", offer, []string{"player-1"},
+		domain.ContractInProgress, true, "", "season-1", nil, nil, []domain.MeritCredit{credit})
+	revoked := domain.NewMissionContractFromState("contract-1", offer, []string{"player-1"},
+		domain.ContractInProgress, true, "", "season-1", nil, []string{"player-1"}, []domain.MeritCredit{credit})
+	store := &consistentFlipStore{weak: stale, strong: revoked}
+	objects, _ := storedEvidence("contract-1", "abc")
+	handler := application.NewRequestEvidenceReadHandler(store, objects)
+
+	// Act
+	_, err := handler.Handle(testIdentity(t, "player-1", nil), "contract-1", "evidence/contract-1/abc")
+
+	// Assert
+	require.ErrorIs(t, err, domain.ErrCallerNotAuthorized)
+	require.Equal(t, 1, store.consistentReadCalls)
+	require.Empty(t, objects.readURI)
+}
+
+// TEST-0083-APP-007: the same strong read guards the manifest gate — a
+// verdict that dropped the attachment commits a contract whose manifest no
+// longer lists the URI while the member stays active.
+func TestRequestEvidenceRead_VerdictDroppedMediaReadsConsistent(t *testing.T) {
+	// Arrange — the weak snapshot still attaches "abc"; the committed
+	// contract carries only the surviving "def" media.
+	offer := domain.NewMissionOffer("offer-1", "BOUNTY_HUNTING", "season-1")
+	staleCredit := domain.MeritCredit{RecipientID: "player-1", MediaURI: "evidence/contract-1/abc", ConfirmationID: "conf-1"}
+	surviving := domain.MeritCredit{RecipientID: "player-1", MediaURI: "evidence/contract-1/def", ConfirmationID: "conf-2"}
+	stale := domain.NewMissionContractFromState("contract-1", offer, []string{"player-1"},
+		domain.ContractInProgress, true, "", "season-1", nil, nil, []domain.MeritCredit{staleCredit})
+	committed := domain.NewMissionContractFromState("contract-1", offer, []string{"player-1"},
+		domain.ContractInProgress, true, "", "season-1", nil, nil, []domain.MeritCredit{surviving})
+	store := &consistentFlipStore{weak: stale, strong: committed}
+	objects, _ := storedEvidence("contract-1", "abc", "def")
+	handler := application.NewRequestEvidenceReadHandler(store, objects)
+
+	// Act
+	_, err := handler.Handle(testIdentity(t, "player-1", nil), "contract-1", "evidence/contract-1/abc")
+
+	// Assert
+	require.ErrorIs(t, err, domain.ErrCallerNotAuthorized)
+	require.Equal(t, 1, store.consistentReadCalls)
+	require.Empty(t, objects.readURI)
+}
+
 // TEST-0083-APP-005: reviewer behavior is unchanged — any stored object
 // under the contract prefix yields a read grant.
 func TestRequestEvidenceRead_ReviewerReadsAttachedMedia(t *testing.T) {

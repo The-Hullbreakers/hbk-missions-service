@@ -24,7 +24,11 @@ func NewRequestEvidenceReadHandler(contracts ContractReader, objects EvidenceObj
 // whether the reference is unattached or retracted. Both member gates run
 // before the existence check so members cannot probe stored objects.
 func (h *RequestEvidenceReadHandler) Handle(identity domain.CallerIdentity, contractID, mediaURI string) (ReadGrant, error) {
-	contract, err := h.contracts.Get(contractID)
+	// Authorization runs on a strongly consistent read when the store
+	// offers one: an eventually-consistent snapshot could predate a
+	// committed departure, verdict drop, or removal and still mint a
+	// fresh download grant.
+	contract, err := reloadContract(h.contracts, contractID)
 	if err != nil {
 		return ReadGrant{}, err
 	}

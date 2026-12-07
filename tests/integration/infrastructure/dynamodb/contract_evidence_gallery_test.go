@@ -3,6 +3,9 @@ package dynamodb_test
 import (
 	"testing"
 
+	"github.com/aws/aws-sdk-go-v2/aws"
+	awsdynamodb "github.com/aws/aws-sdk-go-v2/service/dynamodb"
+	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
 	"github.com/stretchr/testify/require"
 
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
@@ -125,4 +128,28 @@ func TestContractStore_EvidenceManifestSurvivesRejection(t *testing.T) {
 	entries := reloaded.AttachedEvidence()
 	require.Len(t, entries, 1)
 	require.Equal(t, media, entries[0].MediaURI)
+
+	// The stored item itself proves manifest independence: Reject cleared
+	// every pending credit, so the surviving EvidenceMedia attribute can
+	// only come from the persisted manifest — not from credit re-derivation.
+	item, err := client.Client().GetItem(t.Context(), &awsdynamodb.GetItemInput{
+		TableName: aws.String(table),
+		Key: map[string]types.AttributeValue{
+			"PK": &types.AttributeValueMemberS{Value: "CONTRACT"},
+			"SK": &types.AttributeValueMemberS{Value: "contract-1"},
+		},
+		ConsistentRead: aws.Bool(true),
+	})
+	require.NoError(t, err)
+	require.NotNil(t, item.Item)
+	_, creditsStored := item.Item["PendingCredits"]
+	require.False(t, creditsStored, "rejection must drain staged credits")
+	manifest, ok := item.Item["EvidenceMedia"].(*types.AttributeValueMemberL)
+	require.True(t, ok, "the manifest must persist as its own attribute")
+	require.Len(t, manifest.Value, 1)
+	entry, ok := manifest.Value[0].(*types.AttributeValueMemberM)
+	require.True(t, ok)
+	uri, ok := entry.Value["MediaURI"].(*types.AttributeValueMemberS)
+	require.True(t, ok)
+	require.Equal(t, string(media), uri.Value)
 }
