@@ -27,8 +27,11 @@ func TestRemoveEvidenceHandler_DeletesUnstagedUpload(t *testing.T) {
 
 	// Assert
 	require.NoError(t, err)
-	require.Equal(t, []string{"mark", "delete"}, journal.events)
-	require.Equal(t, domain.MediaURI("evidence/contract-1/unstaged"), remover.deleted)
+	require.Equal(t, []string{"mark", "delete", "delete"}, journal.events)
+	require.Equal(t, []domain.MediaURI{
+		"evidence/contract-1/unstaged.thumb",
+		"evidence/contract-1/unstaged",
+	}, remover.deletes)
 	require.Nil(t, writer.saved, "no credit changed — nothing persists")
 }
 

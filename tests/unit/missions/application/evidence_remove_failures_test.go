@@ -48,8 +48,8 @@ func TestRemoveEvidenceHandler_DeleteFailureStillSucceeds(t *testing.T) {
 
 	// Assert
 	require.NoError(t, err)
-	require.Equal(t, []error{broken}, reported)
-	require.Equal(t, []string{"save-removal", "delete"}, journal.events)
+	require.Equal(t, []error{broken, broken}, reported)
+	require.Equal(t, []string{"save-removal", "delete", "delete"}, journal.events)
 }
 
 // TEST-0080-APP-010: a removal raced against a concurrent submit hits the

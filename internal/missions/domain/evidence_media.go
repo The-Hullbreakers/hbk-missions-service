@@ -35,11 +35,16 @@ func (c *MissionContract) AttachedEvidence() []EvidenceMedia {
 
 // RestoreEvidenceMedia rehydrates persisted manifest entries, unioned
 // into the set derived from staged credits so legacy rows stay coherent.
+// Derived .thumb references are skipped — reserved keys never count as
+// attached evidence even when a legacy or corrupted row carries one.
 func (c *MissionContract) RestoreEvidenceMedia(entries []EvidenceMedia) {
 	if c.evidenceMedia == nil {
 		c.evidenceMedia = map[string]EvidenceMedia{}
 	}
 	for _, entry := range entries {
+		if entry.MediaURI.IsThumbnail() {
+			continue
+		}
 		c.evidenceMedia[string(entry.MediaURI)] = entry
 	}
 }
@@ -61,9 +66,11 @@ func (c *MissionContract) deriveEvidenceMedia(pending []MeritCredit) {
 }
 
 // attachEvidence records a manifest entry for a staged credit carrying
-// media — deduped by reference, first staging wins.
+// media — deduped by reference, first staging wins. Derived .thumb
+// references never enter the manifest: they are reserved keys, not
+// attachable evidence.
 func (c *MissionContract) attachEvidence(credit MeritCredit) {
-	if credit.MediaURI == "" || credit.Removed {
+	if credit.MediaURI == "" || credit.Removed || credit.MediaURI.IsThumbnail() {
 		return
 	}
 	if c.evidenceMedia == nil {

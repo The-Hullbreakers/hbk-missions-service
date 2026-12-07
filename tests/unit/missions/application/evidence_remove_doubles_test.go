@@ -1,6 +1,7 @@
 package application_test
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -68,13 +69,16 @@ func (m *journalMarker) WithdrawRetracted(uri domain.MediaURI) error {
 
 // journalRemover is an EvidenceObjectStore double that journals each
 // Delete and can be armed to fail; stored simulates an uploaded blob that
-// no pending credit references.
+// no pending credit references. thumbErr arms failures on the derived
+// .thumb key only — the failure mode the dual-key cleanup must survive.
 type journalRemover struct {
-	journal *removalJournal
-	deleted domain.MediaURI
-	calls   int
-	stored  bool
-	err     error
+	journal  *removalJournal
+	deleted  domain.MediaURI
+	deletes  []domain.MediaURI
+	calls    int
+	stored   bool
+	err      error
+	thumbErr error
 }
 
 func (r *journalRemover) Exists(domain.MediaURI) (bool, error) {
@@ -84,7 +88,11 @@ func (r *journalRemover) Exists(domain.MediaURI) (bool, error) {
 func (r *journalRemover) Delete(uri domain.MediaURI) error {
 	r.calls++
 	r.deleted = uri
+	r.deletes = append(r.deletes, uri)
 	r.journal.record("delete")
+	if r.thumbErr != nil && strings.HasSuffix(string(uri), ".thumb") {
+		return r.thumbErr
+	}
 	return r.err
 }
 

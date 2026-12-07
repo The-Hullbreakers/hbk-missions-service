@@ -316,11 +316,13 @@ Given a member requests an upload grant with `content_type: application/x-msdown
 
 ### REQ-MCF-015 — Attach media to an evidence confirmation
 
-`POST /api/v1/missions/contracts/{contract_id}/evidence` requires a `media_uri` referencing an object already stored through this contract's existing upload-grant flow under `evidence/{contract_id}/`. An omitted or empty `media_uri` resolves `422` with `EVIDENCE_REQUIRED`; a foreign or unknown object resolves `422` with `EVIDENCE_MEDIA_INVALID`. On success the `media_uri` is stored on the recorded `MeritCredit` and echoed in the `201` response.
+`POST /api/v1/missions/contracts/{contract_id}/evidence` requires a `media_uri` referencing an object already stored through this contract's existing upload-grant flow under `evidence/{contract_id}/`. An omitted or empty `media_uri` resolves `422` with `EVIDENCE_REQUIRED`; a foreign or unknown object resolves `422` with `EVIDENCE_MEDIA_INVALID`. A `media_uri` ending in the reserved `.thumb` suffix also resolves `422` `EVIDENCE_MEDIA_INVALID` — derived thumbnail keys (see `REQ-MCF-030`) are never admissible as evidence media, so no caller-named reference can collide with a parent's derived key. On success the `media_uri` is stored on the recorded `MeritCredit` and echoed in the `201` response.
 
 ### REQ-MCF-016 — Read grant for stored evidence media
 
 `POST /api/v1/missions/contracts/{contract_id}/evidence/media-url` accepts `{"media_uri": "..."}` and returns `200` with `{"download_url"}` — a presigned GET with ~15-minute expiry — when either the caller holds `admin` or `moderator` and the `media_uri` belongs to this contract and exists, or the caller is an active roster member and the `media_uri` is attached to the contract — recorded on the contract's evidence manifest, a deduplicated set of `{media_uri, objective_id, unit_id, recipient_id}` entries built from staged credits carrying live media — and the object exists. Member readback is contract-scoped: media staged under a teammate's recipient or the team `recipient_id` is readable, and attached evidence stays readable in every lifecycle state — a `media_uri` whose staged credit was drained by adjudication remains readable by an active roster member as contract evidence history. A roster member requesting a contract-prefix `media_uri` that was never attached to the contract — or whose manifest entry was retracted — receives `403 FORBIDDEN`; a caller outside the roster or a member who already departed receives `403 FORBIDDEN`; an unknown or foreign `media_uri` resolves `422` with `EVIDENCE_MEDIA_INVALID` for every caller class. A `media_uri` recorded `removed` on a pending credit — or recorded in the contract's durable retraction set (see `REQ-MCF-028`) — is retracted media at every contract lifecycle stage, including after adjudication drains pending credits: it is dropped from the evidence manifest, so for `admin`/`moderator` it resolves `422` `EVIDENCE_MEDIA_INVALID` before the existence check, while the member path applies the attachment gate first — a member sees the same `403 FORBIDDEN` whether the reference was retracted or never attached, so removal state never leaks across recipients. Retraction survives approve, reject, and per-unit verdicts because it is persisted independently of the pending-credit set: every adjudication path that drops or rewrites a pending credit — full reject, per-unit verdict, and evidence replacement — first records the credit's retracted `media_uri` in the durable retraction set when absent, so even a legacy row whose only retraction record was the `removed` flag can never reopen read access. The manifest itself survives save, approve, reject, and per-unit verdicts — adjudication drops only rejected units' URIs that no surviving pending credit still references — and is persisted on the contract item so it stays consistent across reloads; rows written before the manifest attribute existed derive equivalent entries from staged credits carrying live media.
+
+The request additionally accepts an optional `variant` field: `"original"` (the default when the field is absent — identical to the unqualified behavior) or `"thumbnail"`; any other value resolves `400` `BAD_REQUEST` before any contract read. For `"thumbnail"`, every authorization gate is evaluated on the parent `media_uri` with identical semantics — reviewer or the member manifest gate, then the retraction check — and the existence check and presigned GET apply to the derived thumbnail key `media_uri.Thumbnail()` (see `REQ-MCF-030`). A missing thumbnail resolves `422` `EVIDENCE_MEDIA_INVALID` exactly like a missing original, so clients can fall back. The response gains an optional `media_kind` field carrying the parent object's `Content-Type`, omitted when the parent metadata cannot be read. The thumbnail reference itself is never a manifest entry — members cannot authorize on it directly.
 
 #### SCN-MCF-MEDIA-READ-REVIEWER — Moderator opens the media
 
@@ -349,6 +351,18 @@ Given a caller outside the roster without a privileged role, or a member who alr
 #### SCN-MCF-GALLERY-DURABLE — Manifest survives adjudication and reload
 
 Given attached evidence on a contract, when the contract is saved, approved with or without a verdict, or rejected, and reloaded, then the manifest keeps the surviving entries — rejected units' URIs dropped, retracted URIs dropped, everything else preserved as evidence history.
+
+#### SCN-MCF-THUMB-READ — Member reads the derived thumbnail
+
+Given `evidence/contract-1/abc` is attached evidence and `evidence/contract-1/abc.thumb` is stored, when an active roster member requests `media-url` with `variant: "thumbnail"`, then the response is `200` with a `download_url` for `abc.thumb` and `media_kind` equal to the parent's content type.
+
+#### SCN-MCF-THUMB-READ-DENIED — Parent gates apply unchanged
+
+Given an unattached or retracted parent `media_uri`, when a member requests the thumbnail variant, then the response is the same `403 FORBIDDEN` as the original variant; a reviewer on a retracted parent keeps `422` `EVIDENCE_MEDIA_INVALID`.
+
+#### SCN-MCF-THUMB-READ-MISSING — Missing thumbnail falls back
+
+Given the parent is attached and authorized but no `.thumb` object is stored, when the thumbnail variant is requested, then the response is `422` `EVIDENCE_MEDIA_INVALID` and no grant is issued.
 
 ### REQ-MCF-017 — Browser clients can execute the upload grant
 
@@ -574,7 +588,7 @@ Given the reviewer selects the local mid-season dataset, when a participating me
 
 `DELETE /api/v1/missions/contracts/{contract_id}/evidence/{object_id}` retracts the stored media object referenced by a staged pending credit while the contract is `IN_PROGRESS`. The caller must satisfy `REQ-MCF-007` authority — an active roster member or `admin`/`moderator` (`403 FORBIDDEN` otherwise). The `object_id` is the last segment of the `media_uri` (`evidence/{contract_id}/{object_id}`); references that are unknown, foreign, traversal-shaped, or already removed resolve `422` `EVIDENCE_MEDIA_INVALID`, and a contract that is not `IN_PROGRESS` resolves `422` `CONTRACT_NOT_IN_PROGRESS` — including a removal raced by a concurrent submit, which is re-read once after the fenced save fails.
 
-On success the response is `204`: **every** pending credit carrying that media reference is marked `removed` (`confirm` does not dedupe media references, so a shared object must not leave an un-removed twin still satisfying the evidence bar), the contract is persisted, and the stored object is deleted. `media_uri` is preserved for audit and the credit itself stays staged for adjudication; the flag also materializes onto the ledger item on approval. Flag+persist commits before the blob delete — a delete failure is reported and still resolves `204` because the persisted flag already blocks every read path (`REQ-MCF-016`) and the evidence bar (`REQ-MCF-019`). Retraction is durable and fenced:
+On success the response is `204`: **every** pending credit carrying that media reference is marked `removed` (`confirm` does not dedupe media references, so a shared object must not leave an un-removed twin still satisfying the evidence bar), the contract is persisted, and the stored object is deleted — together with the derived thumbnail key `media_uri.Thumbnail()` (see `REQ-MCF-030`); the thumbnail delete carries no retraction semantics of its own, S3 deletes are idempotent, and a missing thumbnail resolves as success so retries stay safe. `media_uri` is preserved for audit and the credit itself stays staged for adjudication; the flag also materializes onto the ledger item on approval. Flag+persist commits before the blob delete — a delete failure is reported and still resolves `204` because the persisted flag already blocks every read path (`REQ-MCF-016`) and the evidence bar (`REQ-MCF-019`). Retraction is durable and fenced:
 
 - Every retracted `media_uri` is additionally recorded in the contract's persisted retraction set, which survives adjudication and is never removed by replacement — the old object can never become readable or eligible again.
 - Flag-only removal persists through a focused conditional update of the pending-credit attributes and retraction set only. It requires the stored contract to remain `IN_PROGRESS` with the same departed set, dispute set, and revision the caller loaded, and it is not subject to the season adjudication fence — retraction changes no merit or standing, so it remains available on in-progress contracts after season finalization.
@@ -641,9 +655,13 @@ Given a contract whose removed credits share a URI with a stranded retraction ma
 
 Given a credit-bearing write whose transaction is cancelled on both a write condition and a retraction marker, when the error is classified, then the caller observes the write-range failure — write conflict or duplicate confirmation — rather than `EVIDENCE_MEDIA_INVALID`.
 
+#### SCN-MCF-THUMB-REMOVE — Removal deletes both objects
+
+Given stored objects `evidence/contract-1/abc` and `evidence/contract-1/abc.thumb`, when authorized removal of `abc` runs — staged or unstaged — then both keys are deleted.
+
 ### REQ-MCF-029 — Replace retracted evidence media
 
-`POST /api/v1/missions/contracts/{contract_id}/evidence/replace` accepts `{"objective_id", "unit_id", "media_uri"}` and attaches a freshly uploaded, stored media reference to the existing staged credit for that unit whose media was retracted (`removed: true`). The caller must satisfy the `REQ-MCF-007` authority rule and the contract must be `IN_PROGRESS` (`403 FORBIDDEN` / `422 CONTRACT_NOT_IN_PROGRESS` otherwise). The `media_uri` must be a contract-owned object that exists in storage (`422 EVIDENCE_MEDIA_INVALID` for foreign, unknown, missing, traversal, or previously retracted references). On success the pending credit records the new `media_uri` with `removed` cleared and the response is `200` with the credit projection. The operation never creates a second credit, never advances phase progression, and never consumes additional unit limit — the unit was already confirmed. The retracted `media_uri` remains permanently ineligible: it stays recorded as retracted and can never satisfy a read grant or be re-staged. A unit with no retracted staged credit — unknown, live-media, adjudicated, or never confirmed — resolves `422` `EVIDENCE_MEDIA_INVALID`.
+`POST /api/v1/missions/contracts/{contract_id}/evidence/replace` accepts `{"objective_id", "unit_id", "media_uri"}` and attaches a freshly uploaded, stored media reference to the existing staged credit for that unit whose media was retracted (`removed: true`). The caller must satisfy the `REQ-MCF-007` authority rule and the contract must be `IN_PROGRESS` (`403 FORBIDDEN` / `422 CONTRACT_NOT_IN_PROGRESS` otherwise). The `media_uri` must be a contract-owned object that exists in storage (`422 EVIDENCE_MEDIA_INVALID` for foreign, unknown, missing, traversal, previously retracted, or `.thumb`-suffixed references — the reserved suffix is rejected here as at every attach boundary). On success the pending credit records the new `media_uri` with `removed` cleared and the response is `200` with the credit projection. The operation never creates a second credit, never advances phase progression, and never consumes additional unit limit — the unit was already confirmed. The retracted `media_uri` remains permanently ineligible: it stays recorded as retracted and can never satisfy a read grant or be re-staged. A unit with no retracted staged credit — unknown, live-media, adjudicated, or never confirmed — resolves `422` `EVIDENCE_MEDIA_INVALID`.
 
 #### SCN-0081-REPLACE-ATTACH — Replacement media satisfies the evidence bar
 
@@ -656,6 +674,29 @@ Given a credit whose media was replaced, when a reviewer or member requests a re
 #### SCN-0081-REPLACE-LIVE-REJECTED — Live media cannot be replaced
 
 Given a staged credit with live (non-retracted) media, when replace is called for that unit, then the response is `422 EVIDENCE_MEDIA_INVALID` and the credit is unchanged.
+
+### REQ-MCF-030 — Issue an evidence thumbnail upload grant
+
+`POST /api/v1/missions/contracts/{contract_id}/evidence/thumbnail-url` accepts `{"media_uri", "content_type", "content_length"}` and returns `201` with `{"upload_url", "thumbnail_uri"}`. The grant is a presigned PUT bound to the server-derived key `evidence/{contract_id}/{object_id}.thumb` — the thumbnail reference `MediaURI.Thumbnail()` derives from the parent media reference in one shared rule used by the upload grant, the read grant (`REQ-MCF-016`), and evidence removal (`REQ-MCF-028`). The `.thumb` suffix is reserved: it marks a storage-level derivative that is never admissible as evidence media (rejected at the `REQ-MCF-015`/`REQ-MCF-029` attach boundaries) and never enters the evidence manifest, so no caller-named reference can collide with a parent's derived key. The declared `media_uri` must validate as a media reference owned by this contract and must not itself carry the `.thumb` suffix (`422` `EVIDENCE_MEDIA_INVALID` otherwise); `content_type` must be `image/*` (`400` `INVALID_REQUEST` otherwise); a declared `content_length` above the thumbnail bound `EVIDENCE_THUMBNAIL_MAX_BYTES` (512 KiB) resolves `422` `INVALID_REQUEST`. Authority matches `REQ-MCF-007` and the lifecycle guard matches `REQ-MCF-014`: a non-`IN_PROGRESS` contract resolves `422` `CONTRACT_NOT_IN_PROGRESS` and an outsider `403 FORBIDDEN`.
+
+Beyond the shared guards — evaluated on a strongly consistent contract read when the store supports one — the grant applies the same media gates the read grant enforces:
+
+- A roster member may only thumbnail media attached to the contract's evidence manifest; unattached and retracted references resolve the identical `403 FORBIDDEN` before object storage is consulted, so members cannot probe contract-prefix keys. `admin`/`moderator` callers bypass the manifest gate (mirroring upload-url's `REQ-MCF-007` authority) but never the retraction and existence gates.
+- Retracted media resolves `422` `EVIDENCE_MEDIA_INVALID` for every caller class.
+- The parent object must exist in storage — a missing parent resolves `422` `EVIDENCE_MEDIA_INVALID`, so grants never mint phantom targets.
+- Thumbnails are write-once: a stored `.thumb` key rejects a second grant with `422` `EVIDENCE_MEDIA_INVALID`, so a member cannot overwrite a teammate's derived thumbnail for shared media.
+
+#### SCN-MCF-THUMB-GRANT — Member receives a bounded thumbnail grant
+
+Given `player-1` is a roster member of an `IN_PROGRESS` contract and `evidence/contract-1/abc` is attached evidence whose object is stored, when they request a thumbnail grant for it with `content_type: image/webp`, then the response is `201` with an `upload_url` bound to `evidence/contract-1/abc.thumb` and `thumbnail_uri` equal to that reference.
+
+#### SCN-MCF-THUMB-GRANT-INVALID — Parent, type, size, state, caller rejected
+
+Given the request fails the parent-reference validation, declares a non-image type or an oversize thumbnail, targets a non-`IN_PROGRESS` contract, or comes from an outsider, when it is evaluated, then the response is `422` `EVIDENCE_MEDIA_INVALID`, `400`/`422` `INVALID_REQUEST`, `422` `CONTRACT_NOT_IN_PROGRESS`, or `403 FORBIDDEN` respectively and no grant is issued.
+
+#### SCN-MCF-THUMB-GRANT-GATES — Manifest, existence, write-once
+
+Given a member requests a thumbnail for a contract-prefix `media_uri` that is unattached or retracted, when the request is evaluated, then the response is `403 FORBIDDEN` and storage is never consulted; given the parent is attached but the object is missing, or the `.thumb` key is already stored, then the response is `422` `EVIDENCE_MEDIA_INVALID`. A reviewer receives `422` `EVIDENCE_MEDIA_INVALID` on retracted, missing, or `.thumb`-suffixed parents but may mint a grant for any stored contract-owned object.
 
 ## Related Capability
 
@@ -674,6 +715,7 @@ Given a staged credit with live (non-retracted) media, when replace is called fo
 - A team credits the team track, not each member's individual standing.
 - An authorized caller may retract a staged evidence object while the contract is `IN_PROGRESS`; every pending credit carrying the reference is marked `removed`, which persists through save and approval, withdraws the media from the review bar and all read grants, and keeps `media_uri` for audit.
 - A roster member or adjudicator may attach fresh stored media to a retracted staged credit via the replace endpoint — the same credit is updated in place with no second credit, no progress advance, and the old reference stays permanently retracted; stale whole-contract writes conflict on the contract revision instead of resurrecting removed media.
+- An authorized caller may mint a bounded upload grant for the derived `.thumb` thumbnail of stored contract evidence — members only for manifest-attached media, write-once — and read it through `media-url` `variant: "thumbnail"`; removal deletes the media object and its derived thumbnail together; the reserved `.thumb` suffix is never attachable evidence.
 
 ## HTTP Boundary
 
@@ -681,7 +723,8 @@ Given a staged credit with live (non-retracted) media, when replace is called fo
 - `POST /api/v1/missions/contracts/{contract_id}/evidence`
 - Request body: `objective_id`, `unit_id`, `season_id`, required `media_uri`.
 - `POST /api/v1/missions/contracts/{contract_id}/evidence/upload-url` — `201 {upload_url, media_uri}`; `400` disallowed type/oversize; `403` outsider; `422` not-in-progress.
-- `POST /api/v1/missions/contracts/{contract_id}/evidence/media-url` — `200 {download_url}` for a reviewer on any contract media or for an active roster member reading a `media_uri` attached to the contract's evidence manifest; `403` for media not attached to the contract (including any `removed` reference) or non-member, departed, and non-reviewer callers; `422` `EVIDENCE_MEDIA_INVALID` for unknown, foreign, or — reviewers only — removed references.
+- `POST /api/v1/missions/contracts/{contract_id}/evidence/media-url` — `200 {download_url}` for a reviewer on any contract media or for an active roster member reading a `media_uri` attached to the contract's evidence manifest; `403` for media not attached to the contract (including any `removed` reference) or non-member, departed, and non-reviewer callers; `422` `EVIDENCE_MEDIA_INVALID` for unknown, foreign, or — reviewers only — removed references. Optional `variant`: `"original"` (default) or `"thumbnail"` (other values `400` `BAD_REQUEST`); the thumbnail variant serves the derived `.thumb` key gated on the parent and adds `media_kind` (parent content type) to the `200` response.
+- `POST /api/v1/missions/contracts/{contract_id}/evidence/thumbnail-url` — `201 {upload_url, thumbnail_uri}` bound to the derived `{media_uri}.thumb` key (`REQ-MCF-030`); `400` non-image type; `403` outsider or member on unattached/retracted media; `422` `EVIDENCE_MEDIA_INVALID` (invalid, `.thumb`-suffixed, retracted, missing, or already-thumbnailed parent), `INVALID_REQUEST` (oversize above 512 KiB), `CONTRACT_NOT_IN_PROGRESS`.
 - `DELETE /api/v1/missions/contracts/{contract_id}/evidence/{object_id}` — `204` on retraction of the staged media reference (roster member or `admin`/`moderator`), including the cleanup retry for already-retracted media whose blob still exists; `403` outsider; `422` `EVIDENCE_MEDIA_INVALID` (unknown/foreign/already-removed object whose blob is gone), `CONTRACT_NOT_IN_PROGRESS`, `CONTRACT_NOT_FOUND`.
 - `POST /api/v1/missions/contracts/{contract_id}/evidence/replace` — `200` with the updated credit when a roster member or `admin`/`moderator` attaches fresh stored media to a retracted staged credit (`REQ-MCF-029`); `403` outsider; `422` `EVIDENCE_MEDIA_INVALID` (unknown/live/already-retracted target or invalid media), `CONTRACT_NOT_IN_PROGRESS`, `CONTRACT_NOT_FOUND`.
 - `POST /api/v1/missions/contracts/{contract_id}/start` — roster member transitions `ACCEPTED` to `IN_PROGRESS`.
@@ -728,11 +771,13 @@ Given a staged credit with live (non-retracted) media, when replace is called fo
 - `internal/missions/interface/http/review_queue.go`
 - `internal/missions/interface/http/contract_detail.go`
 - `internal/missions/interface/http/evidence_upload.go`
+- `internal/missions/interface/http/evidence_thumbnail.go`
 - `internal/missions/interface/http/evidence_read.go`
 - `internal/missions/interface/http/evidence_remove.go`
 - `internal/missions/domain/media_uri.go`
 - `internal/missions/application/evidence_media_ports.go`
 - `internal/missions/application/request_evidence_upload.go`
+- `internal/missions/application/request_evidence_thumbnail.go`
 - `internal/missions/application/request_evidence_read.go`
 - `internal/missions/application/remove_evidence.go`
 - `internal/missions/application/remove_evidence_unstaged.go`
@@ -766,6 +811,7 @@ Given a staged credit with live (non-retracted) media, when replace is called fo
 - Evidence retraction is fenced end to end: the contract carries a `Revision` incremented by every whole-contract write (conditional `Put` maps stale snapshots to `ErrContractWriteConflict`, and handlers reload once and re-evaluate), a durable `RetractedEvidence` URI set that survives adjudication, per-object `EVIDENCE_OBJECT` tombstones checked transactionally by every credit-staging write, and a focused `SaveEvidenceRemoval` update for flag-only removals that stays available after season finalization.
 - `MissionContract.Confirm` owns the confirmation policy against the frozen `ContractTerms` and stages the computed `MeritCredit` in the contract's `pendingCredits` map; `ConfirmWithMedia` attaches a validated `MediaURI` on the staged credit.
 - Evidence media uses presigned S3 URLs: `EvidenceUploadPresigner` issues contract-prefixed PUT grants (key + content-type bound, ~5min); `EvidenceObjectReader` performs `HeadObject` existence checks and issues GET grants (~15min) — reviewer-scoped for any contract media, member-scoped to `media_uri`s attached to the contract's persisted evidence manifest (`MissionContract.CanReadContractEvidence`, any lifecycle state). The `media_uri` attribute on the `MeritCredit` item and the `EvidenceMedia` manifest attribute on the contract item are optional and additive — no migration.
+- Thumbnails are storage-level derivatives: `MediaURI.Thumbnail()` derives `<media_uri>.thumb` in one shared rule; the `.thumb` suffix is reserved (`MediaURI.IsThumbnail` rejects it at confirm, replace, manifest attach/restore, and as a thumbnail parent), and thumbnail grants are write-once with member manifest gating identical to the read grant. `EvidenceObjectStatter` (`HeadObject` → `ContentType`) fills `media_kind` on the thumbnail read variant.
 - `ConfirmObjectiveHandler` persists the contract with its staged credits via `ContractWriter.Save`; `ApproveContractHandler` commits the adjudicated contract plus every materialized credit via `ContractCreditsWriter.SaveApproved`, and the DynamoDB adapter runs one `TransactWriteItems` whose conditional credit puts map `TransactionCanceledException/ConditionalCheckFailed` to `ErrDuplicateConfirmation`.
 - Lifecycle transitions live in `MissionContract` (`Start`, `Submit`, `Approve`, `Reject`, `Abandon`, `Expire`) — `Submit` guarded by roster membership, adjudication guarded by the `admin`/`moderator` role at the application boundary plus the `adminOrModerator` route middleware.
 - `ConfirmationID` centralizes the `contract~objective~unit~recipient` identity using a `~` delimiter that cannot collide with colon-containing contract ids.

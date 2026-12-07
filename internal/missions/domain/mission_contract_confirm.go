@@ -25,10 +25,12 @@ func (c *MissionContract) confirm(objectiveID, unitID string, media MediaURI, se
 	if c.State != ContractInProgress {
 		return MeritCredit{}, ErrContractNotInProgress
 	}
-	// A reference already flagged removed on a pending credit is retracted
-	// media — it must never be re-staged, even while an orphaned blob still
-	// exists in storage (a best-effort delete may have failed).
-	if media != "" && c.EvidenceRemoved(media) {
+	// A .thumb reference is a reserved derived key — never attachable
+	// evidence; and a reference already flagged removed on a pending credit
+	// is retracted media — it must never be re-staged, even while an
+	// orphaned blob still exists in storage (a best-effort delete may have
+	// failed).
+	if media.IsThumbnail() || (media != "" && c.EvidenceRemoved(media)) {
 		return MeritCredit{}, ErrEvidenceMediaInvalid
 	}
 	if !season.CanAcceptMerits(c) {

@@ -374,7 +374,35 @@ Errores: `FORBIDDEN` (403), `CONTRACT_NOT_IN_PROGRESS` (422), `INVALID_REQUEST` 
 
 ---
 
-### 7b. Solicitar URL de lectura de evidencia (reviewer)
+### 7b. Solicitar URL de subida de miniatura de evidencia
+
+`POST /api/v1/missions/contracts/{contract_id}/evidence/thumbnail-url`
+
+Emite una URL firmada (PUT, ~5 min) para subir la miniatura derivada de un objeto de evidencia. La clave se deriva en servidor como `{media_uri}.thumb` — el cliente nunca la nombra. Solo `image/*`, tamaño declarado ≤ 512 KiB, y **write-once**: si la miniatura ya existe responde `422 EVIDENCE_MEDIA_INVALID`. La URL firma la cabecera condicional `If-None-Match: *` — el PUT debe enviarla (la firma la exige) y S3 rechaza la escritura con `412` cuando la clave ya existe, aunque la URL siga vigente. Requiere roster member o `admin`/`moderator` y contrato `IN_PROGRESS`; además el `media_uri` padre debe existir en storage, no estar retractado, y para members no-reviewer debe estar adjunto al manifiesto de evidencia del contrato (los reviewers omiten solo ese gate de manifiesto — igual que en `upload-url`).
+
+**Request**
+
+```json
+{ "media_uri": "evidence/contract-9/a1b2c3", "content_type": "image/webp", "content_length": 24576 }
+```
+
+| Campo | Tipo | Req | Descripción |
+| --- | --- | --- | --- |
+| `media_uri` | string | sí | Referencia del objeto original; debe pertenecer al contrato (`422 EVIDENCE_MEDIA_INVALID` si es ajeno) |
+| `content_type` | string | sí | Solo `image/*` |
+| `content_length` | int | sí | ≤ 512 KiB |
+
+**Response `201 Created`**
+
+```json
+{ "upload_url": "https://<bucket>.s3...signed...", "thumbnail_uri": "evidence/contract-9/a1b2c3.thumb" }
+```
+
+Errores: `FORBIDDEN` (403), `CONTRACT_NOT_IN_PROGRESS` (422), `INVALID_REQUEST` (400, tipo no imagen u oversize), `EVIDENCE_MEDIA_INVALID` (422, padre inexistente/retractado/no adjunto para member, o miniatura ya existente).
+
+---
+
+### 7c. Solicitar URL de lectura de evidencia (reviewer)
 
 `POST /api/v1/missions/contracts/{contract_id}/evidence/media-url`
 
@@ -386,29 +414,36 @@ Emite una URL firmada de descarga (GET, ~15 min). Requiere `admin`/`moderator` *
 { "media_uri": "evidence/contract-9/a1b2c3" }
 ```
 
+| Campo | Tipo | Req | Descripción |
+| --- | --- | --- | --- |
+| `media_uri` | string | sí | Referencia del objeto a leer |
+| `variant` | string | no | `"original"` (default solo cuando el campo está ausente) o `"thumbnail"` — lee `{media_uri}.thumb` autorizando sobre el padre; miniatura inexistente → `422 EVIDENCE_MEDIA_INVALID` (mismo código que cualquier fallo, el cliente puede hacer fallback al original). `null`, `""`, no-string u otro valor → `400 BAD_REQUEST` |
+
 **Response `200 OK`**
 
 ```json
-{ "download_url": "https://<bucket>.s3...signed..." }
+{ "download_url": "https://<bucket>.s3...signed...", "media_kind": "video/mp4" }
 ```
 
-Errores: `FORBIDDEN` (403), `EVIDENCE_MEDIA_INVALID` (422, referencia ajena, inexistente o marcada como removida).
+`media_kind` es opcional: el content-type del objeto padre cuando es obtenible — útil para etiquetar previews (`video/*` muestra badge de vídeo sobre la miniatura).
+
+Errores: `FORBIDDEN` (403), `EVIDENCE_MEDIA_INVALID` (422, referencia ajena, inexistente o marcada como removida), `BAD_REQUEST` (400, `variant` inválido).
 
 ---
 
-### 7c. Eliminar evidencia adjuntada
+### 7d. Eliminar evidencia adjuntada
 
 `DELETE /api/v1/missions/contracts/{contract_id}/evidence/{object_id}`
 
 Retracta un objeto multimedia adjuntado a un crédito staged pendiente de adjudicación. Requiere roster member o `admin`/`moderator` y contrato `IN_PROGRESS`. El `object_id` es el último segmento del `media_uri` (`evidence/{contract_id}/{object_id}`); no lleva body.
 
-**Response `204 No Content`** — sin cuerpo. El crédito queda marcado `removed: true` en el detalle (sección 7e) y el objeto ya no resuelve `media-url` ni satisface el requisito de evidencia al `submit`. El delete del objeto en storage es best-effort: si falla, la respuesta sigue siendo `204`.
+**Response `204 No Content`** — sin cuerpo. El crédito queda marcado `removed: true` en el detalle (sección 7f) y el objeto ya no resuelve `media-url` ni satisface el requisito de evidencia al `submit`. El delete del objeto en storage es best-effort: si falla, la respuesta sigue siendo `204`.
 
 Errores: `FORBIDDEN` (403), `CONTRACT_NOT_IN_PROGRESS` (422), `EVIDENCE_MEDIA_INVALID` (422, objeto ajeno al contrato o crédito ya removido), `CONTRACT_NOT_FOUND` (422).
 
 ---
 
-### 7d. Listar cola de revisión (reviewer)
+### 7e. Listar cola de revisión (reviewer)
 
 `GET /api/v1/missions/review-queue`
 
@@ -437,7 +472,7 @@ Lista todos los contratos `PENDING_VALIDATION` esperando adjudicación. **Solo `
 
 ---
 
-### 7e. Detalle de contrato (reviewer)
+### 7f. Detalle de contrato (reviewer)
 
 `GET /api/v1/missions/contracts/{contract_id}`
 
@@ -470,7 +505,7 @@ Devuelve el detalle completo del contrato para informar la adjudicación. **Solo
 }
 ```
 
-`media_uri` es la referencia del objeto de evidencia — los bytes se descargan con `evidence/media-url` (sección 7b). `evidence_media` lista toda la evidencia adjuntada del contrato (manifiesto `{media_uri, objective_id, unit_id, recipient_id}`) — se expone también en la proyección del member, que puede leer cualquier entrada adjuntada; medios retractados o de unidades rechazadas por verdict no aparecen. Cuando un crédito fue retractado vía `DELETE .../evidence/{object_id}` (sección 7c) el item incluye `"removed": true` y el objeto ya no resuelve `media-url`. Errores: `401` sin sesión, `403 FORBIDDEN`, `404 CONTRACT_NOT_FOUND`.
+`media_uri` es la referencia del objeto de evidencia — los bytes se descargan con `evidence/media-url` (sección 7c). `evidence_media` lista toda la evidencia adjuntada del contrato (manifiesto `{media_uri, objective_id, unit_id, recipient_id}`) — se expone también en la proyección del member, que puede leer cualquier entrada adjuntada; medios retractados o de unidades rechazadas por verdict no aparecen. Cuando un crédito fue retractado vía `DELETE .../evidence/{object_id}` (sección 7d) el item incluye `"removed": true` y el objeto ya no resuelve `media-url`. Errores: `401` sin sesión, `403 FORBIDDEN`, `404 CONTRACT_NOT_FOUND`.
 
 ---
 

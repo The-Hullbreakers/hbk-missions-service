@@ -50,6 +50,13 @@ func (h *RemoveEvidenceHandler) deleteUnstaged(contractID string, uri domain.Med
 			return err
 		}
 	}
+	// The derived thumbnail goes first: its failure propagates while the
+	// parent object still exists, so the caller's retry re-enters here and
+	// finishes the pair — S3 deletes are idempotent. Deleting the parent
+	// first could strand the thumbnail behind the early existence check.
+	if err := h.objects.Delete(uri.Thumbnail()); err != nil {
+		return err
+	}
 	return h.objects.Delete(uri)
 }
 

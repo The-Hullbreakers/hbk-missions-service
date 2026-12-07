@@ -11,8 +11,18 @@ type UploadGrant struct {
 }
 
 // ReadGrant is a short-lived grant to retrieve one evidence object.
+// MediaKind optionally carries the parent object's content type — set only
+// when the grant serves a derived variant such as the thumbnail.
 type ReadGrant struct {
-	URL string
+	URL       string
+	MediaKind string
+}
+
+// ObjectStat describes a stored evidence object; a phantom key resolves
+// Exists=false rather than an error.
+type ObjectStat struct {
+	Exists      bool
+	ContentType string
 }
 
 // EvidenceUploadPresigner issues upload grants for evidence objects.
@@ -20,10 +30,30 @@ type EvidenceUploadPresigner interface {
 	PresignUpload(key, contentType string, maxBytes int64) (UploadGrant, error)
 }
 
+// EvidenceWriteOncePresigner issues upload grants whose PUT the store
+// enforces as write-once (S3 If-None-Match): a grant outliving the
+// application existence check still cannot overwrite a stored object.
+// Callers must send the signed conditional header with the PUT.
+type EvidenceWriteOncePresigner interface {
+	PresignUploadOnce(key, contentType string, maxBytes int64) (UploadGrant, error)
+}
+
+// EvidenceObjectExistence reports whether an evidence object is stored —
+// the minimal port a use case needs when existence alone gates a decision.
+type EvidenceObjectExistence interface {
+	Exists(uri domain.MediaURI) (bool, error)
+}
+
 // EvidenceObjectReader verifies stored evidence and issues read grants.
 type EvidenceObjectReader interface {
-	Exists(uri domain.MediaURI) (bool, error)
+	EvidenceObjectExistence
 	PresignRead(uri domain.MediaURI) (ReadGrant, error)
+}
+
+// EvidenceObjectStatter reads stored-object metadata — used for the parent
+// object's content type when a derived-variant read grant is issued.
+type EvidenceObjectStatter interface {
+	Stat(uri domain.MediaURI) (ObjectStat, error)
 }
 
 // EvidenceObjectRemover deletes a stored evidence object.
@@ -35,7 +65,7 @@ type EvidenceObjectRemover interface {
 // port the removal use case consumes: staged media is flagged then deleted,
 // while an uploaded object no pending credit references is deleted outright.
 type EvidenceObjectStore interface {
-	Exists(uri domain.MediaURI) (bool, error)
+	EvidenceObjectExistence
 	Delete(uri domain.MediaURI) error
 }
 
@@ -58,6 +88,8 @@ type EvidenceRetractionMarker interface {
 // into the evidence use cases.
 type EvidenceBlobStore interface {
 	EvidenceUploadPresigner
+	EvidenceWriteOncePresigner
 	EvidenceObjectReader
+	EvidenceObjectStatter
 	EvidenceObjectRemover
 }

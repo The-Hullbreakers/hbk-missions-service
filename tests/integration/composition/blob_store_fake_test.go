@@ -14,6 +14,7 @@ import (
 // use case tolerates after the flag commits.
 type blobStoreFake struct {
 	stored         map[string]bool
+	contentTypes   map[string]string
 	deleteFailures int
 }
 
@@ -22,12 +23,25 @@ func (f *blobStoreFake) PresignUpload(key, _ string, _ int64) (application.Uploa
 	return application.UploadGrant{URL: "https://signed.example/upload?key=" + key, MediaURI: domain.MediaURI(key)}, nil
 }
 
+func (f *blobStoreFake) PresignUploadOnce(key, contentType string, maxBytes int64) (application.UploadGrant, error) {
+	return f.PresignUpload(key, contentType, maxBytes)
+}
+
 func (f *blobStoreFake) Exists(uri domain.MediaURI) (bool, error) {
 	return f.stored[string(uri)], nil
 }
 
 func (f *blobStoreFake) PresignRead(uri domain.MediaURI) (application.ReadGrant, error) {
 	return application.ReadGrant{URL: "https://signed.example/read?key=" + string(uri)}, nil
+}
+
+// Stat reports the stored object's metadata — issued upload grants record
+// no content type, so media_kind follows the fake's contentTypes entries.
+func (f *blobStoreFake) Stat(uri domain.MediaURI) (application.ObjectStat, error) {
+	return application.ObjectStat{
+		Exists:      f.stored[string(uri)],
+		ContentType: f.contentTypes[string(uri)],
+	}, nil
 }
 
 func (f *blobStoreFake) Delete(uri domain.MediaURI) error {

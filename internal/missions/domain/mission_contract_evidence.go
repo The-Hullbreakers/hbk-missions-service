@@ -57,7 +57,7 @@ func (c *MissionContract) ReplaceEvidence(objectiveID, unitID string, media Medi
 	if c.State != ContractInProgress {
 		return MeritCredit{}, ErrContractNotInProgress
 	}
-	if media == "" || c.EvidenceRemoved(media) {
+	if media == "" || media.IsThumbnail() || c.EvidenceRemoved(media) {
 		return MeritCredit{}, ErrEvidenceMediaInvalid
 	}
 	roster := c.Roster()

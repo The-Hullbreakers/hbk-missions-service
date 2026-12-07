@@ -1,0 +1,30 @@
+BUG-0086 test evidence — 2026-12-07
+
+RED (pre-fix, go test ./tests/unit/missions/application):
+- TestRequestEvidenceRead_ReviewerRejectsThumbnailKeyAsMediaURI:
+  expected ErrEvidenceMediaInvalid, got nil (grant issued for .thumb key)
+- TestRequestEvidenceRead_ThumbnailStatErrorOmitsMediaKind:
+  received unexpected error "head failed"
+- TestRequestEvidenceThumbnailHandler_GrantIsWriteOnce:
+  presignedOnce == false (unconditional PresignUpload used)
+- TestMediaURLEndpoint_ExplicitEmptyVariantRejected (integration/http):
+  variant "" / null / 5 resolved 200 original grant instead of 400
+
+GREEN (post-fix):
+- go test ./tests/unit/... — all packages ok
+- S3_TEST_ENDPOINT=http://localhost:4566 DYNAMODB_TEST_ENDPOINT=http://localhost:8000 \
+    go test -p=1 ./tests/integration/... — all packages ok
+  including TestEvidenceStore_ThumbnailWriteOnce (if-none-match in
+  X-Amz-SignedHeaders; signed PUT round-trips) and
+  TestMediaURLEndpoint_ExplicitEmptyVariantRejected (400 for ""/null/5)
+- sam validate — template valid (W1030 lint note on SharedEventsTopicArn
+  Ref is pre-existing and unrelated)
+- hbk-web-app (CHG-220 worktree): npx tsc -b clean; eslint clean on
+  touched files; vitest services + thumbnail hooks scope — 471 tests pass
+
+Residual risk:
+- LocalStack 3.0.2 does not enforce S3 conditional writes or
+  signed-header presence, and does not model the HeadObject 403-vs-404
+  IAM distinction; the 412 write-once rejection and the first-upload
+  fix are verified by signature coverage and AWS-documented semantics,
+  to be confirmed on the deployed environment.
