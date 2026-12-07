@@ -1,16 +1,18 @@
 ---
 change_id: BUG-0086
 change_title: Harden evidence thumbnail grants against review findings
-status: active
-validation_status: pending
-final_human_approval: pending
+status: archived
+validation_status: passed
+final_human_approval: approved
+verified_at: 2026-12-07
+source_revision: cad8e7f (feature head incl. BUG-0086 hardening)
 risk: L2
 context_scope: none
 canonical_action: modify
 change_action: create_delta
 canonical_paths:
   - specs/capabilities/mission-contract-fulfillment/spec.md
-change_path: specs/changes/active/BUG-0086-thumbnail-grant-hardening/
+change_path: specs/changes/archive/2026/BUG-0086-thumbnail-grant-hardening/
 archive_path: specs/changes/archive/2026/BUG-0086-thumbnail-grant-hardening/
 base_commit: 1dda7f6 (feature/CHG-0085-evidence-thumbnail-grants)
 feature_branch: feature/CHG-0085-evidence-thumbnail-grants

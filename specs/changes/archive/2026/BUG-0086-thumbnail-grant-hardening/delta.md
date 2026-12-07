@@ -1,7 +1,7 @@
 ---
 change_id: BUG-0086
 artifact: canonical-delta
-status: drafted
+status: archived
 updated: 2026-12-07
 ---
 
