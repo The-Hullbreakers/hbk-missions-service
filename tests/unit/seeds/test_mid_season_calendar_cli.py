@@ -25,8 +25,10 @@ SCHEDULED = {**BASE, "StartsAt": av("2026-11-18T00:00:00Z"),
 class FakeAWS:
     instances = []
 
-    def __init__(self, table, *args):
+    def __init__(self, table, *args, **kwargs):
         self.table = table
+        self.args = args
+        self.kwargs = kwargs
         self.calls = []
         FakeAWS.instances.append(self)
 
@@ -45,7 +47,7 @@ class MidSeasonCalendarCliTest(unittest.TestCase):
     def _run(self, scans, apply=False, extra_argv=(), roster=None, exists=True,
              dest_endswith="mid-season"):
         out = io.StringIO()
-        actives = mock.Mock(return_value=list(roster or ["u-1", "u-2", "u-3"]))
+        actives = mock.Mock(return_value=list(roster or ["xChiro", "Sabu97", "ZINVARO"]))
         self.build = mock.Mock(return_value=[dict(r) for r in self.desired])
         patches = mock.patch.multiple(
             cli, AWS=FakeAWS, catalog_definitions=mock.Mock(return_value=[self.definition]),
@@ -129,17 +131,85 @@ class MidSeasonCalendarCliTest(unittest.TestCase):
         self.assertEqual(deletes, [{"PK": stale["PK"], "SK": stale["SK"]}])
         self.assertEqual(report["stale"], 1)
 
-    def test_users_flag_restricts_the_roster_to_verified_actives(self):
-        # Act: only u-2 pinned out of three active members
-        self._run([[self.definition, dict(SCHEDULED)]], extra_argv=["--users", "u-2"])
+    def test_users_flag_restricts_the_roster_to_verified_active_usernames(self):
+        # Act: only Sabu97 pinned out of three active members
+        self._run([[self.definition, dict(SCHEDULED)]], extra_argv=["--users", "Sabu97"])
         # Assert
-        self.assertEqual(self.build.call_args[0][2], ["u-2"])
+        self.assertEqual(self.build.call_args[0][2], ["Sabu97"])
 
-    def test_users_flag_rejects_ids_not_active_in_the_users_table(self):
+    def test_users_flag_rejects_usernames_not_active_in_the_users_table(self):
         with self.assertRaises(ValueError):
             self._run([[self.definition, dict(SCHEDULED)]], extra_argv=["--users", "ghost-9"])
         for aws in FakeAWS.instances:
             self.assertFalse(aws.calls)
+
+    def test_loopback_can_read_the_real_roster_from_ambient_aws(self):
+        # Act: local destination, but real roster read remotely from staging users
+        self._run([[self.definition, dict(SCHEDULED)]],
+                  extra_argv=["--endpoint-url", "http://localhost:8000",
+                              "--table", "hbk-missions-local",
+                              "--users-table", "hbk-users-staging",
+                              "--users-remote", "--users-region", "us-east-2"],
+                  dest_endswith="local")
+        # Assert
+        users = next(aws for aws in FakeAWS.instances if aws.table == "hbk-users-staging")
+        destination = next(aws for aws in FakeAWS.instances if aws.table == "hbk-missions-local")
+        self.assertEqual(users.args, ("us-east-2", None))
+        self.assertIsInstance(users.kwargs.get("env"), dict)
+        self.assertEqual(destination.args, ("us-east-1", "http://localhost:8000"))
+
+    def test_users_remote_env_strips_endpoint_overrides(self):
+        # Arrange: ambient env tries to redirect the "remote" users read
+        with mock.patch.dict(os.environ, {"AWS_ENDPOINT_URL_DYNAMODB":
+                                          "http://localhost:4566"}):
+            # Act
+            self._run([[self.definition, dict(SCHEDULED)]],
+                      extra_argv=["--endpoint-url", "http://localhost:8000",
+                                  "--table", "hbk-missions-local",
+                                  "--users-table", "hbk-users-staging",
+                                  "--users-remote"],
+                      dest_endswith="local")
+        # Assert
+        users = next(aws for aws in FakeAWS.instances if aws.table == "hbk-users-staging")
+        self.assertNotIn("AWS_ENDPOINT_URL_DYNAMODB", users.kwargs["env"])
+
+    def test_apply_rejects_a_second_active_season_before_any_write(self):
+        # Arrange: the local bootstrap season is ACTIVE next to the preview season
+        foreign = {**key("SEASON", "local-training"), "State": av("ACTIVE"),
+                   "Official": {"BOOL": False}}
+        scans = [[self.definition, dict(SCHEDULED), foreign]]
+        # Act / Assert
+        with self.assertRaisesRegex(ValueError, "second active season"):
+            self._run(scans, apply=True)
+        for aws in FakeAWS.instances:
+            self.assertFalse(aws.calls)
+        self.create_table.assert_not_called()
+
+    def test_remote_roster_and_destination_share_endpoint_overrides(self):
+        # Arrange: an ambient endpoint override must reach both AWS transports
+        with mock.patch.dict(os.environ, {"AWS_ENDPOINT_URL_DYNAMODB":
+                                          "http://localhost:4566"}):
+            # Act: remote destination, local roster source (no --users-remote)
+            self._run([[self.definition, dict(SCHEDULED)]],
+                      extra_argv=["--table", "hbk-missions-stg", "--region", "us-east-2",
+                                  "--users-table", "hbk-users-staging"],
+                      dest_endswith="stg")
+        # Assert: both inherit the live environment, override included
+        users = next(aws for aws in FakeAWS.instances if aws.table == "hbk-users-staging")
+        destination = next(aws for aws in FakeAWS.instances if aws.table == "hbk-missions-stg")
+        self.assertIsNone(users.kwargs.get("env"))
+        self.assertIsNone(destination.kwargs.get("env"))
+        self.assertEqual(users.args, ("us-east-2", None))
+        self.assertEqual(destination.args, ("us-east-2", None))
+
+    def test_users_table_outside_hbk_users_is_rejected_before_aws(self):
+        # Arrange
+        err = io.StringIO()
+        # Act / Assert
+        with self.assertRaises(SystemExit), redirect_stderr(err):
+            self._run([], extra_argv=["--users-table", "hbk-missions-stg"])
+        self.assertIn("hbk-users", err.getvalue())
+        self.assertFalse(FakeAWS.instances)
 
     def test_remote_apply_requires_confirm_remote_before_any_aws_call(self):
         # Arrange

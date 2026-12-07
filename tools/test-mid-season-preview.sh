@@ -17,7 +17,7 @@ fi
 aws --endpoint-url "$endpoint" dynamodb wait table-exists --table-name hbk-users
 for id in preview-test-1 preview-test-2 preview-test-3; do
   aws --endpoint-url "$endpoint" dynamodb put-item --table-name hbk-users \
-    --item "{\"PK\":{\"S\":\"USER#$id\"},\"SK\":{\"S\":\"METADATA#$id\"},\"Status\":{\"S\":\"active\"}}"
+    --item "{\"PK\":{\"S\":\"USER#$id\"},\"SK\":{\"S\":\"METADATA#$id\"},\"Status\":{\"S\":\"active\"},\"HandlerName\":{\"S\":\"$id\"}}"
 done
 python3 -B scripts/seed_season_scenarios.py --scenario mid-season --endpoint-url "$endpoint" --apply
 output=$(mktemp)

@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from seed_values import item
-from season_scenario_model import build_scenario, plan_load, validate_target
+from season_scenario_model import (active_season_conflict, build_scenario, plan_load,
+                                   validate_target)
 
 
 class PreviewSafetyTest(unittest.TestCase):
@@ -135,6 +136,22 @@ class PreviewSafetyTest(unittest.TestCase):
         # Assert
         self.assertEqual(pending, [desired])
         self.assertEqual(stale, [stale_contract, stale_credit])
+
+    def test_active_season_conflict_rejects_a_second_active_season(self):
+        # Arrange: bootstrap season stays ACTIVE next to the desired preview season
+        existing = [item({"PK": "SEASON", "SK": "local-training", "State": "ACTIVE"})]
+        desired = [item({"PK": "SEASON", "SK": "preview-mid-season", "State": "ACTIVE"})]
+        # Act / Assert
+        self.assertTrue(active_season_conflict(existing, desired))
+
+    def test_active_season_conflict_allows_the_same_or_inactive_season(self):
+        # Arrange
+        season = item({"PK": "SEASON", "SK": "preview-mid-season", "State": "ACTIVE"})
+        finished = item({"PK": "SEASON", "SK": "local-training", "State": "FINALIZED"})
+        # Act / Assert
+        self.assertFalse(active_season_conflict([season], [season]))
+        self.assertFalse(active_season_conflict([finished], [season]))
+        self.assertFalse(active_season_conflict([season], [item({"PK": "OFFER", "SK": "o"})]))
 
     def test_divergent_preview_owned_row_is_replaced(self):
         # Arrange

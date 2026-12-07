@@ -101,9 +101,10 @@ func ensureUsers(t testing.TB, client *missiondynamo.DynamoDBClient) {
 		_, err = client.Client().PutItem(ctx, &dynamodb.PutItemInput{
 			TableName: aws.String("hbk-users"),
 			Item: map[string]types.AttributeValue{
-				"PK":     &types.AttributeValueMemberS{Value: "USER#" + id},
-				"SK":     &types.AttributeValueMemberS{Value: "METADATA#" + id},
-				"Status": &types.AttributeValueMemberS{Value: "active"},
+				"PK":          &types.AttributeValueMemberS{Value: "USER#" + id},
+				"SK":          &types.AttributeValueMemberS{Value: "METADATA#" + id},
+				"Status":      &types.AttributeValueMemberS{Value: "active"},
+				"HandlerName": &types.AttributeValueMemberS{Value: id},
 			},
 		})
 		require.NoError(t, err)

@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import sys
 
 from hbk_catalog import mission_catalogs
@@ -15,7 +16,8 @@ from season_scenario_calendar import plan_mid_season_load
 from season_scenario_local import (active_users, converge_rows, create_preview_table,
                                    scan_rows, table_exists, update_mid_season_calendar,
                                    validate_schema)
-from season_scenario_model import PROFILES, build_scenario, plan_load, validate_target
+from season_scenario_model import (PROFILES, active_season_conflict, build_scenario,
+                                   plan_load, validate_target)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,11 +33,15 @@ def main(argv=None):
                         help="destination table; default hbk-missions-preview-<scenario> on loopback")
     parser.add_argument("--users-table", default="hbk-users",
                         help="table read for the mid-season roster (default hbk-users)")
+    parser.add_argument("--users-remote", action="store_true",
+                        help="read --users-table from ambient AWS instead of the destination endpoint")
+    parser.add_argument("--users-region",
+                        help="region for --users-table; default: --region")
     parser.add_argument("--region", default="us-east-1")
     parser.add_argument("--endpoint-url",
                         help="DynamoDB endpoint; omit with --table to use ambient AWS")
     parser.add_argument("--users",
-                        help="comma-separated user ids forming the roster; "
+                        help="comma-separated active usernames forming the roster; "
                              "default: every active member of --users-table")
     parser.add_argument("--apply", action="store_true",
                         help="Delete stale preview-owned rows, insert missing rows and "
@@ -43,6 +49,8 @@ def main(argv=None):
     parser.add_argument("--confirm-remote", action="store_true",
                         help="Required for --apply when the destination is ambient AWS")
     args = parser.parse_args(argv)
+    if not re.fullmatch(r"hbk-users(-[a-z0-9-]+)?", args.users_table):
+        parser.error("--users-table must name an hbk-users* table")
 
     endpoint = args.endpoint_url
     if endpoint is None and args.table is None:
@@ -54,13 +62,19 @@ def main(argv=None):
     if table is None:
         parser.error("Only fixed preview tables on HTTP loopback, or an explicit "
                      "--table destination, are allowed")
+    users_endpoint = None if args.users_remote else endpoint
+    users_region = args.users_region or args.region
+    users_env = dict(os.environ) if args.users_remote else None
+    if users_env is not None:
+        for var in ("AWS_ENDPOINT_URL", "AWS_ENDPOINT_URL_DYNAMODB"):
+            users_env.pop(var, None)
     if not remote:
         os.environ.update(AWS_ACCESS_KEY_ID="test", AWS_SECRET_ACCESS_KEY="test",
                           AWS_EC2_METADATA_DISABLED="true", AWS_DEFAULT_REGION="us-east-1")
         os.environ.pop("AWS_SESSION_TOKEN", None)
         os.environ.pop("AWS_PROFILE", None)
 
-    users_aws = AWS(args.users_table, args.region, endpoint)
+    users_aws = AWS(args.users_table, users_region, users_endpoint, env=users_env)
 
     def roster():
         if args.scenario != "mid-season":
@@ -70,12 +84,12 @@ def main(argv=None):
             return actives
         wanted = sorted({user.strip() for user in args.users.split(",") if user.strip()})
         if not set(wanted).issubset(actives):
-            raise ValueError("--users contains ids that are not active in the users table")
+            raise ValueError("--users contains usernames that are not active in the users table")
         return wanted
 
     definitions = catalog_definitions(ROOT)
-    user_ids = roster()
-    desired = build_scenario(args.scenario, definitions, user_ids)
+    usernames = roster()
+    desired = build_scenario(args.scenario, definitions, usernames)
     if desired is None:
         raise ValueError("Scenario requires valid catalog and at least one member")
     destination = AWS(table, args.region, endpoint)
@@ -93,6 +107,9 @@ def main(argv=None):
             raise ValueError("Preview contains unexpected or divergent rows; no changes applied")
         pending, stale = plan
     if args.apply:
+        if active_season_conflict(existing, desired):
+            raise ValueError("Destination already has a different ACTIVE season; "
+                             "refusing to create a second active season")
         if not exists:
             if remote:
                 raise ValueError("Remote destination table does not exist; never created")
@@ -101,7 +118,7 @@ def main(argv=None):
                                  "only hbk-missions-preview-* tables are created")
             create_preview_table(destination)
         # An identity change during a load must fail before the first write.
-        if args.scenario == "mid-season" and user_ids != roster():
+        if args.scenario == "mid-season" and usernames != roster():
             raise ValueError("Active members changed during preview generation")
         converge_rows(destination, pending, stale)
         if calendar is not None:
