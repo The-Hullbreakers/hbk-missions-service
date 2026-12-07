@@ -14,7 +14,7 @@ updated: 2026-12-07
 | T-0086-003 | GREEN: `PresignUploadOnce` port + S3 `If-None-Match` signing; `.thumb` media_uri rejection; tolerant `media_kind`; variant presence decoding; `s3:ListBucket` | production | done | app |
 | T-0086-004 | Companion client change: thumbnail PUT sends `If-None-Match: *`, maps `412` | production | done | client |
 | T-0086-005 | Run unit + integration suites, `sam validate`, doc updates | verification | done | verify |
-| T-0086-006 | Run cleanup, security/PR review triggers, and final human review | final-gate | pending | final |
+| T-0086-006 | Run cleanup, security/PR review triggers, and final human review | final-gate | done | final |
 
 ## Requirement to Test to Production Map
 
@@ -62,3 +62,10 @@ updated: 2026-12-07
   (pre-existing W1030 lint note on the SNS topic `Ref` unchanged);
   web-app `tsc -b`, eslint on touched files, and vitest services/hooks
   scope green (471 tests).
+
+- [x] Final review — approved by the user 2026-12-07; independent
+      portfolio-security review reported no Critical/High and confirmed all
+      five findings remediated; delta consolidated into
+      `mission-contract-fulfillment` (REQ-MCF-016 and REQ-MCF-030 modified),
+      change archived under `specs/changes/archive/2026/`, merged to staging
+      via PR #20 (merge commit 0f64c22).

@@ -322,7 +322,7 @@ Given a member requests an upload grant with `content_type: application/x-msdown
 
 `POST /api/v1/missions/contracts/{contract_id}/evidence/media-url` accepts `{"media_uri": "..."}` and returns `200` with `{"download_url"}` — a presigned GET with ~15-minute expiry — when either the caller holds `admin` or `moderator` and the `media_uri` belongs to this contract and exists, or the caller is an active roster member and the `media_uri` is attached to the contract — recorded on the contract's evidence manifest, a deduplicated set of `{media_uri, objective_id, unit_id, recipient_id}` entries built from staged credits carrying live media — and the object exists. Member readback is contract-scoped: media staged under a teammate's recipient or the team `recipient_id` is readable, and attached evidence stays readable in every lifecycle state — a `media_uri` whose staged credit was drained by adjudication remains readable by an active roster member as contract evidence history. A roster member requesting a contract-prefix `media_uri` that was never attached to the contract — or whose manifest entry was retracted — receives `403 FORBIDDEN`; a caller outside the roster or a member who already departed receives `403 FORBIDDEN`; an unknown or foreign `media_uri` resolves `422` with `EVIDENCE_MEDIA_INVALID` for every caller class. A `media_uri` recorded `removed` on a pending credit — or recorded in the contract's durable retraction set (see `REQ-MCF-028`) — is retracted media at every contract lifecycle stage, including after adjudication drains pending credits: it is dropped from the evidence manifest, so for `admin`/`moderator` it resolves `422` `EVIDENCE_MEDIA_INVALID` before the existence check, while the member path applies the attachment gate first — a member sees the same `403 FORBIDDEN` whether the reference was retracted or never attached, so removal state never leaks across recipients. Retraction survives approve, reject, and per-unit verdicts because it is persisted independently of the pending-credit set: every adjudication path that drops or rewrites a pending credit — full reject, per-unit verdict, and evidence replacement — first records the credit's retracted `media_uri` in the durable retraction set when absent, so even a legacy row whose only retraction record was the `removed` flag can never reopen read access. The manifest itself survives save, approve, reject, and per-unit verdicts — adjudication drops only rejected units' URIs that no surviving pending credit still references — and is persisted on the contract item so it stays consistent across reloads; rows written before the manifest attribute existed derive equivalent entries from staged credits carrying live media.
 
-The request additionally accepts an optional `variant` field: `"original"` (the default when the field is absent — identical to the unqualified behavior) or `"thumbnail"`; any other value resolves `400` `BAD_REQUEST` before any contract read. For `"thumbnail"`, every authorization gate is evaluated on the parent `media_uri` with identical semantics — reviewer or the member manifest gate, then the retraction check — and the existence check and presigned GET apply to the derived thumbnail key `media_uri.Thumbnail()` (see `REQ-MCF-030`). A missing thumbnail resolves `422` `EVIDENCE_MEDIA_INVALID` exactly like a missing original, so clients can fall back. The response gains an optional `media_kind` field carrying the parent object's `Content-Type`, omitted when the parent metadata cannot be read. The thumbnail reference itself is never a manifest entry — members cannot authorize on it directly.
+The request additionally accepts an optional `variant` field: `"original"` (the default only when the field is absent — identical to the unqualified behavior) or `"thumbnail"`; an explicit `null`, empty string, non-string, or any other value resolves `400` `BAD_REQUEST` before any contract read. For `"thumbnail"`, every authorization gate is evaluated on the parent `media_uri` with identical semantics — reviewer or the member manifest gate, then the retraction check — and the existence check and presigned GET apply to the derived thumbnail key `media_uri.Thumbnail()` (see `REQ-MCF-030`). A missing thumbnail resolves `422` `EVIDENCE_MEDIA_INVALID` exactly like a missing original, so clients can fall back. The response gains an optional `media_kind` field carrying the parent object's `Content-Type`, populated only when the parent metadata lookup succeeds and reports a stored parent, and omitted otherwise. A `media_uri` carrying the reserved `.thumb` suffix is never a valid reference: it resolves `422` `EVIDENCE_MEDIA_INVALID` for every caller after the member manifest gate — members see the identical `403 FORBIDDEN` manifest-gate denial as any unattached reference — so retraction and existence checks can never run against a derived key instead of its parent.
 
 #### SCN-MCF-MEDIA-READ-REVIEWER — Moderator opens the media
 
@@ -363,6 +363,14 @@ Given an unattached or retracted parent `media_uri`, when a member requests the 
 #### SCN-MCF-THUMB-READ-MISSING — Missing thumbnail falls back
 
 Given the parent is attached and authorized but no `.thumb` object is stored, when the thumbnail variant is requested, then the response is `422` `EVIDENCE_MEDIA_INVALID` and no grant is issued.
+
+#### SCN-MCF-MEDIA-READ-THUMB-KEY — Derived key rejected as media reference
+
+Given a stored `.thumb` object whose parent is retracted, when a reviewer requests a read grant with the `.thumb` reference as `media_uri`, then the response is `422` `EVIDENCE_MEDIA_INVALID` and no grant is issued; a member receives the identical `403` manifest-gate denial as any unattached reference.
+
+#### SCN-MCF-MEDIA-READ-VARIANT-PRESENCE — Explicit empty variant rejected
+
+Given an authorized caller, when the request carries `variant: null`, `variant: ""`, or a non-string `variant`, then the response is `400` `BAD_REQUEST`; an absent `variant` field still resolves the original media grant.
 
 ### REQ-MCF-017 — Browser clients can execute the upload grant
 
@@ -684,7 +692,8 @@ Beyond the shared guards — evaluated on a strongly consistent contract read wh
 - A roster member may only thumbnail media attached to the contract's evidence manifest; unattached and retracted references resolve the identical `403 FORBIDDEN` before object storage is consulted, so members cannot probe contract-prefix keys. `admin`/`moderator` callers bypass the manifest gate (mirroring upload-url's `REQ-MCF-007` authority) but never the retraction and existence gates.
 - Retracted media resolves `422` `EVIDENCE_MEDIA_INVALID` for every caller class.
 - The parent object must exist in storage — a missing parent resolves `422` `EVIDENCE_MEDIA_INVALID`, so grants never mint phantom targets.
-- Thumbnails are write-once: a stored `.thumb` key rejects a second grant with `422` `EVIDENCE_MEDIA_INVALID`, so a member cannot overwrite a teammate's derived thumbnail for shared media.
+- Thumbnails are write-once: a stored `.thumb` key rejects a second grant with `422` `EVIDENCE_MEDIA_INVALID`, so a member cannot overwrite a teammate's derived thumbnail for shared media. Write-once is also enforced at the store, not only at grant issuance: the presigned PUT is signed with `If-None-Match: *`, the client must send that header, and S3 rejects the write with `412` whenever the `.thumb` key is already stored — even while the grant is still valid.
+- The service's S3 permissions include `s3:ListBucket` on the evidence bucket so object-existence probes resolve `404` for missing keys instead of `403`, keeping first thumbnail uploads and missing-thumbnail reads functional under the deployed role.
 
 #### SCN-MCF-THUMB-GRANT — Member receives a bounded thumbnail grant
 
@@ -697,6 +706,10 @@ Given the request fails the parent-reference validation, declares a non-image ty
 #### SCN-MCF-THUMB-GRANT-GATES — Manifest, existence, write-once
 
 Given a member requests a thumbnail for a contract-prefix `media_uri` that is unattached or retracted, when the request is evaluated, then the response is `403 FORBIDDEN` and storage is never consulted; given the parent is attached but the object is missing, or the `.thumb` key is already stored, then the response is `422` `EVIDENCE_MEDIA_INVALID`. A reviewer receives `422` `EVIDENCE_MEDIA_INVALID` on retracted, missing, or `.thumb`-suffixed parents but may mint a grant for any stored contract-owned object.
+
+#### SCN-MCF-THUMB-GRANT-WRITE-ONCE — Stored key rejects the signed PUT
+
+Given a valid thumbnail grant whose `.thumb` key is already stored, when the client PUTs with the signed `If-None-Match: *` header, then S3 rejects the write with `412` — the second write never lands.
 
 ## Related Capability
 
