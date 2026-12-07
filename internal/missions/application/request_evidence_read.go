@@ -4,8 +4,8 @@ import "github.com/hbk/hbk-missions-service/internal/missions/domain"
 
 // RequestEvidenceReadHandler issues presigned read grants for stored evidence
 // objects. Reviewers may read any contract media; an active roster member may
-// read back only the media recorded on a pending credit staged under their
-// own recipient.
+// read back any media attached to the contract's evidence — including
+// teammate and team-recipient uploads — in any contract state.
 type RequestEvidenceReadHandler struct {
 	contracts ContractReader
 	objects   EvidenceObjectReader
@@ -20,8 +20,8 @@ func NewRequestEvidenceReadHandler(contracts ContractReader, objects EvidenceObj
 // validates that the media reference belongs to the contract and exists, and
 // returns a read grant. A reference recorded removed on a pending credit is
 // retracted media and resolves ErrEvidenceMediaInvalid — but only after the
-// member ownership gate, so a member sees the same ErrCallerNotAuthorized
-// whether a teammate's credit is live or removed. Both member gates run
+// member manifest gate, so a member sees the same ErrCallerNotAuthorized
+// whether the reference is unattached or retracted. Both member gates run
 // before the existence check so members cannot probe stored objects.
 func (h *RequestEvidenceReadHandler) Handle(identity domain.CallerIdentity, contractID, mediaURI string) (ReadGrant, error) {
 	contract, err := h.contracts.Get(contractID)
@@ -39,12 +39,11 @@ func (h *RequestEvidenceReadHandler) Handle(identity domain.CallerIdentity, cont
 		return ReadGrant{}, err
 	}
 
-	// The member path checks ownership before removal state so a member
-	// probing a teammate's media sees the same denial whether the credit
-	// is live or removed — removal state never leaks across recipients.
-	// A member's own removed credit fails ownership too: removed media
-	// never qualifies for member readback.
-	if !reviewer && !contract.CanReadOwnEvidence(identity, uri) {
+	// The member path checks manifest membership before removal state so a
+	// member probing an unattached or retracted reference sees the same
+	// denial either way — removal state never leaks. Retracted media is
+	// never on the manifest, so member readback of it fails here too.
+	if !reviewer && !contract.CanReadContractEvidence(identity, uri) {
 		return ReadGrant{}, domain.ErrCallerNotAuthorized
 	}
 

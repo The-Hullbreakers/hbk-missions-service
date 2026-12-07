@@ -87,8 +87,8 @@ func TestContractSubmit_RemovedMediaDoesNotSatisfyEvidence(t *testing.T) {
 }
 
 // TEST-0080-DOM-006: a removed reference never qualifies for member
-// readback, even staged under the caller's own recipient.
-func TestCanReadOwnEvidence_RemovedMediaDenied(t *testing.T) {
+// readback, even attached to the caller's own contract.
+func TestCanReadContractEvidence_RemovedMediaDenied(t *testing.T) {
 	// Arrange
 	contract := readbackContract(t)
 	member := contractMember(t, "player-1")
@@ -97,7 +97,7 @@ func TestCanReadOwnEvidence_RemovedMediaDenied(t *testing.T) {
 
 	// Act / Assert
 	require.True(t, contract.EvidenceRemoved(uri))
-	require.False(t, contract.CanReadOwnEvidence(member, uri))
+	require.False(t, contract.CanReadContractEvidence(member, uri))
 }
 
 // TEST-0080-DOM-007: confirm() does not dedupe media references, so two
@@ -127,5 +127,21 @@ func TestRemoveEvidence_FlagsAllCreditsSharingMedia(t *testing.T) {
 	}
 	require.ErrorIs(t, contract.Submit(contractMember(t, "player-1")), domain.ErrContractEvidenceRequired)
 	require.True(t, contract.EvidenceRemoved(uri))
-	require.False(t, contract.CanReadOwnEvidence(contractMember(t, "player-1"), uri))
+	require.False(t, contract.CanReadContractEvidence(contractMember(t, "player-1"), uri))
+}
+
+// TEST-0083-DOM-106: defense in depth — a legacy row whose persisted
+// manifest still carries a retracted URI is denied by the retraction
+// guard even though the entry is attached, and never listed as attached
+// evidence either.
+func TestCanReadContractEvidence_PersistedManifestRetractedDenied(t *testing.T) {
+	// Arrange — a restored manifest entry over a retracted URI.
+	contract := readbackContract(t)
+	uri := readbackURI(t, "evidence/contract-1/abc-123", "contract-1")
+	contract.RestoreRetractedEvidence([]string{string(uri)})
+
+	// Act / Assert
+	require.True(t, contract.EvidenceRemoved(uri))
+	require.False(t, contract.CanReadContractEvidence(contractMember(t, "player-1"), uri))
+	require.Empty(t, contract.AttachedEvidence())
 }

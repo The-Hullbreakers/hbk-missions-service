@@ -71,9 +71,9 @@ func TestMediaURLEndpoint_MemberDenied(t *testing.T) {
 	require.Equal(t, http.StatusForbidden, resp.StatusCode)
 }
 
-// Defense in depth: media staged under a foreign recipient is denied even
-// on a solo-shaped contract.
-func TestMediaURLEndpoint_MemberDeniedForeignRecipientMedia(t *testing.T) {
+// Attached evidence is contract-scoped: media staged under another
+// recipient is still contract evidence the roster member may read.
+func TestMediaURLEndpoint_MemberReadsOtherRecipientMedia(t *testing.T) {
 	offer := domain.NewMissionOffer("offer-1", "BOUNTY_HUNTING", "season-1")
 	contract := domain.NewMissionContractFromState("contract-1", offer, []string{"player-1"},
 		domain.ContractInProgress, true, "", "season-1", nil, nil,
@@ -87,12 +87,12 @@ func TestMediaURLEndpoint_MemberDeniedForeignRecipientMedia(t *testing.T) {
 		`{"media_uri":"evidence/contract-1/abc"}`)
 	defer resp.Body.Close()
 
-	require.Equal(t, http.StatusForbidden, resp.StatusCode)
+	require.Equal(t, http.StatusOK, resp.StatusCode)
 }
 
-// A real team contract: member readback is solo-only — team credits accrue
-// under the team recipient, so no team member may read team-staged media.
-func TestMediaURLEndpoint_TeamMemberDeniedTeamMedia(t *testing.T) {
+// A real team contract: team credits accrue under the team recipient, but
+// the media is attached to the shared contract — any member may read it.
+func TestMediaURLEndpoint_TeamMemberReadsTeamMedia(t *testing.T) {
 	offer := domain.NewMissionOffer("offer-1", "BOUNTY_HUNTING", "season-1")
 	contract := domain.NewMissionContractFromState("contract-1", offer, []string{"player-1", "player-2"},
 		domain.ContractInProgress, true, "team-1", "season-1", nil, nil,
@@ -106,7 +106,7 @@ func TestMediaURLEndpoint_TeamMemberDeniedTeamMedia(t *testing.T) {
 		`{"media_uri":"evidence/contract-1/abc"}`)
 	defer resp.Body.Close()
 
-	require.Equal(t, http.StatusForbidden, resp.StatusCode)
+	require.Equal(t, http.StatusOK, resp.StatusCode)
 }
 
 // A member cannot probe objects outside the contract prefix.

@@ -49,11 +49,11 @@ func TestRequestEvidenceReadHandler_NilStoreRejected(t *testing.T) {
 	require.ErrorIs(t, err, domain.ErrEvidenceMediaInvalid)
 }
 
-// TEST-0080-APP-009: a member probing media staged under a teammate's
-// recipient gets the same denial whether the credit is live or removed —
-// the member path checks ownership first so removal state never leaks
-// across recipients.
-func TestRequestEvidenceReadHandler_ForeignRemovedMediaMemberDenied(t *testing.T) {
+// TEST-0080-APP-009: attached evidence is contract-scoped — a member
+// reads media staged under a teammate's recipient — but a retracted
+// reference leaves the manifest, so the member still sees the same
+// denial as for unattached media: removal state never leaks.
+func TestRequestEvidenceReadHandler_RemovedMediaLeavesManifest(t *testing.T) {
 	// Arrange — roster mates player-1/player-2; player-2 owns one live and
 	// one removed media-backed credit.
 	offer := domain.NewMissionOffer("offer-1", "BOUNTY_HUNTING", "season-1")
@@ -63,15 +63,19 @@ func TestRequestEvidenceReadHandler_ForeignRemovedMediaMemberDenied(t *testing.T
 			{RecipientID: "player-2", MediaURI: "evidence/contract-1/live", ConfirmationID: "conf-1"},
 			{RecipientID: "player-2", MediaURI: "evidence/contract-1/gone", ConfirmationID: "conf-2", Removed: true},
 		})
-	store := &fakeEvidenceStore{existsErr: errors.New("storage must not be consulted")}
+	contract.RestoreRetractedEvidence([]string{"evidence/contract-1/gone"})
+	store := &fakeEvidenceStore{exists: map[string]bool{
+		"evidence/contract-1/live": true,
+		"evidence/contract-1/gone": true,
+	}}
 	handler := application.NewRequestEvidenceReadHandler(
 		fixedContractStore{contract: contract}, store)
 	member := testIdentity(t, "player-1", nil)
 
-	// Act / Assert — live and removed foreign media resolve identically.
-	_, err := handler.Handle(member, "contract-1", "evidence/contract-1/live")
-	require.ErrorIs(t, err, domain.ErrCallerNotAuthorized)
+	// Act / Assert — the live reference grants; the retracted one is denied.
+	grant, err := handler.Handle(member, "contract-1", "evidence/contract-1/live")
+	require.NoError(t, err)
+	require.NotEmpty(t, grant.URL)
 	_, err = handler.Handle(member, "contract-1", "evidence/contract-1/gone")
 	require.ErrorIs(t, err, domain.ErrCallerNotAuthorized)
-	require.Empty(t, store.readURI)
 }

@@ -79,6 +79,7 @@ func (c *MissionContract) confirm(objectiveID, unitID string, media MediaURI, se
 		MediaURI:       media,
 	}
 	c.pendingCredits[confirmationID.String()] = credit
+	c.attachEvidence(credit)
 	c.advancePhases()
 	return credit, nil
 }

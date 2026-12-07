@@ -128,7 +128,8 @@ func TestRequestEvidenceReadHandler_ModeratorGetsGrant(t *testing.T) {
 	grant, err := handler.Handle(reviewer, "contract-1", "evidence/contract-1/abc-123")
 
 	require.NoError(t, err)
-	require.False(t, grant.URL == "" || store.readURI != "evidence/contract-1/abc-123")
+	require.NotEmpty(t, grant.URL)
+	require.Equal(t, domain.MediaURI("evidence/contract-1/abc-123"), store.readURI)
 }
 
 // TEST-0078-APP-001: a member may read back media recorded on a pending
@@ -143,7 +144,8 @@ func TestRequestEvidenceReadHandler_MemberReadsOwnStagedMedia(t *testing.T) {
 	grant, err := handler.Handle(testIdentity(t, "player-1", nil), "contract-1", "evidence/contract-1/abc-123")
 
 	require.NoError(t, err)
-	require.False(t, grant.URL == "" || store.readURI != "evidence/contract-1/abc-123")
+	require.NotEmpty(t, grant.URL)
+	require.Equal(t, domain.MediaURI("evidence/contract-1/abc-123"), store.readURI)
 }
 
 // A member is still denied when no pending credit staged under their own
@@ -173,9 +175,9 @@ func TestRequestEvidenceReadHandler_MemberDeniedUnstagedPhantom(t *testing.T) {
 	require.ErrorIs(t, err, domain.ErrCallerNotAuthorized)
 }
 
-// Defense in depth: a credit staged under a foreign recipient is denied
-// even on a solo-shaped contract.
-func TestRequestEvidenceReadHandler_MemberDeniedForeignRecipientMedia(t *testing.T) {
+// Attached evidence is contract-scoped: a credit staged under another
+// recipient is still attached media the roster member may read.
+func TestRequestEvidenceReadHandler_MemberReadsOtherRecipientMedia(t *testing.T) {
 	// Arrange — the only staged credit belongs to another recipient.
 	offer := domain.NewMissionOffer("offer-1", "BOUNTY_HUNTING", "season-1")
 	contract := domain.NewMissionContractFromState("contract-1", offer, []string{"player-1"},
@@ -186,16 +188,17 @@ func TestRequestEvidenceReadHandler_MemberDeniedForeignRecipientMedia(t *testing
 		fixedContractStore{contract: contract}, store)
 
 	// Act
-	_, err := handler.Handle(testIdentity(t, "player-1", nil), "contract-1", "evidence/contract-1/abc-123")
+	grant, err := handler.Handle(testIdentity(t, "player-1", nil), "contract-1", "evidence/contract-1/abc-123")
 
 	// Assert
-	require.ErrorIs(t, err, domain.ErrCallerNotAuthorized)
-	require.Empty(t, store.readURI)
+	require.NoError(t, err)
+	require.NotEmpty(t, grant.URL)
+	require.Equal(t, domain.MediaURI("evidence/contract-1/abc-123"), store.readURI)
 }
 
-// Member readback is solo-only: team credits stage under the team
-// recipient, so no team member may read team-staged media.
-func TestRequestEvidenceReadHandler_TeamMemberDeniedTeamMedia(t *testing.T) {
+// Team credits stage under the team recipient but the media is attached
+// to the shared contract — a team member may read it.
+func TestRequestEvidenceReadHandler_TeamMemberReadsTeamMedia(t *testing.T) {
 	// Arrange
 	offer := domain.NewMissionOffer("offer-1", "BOUNTY_HUNTING", "season-1")
 	contract := domain.NewMissionContractFromState("contract-1", offer, []string{"player-1", "player-2"},
@@ -206,15 +209,17 @@ func TestRequestEvidenceReadHandler_TeamMemberDeniedTeamMedia(t *testing.T) {
 		fixedContractStore{contract: contract}, store)
 
 	// Act
-	_, err := handler.Handle(testIdentity(t, "player-2", nil), "contract-1", "evidence/contract-1/abc-123")
+	grant, err := handler.Handle(testIdentity(t, "player-2", nil), "contract-1", "evidence/contract-1/abc-123")
 
 	// Assert
-	require.ErrorIs(t, err, domain.ErrCallerNotAuthorized)
-	require.Empty(t, store.readURI)
+	require.NoError(t, err)
+	require.NotEmpty(t, grant.URL)
+	require.Equal(t, domain.MediaURI("evidence/contract-1/abc-123"), store.readURI)
 }
 
-func TestRequestEvidenceReadHandler_MemberDeniedAfterAdjudication(t *testing.T) {
-	// Arrange — approval materializes the staged credit; nothing stays pending.
+func TestRequestEvidenceReadHandler_MemberReadsAfterAdjudication(t *testing.T) {
+	// Arrange — approval materializes the staged credit; the attached
+	// evidence stays readable as contract history.
 	contract := stagedMediaContract(t)
 	member := testIdentity(t, "player-1", nil)
 	require.NoError(t, contract.Submit(member))
@@ -225,11 +230,12 @@ func TestRequestEvidenceReadHandler_MemberDeniedAfterAdjudication(t *testing.T) 
 		fixedContractStore{contract: contract}, store)
 
 	// Act
-	_, err = handler.Handle(member, "contract-1", "evidence/contract-1/abc-123")
+	grant, err := handler.Handle(member, "contract-1", "evidence/contract-1/abc-123")
 
 	// Assert
-	require.ErrorIs(t, err, domain.ErrCallerNotAuthorized)
-	require.Empty(t, store.readURI)
+	require.NoError(t, err)
+	require.NotEmpty(t, grant.URL)
+	require.Equal(t, domain.MediaURI("evidence/contract-1/abc-123"), store.readURI)
 }
 
 func TestRequestEvidenceReadHandler_MemberForeignURIRejected(t *testing.T) {
@@ -286,7 +292,7 @@ func TestRequestEvidenceReadHandler_ReviewerReadsUnstagedMedia(t *testing.T) {
 
 	// Assert
 	require.NoError(t, err)
-	require.False(t, grant.URL == "")
+	require.NotEmpty(t, grant.URL)
 }
 
 func TestRequestEvidenceReadHandler_ForeignURIRejected(t *testing.T) {

@@ -66,16 +66,25 @@ func pendingContractWithMedia(t *testing.T) *domain.MissionContract {
 
 // contractDetail is the reviewer-facing detail projection.
 type contractDetail struct {
-	ContractID     string         `json:"contract_id"`
-	OfferID        string         `json:"offer_id"`
-	DefinitionCode string         `json:"definition_code"`
-	Title          string         `json:"title"`
-	State          string         `json:"state"`
-	Roster         []string       `json:"roster"`
-	SeasonID       string         `json:"season_id"`
-	TeamID         string         `json:"team_id"`
-	Confirmations  []string       `json:"confirmations"`
-	PendingCredits []detailCredit `json:"pending_credits"`
+	ContractID     string                `json:"contract_id"`
+	OfferID        string                `json:"offer_id"`
+	DefinitionCode string                `json:"definition_code"`
+	Title          string                `json:"title"`
+	State          string                `json:"state"`
+	Roster         []string              `json:"roster"`
+	SeasonID       string                `json:"season_id"`
+	TeamID         string                `json:"team_id"`
+	Confirmations  []string              `json:"confirmations"`
+	PendingCredits []detailCredit        `json:"pending_credits"`
+	EvidenceMedia  []detailEvidenceMedia `json:"evidence_media"`
+}
+
+// detailEvidenceMedia decodes one attached-evidence manifest entry.
+type detailEvidenceMedia struct {
+	MediaURI    string `json:"media_uri"`
+	ObjectiveID string `json:"objective_id"`
+	UnitID      string `json:"unit_id"`
+	RecipientID string `json:"recipient_id"`
 }
 
 type detailCredit struct {

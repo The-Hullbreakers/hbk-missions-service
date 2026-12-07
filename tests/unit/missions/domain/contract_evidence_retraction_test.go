@@ -57,6 +57,33 @@ func TestRemoveEvidence_SurvivesRejection(t *testing.T) {
 	require.True(t, contract.EvidenceRemoved(removed))
 }
 
+// TEST-0083-DOM-107: manifest derivation from staged credits picks the
+// same coordinates regardless of the incoming slice order — the credit
+// with the lowest confirmation id wins deterministically.
+func TestAttachedEvidence_DerivedCoordinatesDeterministic(t *testing.T) {
+	// Arrange — two staged credits share one URI with different units.
+	offer := domain.NewMissionOffer("offer-1", "BOUNTY_HUNTING", "season-1")
+	uri := domain.MediaURI("evidence/contract-1/shared")
+	credits := func(first domain.MeritCredit) []domain.MeritCredit {
+		second := domain.MeritCredit{RecipientID: "player-1", MediaURI: uri,
+			ObjectiveID: "objective-1", UnitID: "unit-2", ConfirmationID: "contract-1:objective-1:unit-2:player-1"}
+		return []domain.MeritCredit{first, second}
+	}
+	low := domain.MeritCredit{RecipientID: "player-1", MediaURI: uri,
+		ObjectiveID: "objective-1", UnitID: "unit-1", ConfirmationID: "contract-1:objective-1:unit-1:player-1"}
+
+	// Act — derive from both orderings.
+	a := domain.NewMissionContractFromState("contract-1", offer, []string{"player-1"},
+		domain.ContractInProgress, true, "", "season-1", nil, nil, credits(low))
+	b := domain.NewMissionContractFromState("contract-1", offer, []string{"player-1"},
+		domain.ContractInProgress, true, "", "season-1", nil, nil,
+		[]domain.MeritCredit{credits(low)[1], credits(low)[0]})
+
+	// Assert — both pick unit-1's coordinates.
+	require.Equal(t, "unit-1", a.AttachedEvidence()[0].UnitID)
+	require.Equal(t, "unit-1", b.AttachedEvidence()[0].UnitID)
+}
+
 // TEST-0081-DOM-002: the persisted retraction set round-trips through the
 // restore path mapToContract uses, so a reloaded contract still denies the
 // retracted reference.
@@ -73,7 +100,7 @@ func TestRemoveEvidence_RestoredContractStaysRetracted(t *testing.T) {
 
 	// Assert
 	require.True(t, reloaded.EvidenceRemoved(uri))
-	require.False(t, reloaded.CanReadOwnEvidence(contractMember(t, "player-1"), uri))
+	require.False(t, reloaded.CanReadContractEvidence(contractMember(t, "player-1"), uri))
 }
 
 // TEST-0080-DOM-008: a reference flagged removed can never be re-staged —

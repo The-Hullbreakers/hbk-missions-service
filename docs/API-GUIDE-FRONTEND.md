@@ -378,7 +378,7 @@ Errores: `FORBIDDEN` (403), `CONTRACT_NOT_IN_PROGRESS` (422), `INVALID_REQUEST` 
 
 `POST /api/v1/missions/contracts/{contract_id}/evidence/media-url`
 
-Emite una URL firmada de descarga (GET, ~15 min). **Solo `admin`/`moderator`** — los roster members reciben `403`.
+Emite una URL firmada de descarga (GET, ~15 min). Requiere `admin`/`moderator` **o** roster member activo del contrato — el member puede leer cualquier `media_uri` adjuntado a la evidencia del contrato (incluida la subida por teammates) en cualquier estado del contrato. Objetos del prefijo nunca adjuntados o retractados resuelven `403` para members; `player-9` ajeno al roster recibe `403`.
 
 **Request**
 
@@ -463,11 +463,14 @@ Devuelve el detalle completo del contrato para informar la adjudicación. **Solo
   "confirmations": ["unit-1"],
   "pending_credits": [
     { "objective_id": "objective-1", "unit_id": "unit-1", "recipient_id": "player-1", "amount": 100, "media_uri": "evidence/contract-1/abc-123" }
+  ],
+  "evidence_media": [
+    { "media_uri": "evidence/contract-1/abc-123", "objective_id": "objective-1", "unit_id": "unit-1", "recipient_id": "player-1" }
   ]
 }
 ```
 
-`media_uri` es la referencia del objeto de evidencia — los bytes se descargan con `evidence/media-url` (sección 7b). Cuando un crédito fue retractado vía `DELETE .../evidence/{object_id}` (sección 7c) el item incluye `"removed": true` y el objeto ya no resuelve `media-url`. Errores: `401` sin sesión, `403 FORBIDDEN`, `404 CONTRACT_NOT_FOUND`.
+`media_uri` es la referencia del objeto de evidencia — los bytes se descargan con `evidence/media-url` (sección 7b). `evidence_media` lista toda la evidencia adjuntada del contrato (manifiesto `{media_uri, objective_id, unit_id, recipient_id}`) — se expone también en la proyección del member, que puede leer cualquier entrada adjuntada; medios retractados o de unidades rechazadas por verdict no aparecen. Cuando un crédito fue retractado vía `DELETE .../evidence/{object_id}` (sección 7c) el item incluye `"removed": true` y el objeto ya no resuelve `media-url`. Errores: `401` sin sesión, `403 FORBIDDEN`, `404 CONTRACT_NOT_FOUND`.
 
 ---
 

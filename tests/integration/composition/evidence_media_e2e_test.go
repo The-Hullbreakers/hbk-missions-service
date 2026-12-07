@@ -15,7 +15,8 @@ import (
 )
 
 // Evidence media journey (critical path): upload grant → evidence with
-// media_uri → reviewer read grant; members stay denied.
+// media_uri → member and reviewer read grants; unattached media stays
+// denied to members.
 func TestEvidenceMediaJourney_EndToEnd(t *testing.T) {
 	ctx := t.Context()
 	client, err := missiondynamo.NewDynamoDBClient(ctx, "us-east-1", dynamodbTestEndpoint())
@@ -145,14 +146,15 @@ func TestEvidenceMediaJourney_EndToEnd(t *testing.T) {
 		require.Failf(t, "unexpected failure", "media-url member pending review: expected 200, got %d %v", status, body)
 	}
 
-	// Once adjudicated, the credit is no longer pending: member readback is
-	// denied while the reviewer keeps access.
+	// Once adjudicated, the attached evidence stays readable for the member
+	// — the manifest is evidence history in any state — and the reviewer
+	// keeps access.
 	if status, body := post(reviewer, "/api/v1/missions/contracts/"+contractID+"/approve", `{}`); status != http.StatusOK {
 		require.Failf(t, "unexpected failure", "approve: expected 200, got %d %v", status, body)
 	}
 	if status, _ := post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/media-url",
-		`{"media_uri":"`+mediaURI+`"}`); status != http.StatusForbidden {
-		require.Failf(t, "unexpected failure", "media-url member adjudicated: expected 403, got %d", status)
+		`{"media_uri":"`+mediaURI+`"}`); status != http.StatusOK {
+		require.Failf(t, "unexpected failure", "media-url member adjudicated: expected 200, got %d", status)
 	}
 	if status, body := post(reviewer, "/api/v1/missions/contracts/"+contractID+"/evidence/media-url",
 		`{"media_uri":"`+mediaURI+`"}`); status != http.StatusOK {
@@ -160,10 +162,10 @@ func TestEvidenceMediaJourney_EndToEnd(t *testing.T) {
 	}
 }
 
-// Member readback is solo-only: on a real team contract every staged credit
-// carries the team recipient, so no roster member obtains a read grant —
-// while reviewers keep full access.
-func TestEvidenceMediaJourney_TeamMemberDeniedReadback(t *testing.T) {
+// Attached evidence is contract-scoped: on a real team contract every
+// staged credit carries the team recipient, and every active roster member
+// obtains a read grant for the team-staged media — as do reviewers.
+func TestEvidenceMediaJourney_TeamMembersReadAttachedEvidence(t *testing.T) {
 	ctx := t.Context()
 	client, err := missiondynamo.NewDynamoDBClient(ctx, "us-east-1", dynamodbTestEndpoint())
 	require.NoError(t, err)
@@ -215,12 +217,12 @@ func TestEvidenceMediaJourney_TeamMemberDeniedReadback(t *testing.T) {
 	}
 	mediaBody := `{"media_uri":"evidence/contract-team/e1"}`
 
-	// Both active team members are denied readback of the team-staged media.
-	if status := post(token("player-1"), mediaBody); status != http.StatusForbidden {
-		require.Failf(t, "unexpected failure", "media-url team member player-1: expected 403, got %d", status)
+	// Both active team members read the team-staged media.
+	if status := post(token("player-1"), mediaBody); status != http.StatusOK {
+		require.Failf(t, "unexpected failure", "media-url team member player-1: expected 200, got %d", status)
 	}
-	if status := post(token("player-2"), mediaBody); status != http.StatusForbidden {
-		require.Failf(t, "unexpected failure", "media-url team member player-2: expected 403, got %d", status)
+	if status := post(token("player-2"), mediaBody); status != http.StatusOK {
+		require.Failf(t, "unexpected failure", "media-url team member player-2: expected 200, got %d", status)
 	}
 	// The reviewer still reads the same contract media.
 	if status := post(token("ops-1", "moderator"), mediaBody); status != http.StatusOK {
