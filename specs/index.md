@@ -13,13 +13,13 @@
 | Change | Canonical action | Risk | Status |
 | --- | --- | --- | --- |
 | [CHG-0043-racing-catalog-deployment](./changes/CHG-0043-racing-catalog-deployment/change.md) | Modify `mission-board` deployment catalog | L2 | locally verified; deployment pending |
-| [CHG-0084-preview-remote-users-roster](./changes/CHG-0084-preview-remote-users-roster/change.md) | No canonical change — remote users-table source and HandlerName rosters for the season preview loader | L2 | implementation verified; PR pending |
 
 
 ## Archived Changes
 
 | Change | Canonical action | Risk | Archived |
 | --- | --- | --- | --- |
+| [CHG-0084-preview-remote-users-roster](./changes/archive/2026/CHG-0084-preview-remote-users-roster/change.md) | No canonical change — remote users-table source and HandlerName rosters for the season preview loader | L2 | 2026-12-07 |
 | [CHG-0083-contract-evidence-gallery](./changes/archive/2026/CHG-0083-contract-evidence-gallery/change.md) | Modify `mission-contract-fulfillment` | L2 | 2026-12-06 |
 | [BUG-0082-evidence-verdict-marker-integrity](./changes/archive/2026/BUG-0082-evidence-verdict-marker-integrity/change.md) | Modify `mission-contract-fulfillment` | L2 | 2026-12-06 |
 | [BUG-0081-evidence-retraction-integrity](./changes/archive/2026/BUG-0081-evidence-retraction-integrity/change.md) | Modify `mission-contract-fulfillment` | L3 | 2026-12-06 |

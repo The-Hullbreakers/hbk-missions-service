@@ -1,10 +1,10 @@
 ---
 change_id: CHG-0084
 title: Season preview rosters from real HandlerName users on a remote users table
-status: active
-archive_path: specs/changes/CHG-0084-preview-remote-users-roster/
-verified_at:
-source_revision: bc2789eec72fcf4e40ecd563c06378bdd9cd96b3
+status: archived
+archive_path: specs/changes/archive/2026/CHG-0084-preview-remote-users-roster/
+verified_at: 2026-12-07
+source_revision: 5abf88b9c7af92dd05f746736cc9d39ad015db0e
 risk: L2
 canonical_action: not_affected
 canonical_paths:
