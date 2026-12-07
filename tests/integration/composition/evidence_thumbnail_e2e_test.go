@@ -80,12 +80,17 @@ func TestEvidenceThumbnailJourney_EndToEnd(t *testing.T) {
 		require.Failf(t, "unexpected failure", "start: expected 200, got %d %v", status, body)
 	}
 
-	// Original upload grant, then the thumbnail grant derived from it.
+	// Original upload grant, then the evidence is staged so the member's
+	// parent is manifest-attached.
 	status, body = post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/upload-url",
 		`{"content_type":"image/png","content_length":1048576}`)
 	require.Equal(t, http.StatusCreated, status)
 	mediaURI, _ := body["media_uri"].(string)
 	blobs.contentTypes[mediaURI] = "image/png"
+
+	status, body = post(player, "/api/v1/missions/contracts/"+contractID+"/evidence",
+		`{"objective_id":"objective-1","unit_id":"unit-1","season_id":"season-1","media_uri":"`+mediaURI+`"}`)
+	require.Equal(t, http.StatusCreated, status)
 
 	status, body = post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/thumbnail-url",
 		`{"media_uri":"`+mediaURI+`","content_type":"image/webp","content_length":4096}`)
@@ -94,21 +99,23 @@ func TestEvidenceThumbnailJourney_EndToEnd(t *testing.T) {
 	require.Equal(t, mediaURI+".thumb", thumbURI)
 	require.Contains(t, body["upload_url"], ".thumb")
 
-	// Video thumbnails and foreign parents are rejected.
-	if status, _ := post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/thumbnail-url",
-		`{"media_uri":"`+mediaURI+`","content_type":"video/mp4","content_length":1024}`); status != http.StatusBadRequest {
-		require.Failf(t, "unexpected failure", "thumbnail-url video: expected 400, got %d", status)
+	// Grant rejections: a member cannot thumbnail an unattached reference
+	// (the manifest gate fires before storage); a second grant for the
+	// stored .thumb key is write-once; video types and foreign prefixes
+	// stay rejected.
+	for _, tc := range []struct {
+		body   string
+		status int
+	}{
+		{`{"media_uri":"evidence/` + contractID + `/ghost","content_type":"image/webp","content_length":1024}`, http.StatusForbidden},
+		{`{"media_uri":"` + mediaURI + `","content_type":"image/webp","content_length":4096}`, http.StatusUnprocessableEntity},
+		{`{"media_uri":"` + mediaURI + `","content_type":"video/mp4","content_length":1024}`, http.StatusBadRequest},
+		{`{"media_uri":"evidence/other/x","content_type":"image/webp","content_length":1024}`, http.StatusUnprocessableEntity},
+	} {
+		if got, _ := post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/thumbnail-url", tc.body); got != tc.status {
+			require.Failf(t, "unexpected failure", "thumbnail-url %s: expected %d, got %d", tc.body, tc.status, got)
+		}
 	}
-	if status, _ := post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/thumbnail-url",
-		`{"media_uri":"evidence/other/x","content_type":"image/webp","content_length":1024}`); status != http.StatusUnprocessableEntity {
-		require.Failf(t, "unexpected failure", "thumbnail-url foreign: expected 422, got %d", status)
-	}
-
-	// Stage the evidence, then read the thumbnail variant as member and
-	// reviewer — media_kind echoes the parent's content type.
-	status, body = post(player, "/api/v1/missions/contracts/"+contractID+"/evidence",
-		`{"objective_id":"objective-1","unit_id":"unit-1","season_id":"season-1","media_uri":"`+mediaURI+`"}`)
-	require.Equal(t, http.StatusCreated, status)
 
 	status, body = post(player, "/api/v1/missions/contracts/"+contractID+"/evidence/media-url",
 		`{"media_uri":"`+mediaURI+`","variant":"thumbnail"}`)

@@ -30,9 +30,15 @@ type EvidenceUploadPresigner interface {
 	PresignUpload(key, contentType string, maxBytes int64) (UploadGrant, error)
 }
 
+// EvidenceObjectExistence reports whether an evidence object is stored —
+// the minimal port a use case needs when existence alone gates a decision.
+type EvidenceObjectExistence interface {
+	Exists(uri domain.MediaURI) (bool, error)
+}
+
 // EvidenceObjectReader verifies stored evidence and issues read grants.
 type EvidenceObjectReader interface {
-	Exists(uri domain.MediaURI) (bool, error)
+	EvidenceObjectExistence
 	PresignRead(uri domain.MediaURI) (ReadGrant, error)
 }
 
@@ -51,7 +57,7 @@ type EvidenceObjectRemover interface {
 // port the removal use case consumes: staged media is flagged then deleted,
 // while an uploaded object no pending credit references is deleted outright.
 type EvidenceObjectStore interface {
-	Exists(uri domain.MediaURI) (bool, error)
+	EvidenceObjectExistence
 	Delete(uri domain.MediaURI) error
 }
 

@@ -11,12 +11,13 @@ import (
 )
 
 // TEST-0085-APP-001: an authorized member receives an upload grant bound
-// to the derived thumbnail key and the thumbnail size bound.
+// to the derived thumbnail key and the thumbnail size bound — the parent
+// is attached contract evidence and stored.
 func TestRequestEvidenceThumbnailHandler_MemberReceivesGrant(t *testing.T) {
-	contract := newInProgressContract()
-	store := &fakeEvidenceStore{}
+	contract := stagedMediaContract(t)
+	store, _ := storedEvidence("contract-1", "abc-123")
 	handler := application.NewRequestEvidenceThumbnailHandler(
-		fixedContractStore{contract: contract}, store)
+		fixedContractStore{contract: contract}, store, store)
 
 	grant, err := handler.Handle(testIdentity(t, "player-1", nil),
 		"contract-1", "evidence/contract-1/abc-123", "image/webp", 4096)
@@ -34,7 +35,7 @@ func TestRequestEvidenceThumbnailHandler_MemberReceivesGrant(t *testing.T) {
 func TestRequestEvidenceThumbnailHandler_RejectsForeignMediaURI(t *testing.T) {
 	store := &fakeEvidenceStore{}
 	handler := application.NewRequestEvidenceThumbnailHandler(
-		fixedContractStore{contract: newInProgressContract()}, store)
+		fixedContractStore{contract: stagedMediaContract(t)}, store, store)
 
 	_, err := handler.Handle(testIdentity(t, "player-1", nil),
 		"contract-1", "evidence/contract-2/abc", "image/webp", 4096)
@@ -48,10 +49,10 @@ func TestRequestEvidenceThumbnailHandler_RejectsForeignMediaURI(t *testing.T) {
 func TestRequestEvidenceThumbnailHandler_RejectsNonImageType(t *testing.T) {
 	store := &fakeEvidenceStore{}
 	handler := application.NewRequestEvidenceThumbnailHandler(
-		fixedContractStore{contract: newInProgressContract()}, store)
+		fixedContractStore{contract: stagedMediaContract(t)}, store, store)
 
 	_, err := handler.Handle(testIdentity(t, "player-1", nil),
-		"contract-1", "evidence/contract-1/abc", "video/mp4", 4096)
+		"contract-1", "evidence/contract-1/abc-123", "video/mp4", 4096)
 
 	require.ErrorIs(t, err, domain.ErrMediaTypeNotAllowed)
 	require.Empty(t, store.uploadKey)
@@ -62,10 +63,10 @@ func TestRequestEvidenceThumbnailHandler_RejectsNonImageType(t *testing.T) {
 func TestRequestEvidenceThumbnailHandler_RejectsOversize(t *testing.T) {
 	store := &fakeEvidenceStore{}
 	handler := application.NewRequestEvidenceThumbnailHandler(
-		fixedContractStore{contract: newInProgressContract()}, store)
+		fixedContractStore{contract: stagedMediaContract(t)}, store, store)
 
 	_, err := handler.Handle(testIdentity(t, "player-1", nil),
-		"contract-1", "evidence/contract-1/abc", "image/webp",
+		"contract-1", "evidence/contract-1/abc-123", "image/webp",
 		application.EvidenceThumbnailMaxBytes+1)
 
 	require.ErrorIs(t, err, domain.ErrEvidenceUploadTooLarge)
@@ -77,10 +78,10 @@ func TestRequestEvidenceThumbnailHandler_RejectsOversize(t *testing.T) {
 func TestRequestEvidenceThumbnailHandler_RejectsOutsider(t *testing.T) {
 	store := &fakeEvidenceStore{}
 	handler := application.NewRequestEvidenceThumbnailHandler(
-		fixedContractStore{contract: newInProgressContract()}, store)
+		fixedContractStore{contract: stagedMediaContract(t)}, store, store)
 
 	_, err := handler.Handle(testIdentity(t, "player-9", nil),
-		"contract-1", "evidence/contract-1/abc", "image/webp", 4096)
+		"contract-1", "evidence/contract-1/abc-123", "image/webp", 4096)
 
 	require.ErrorIs(t, err, domain.ErrCallerNotAuthorized)
 	require.Empty(t, store.uploadKey)
@@ -93,10 +94,10 @@ func TestRequestEvidenceThumbnailHandler_RejectsNotInProgress(t *testing.T) {
 	contract := domain.NewMissionContract("contract-1", offer, []string{"player-1"})
 	store := &fakeEvidenceStore{}
 	handler := application.NewRequestEvidenceThumbnailHandler(
-		fixedContractStore{contract: contract}, store)
+		fixedContractStore{contract: contract}, store, store)
 
 	_, err := handler.Handle(testIdentity(t, "player-1", nil),
-		"contract-1", "evidence/contract-1/abc", "image/webp", 4096)
+		"contract-1", "evidence/contract-1/abc-123", "image/webp", 4096)
 
 	require.ErrorIs(t, err, domain.ErrContractNotInProgress)
 	require.Empty(t, store.uploadKey)
@@ -105,11 +106,14 @@ func TestRequestEvidenceThumbnailHandler_RejectsNotInProgress(t *testing.T) {
 // TEST-0085-APP-007: without a presigner the grant resolves
 // ErrEvidenceMediaInvalid — evidence storage is not configured.
 func TestRequestEvidenceThumbnailHandler_NilPresignerRejected(t *testing.T) {
+	store, _ := storedEvidence("contract-1", "abc-123")
 	handler := application.NewRequestEvidenceThumbnailHandler(
-		fixedContractStore{contract: newInProgressContract()}, nil)
+		fixedContractStore{contract: stagedMediaContract(t)}, store, nil)
+	reviewer, err := domain.NewCallerIdentity("ops-1", []string{"moderator"}, nil)
+	require.NoError(t, err)
 
-	_, err := handler.Handle(testIdentity(t, "player-1", nil),
-		"contract-1", "evidence/contract-1/abc", "image/webp", 4096)
+	_, err = handler.Handle(reviewer, "contract-1",
+		"evidence/contract-1/abc-123", "image/webp", 4096)
 
 	require.ErrorIs(t, err, domain.ErrEvidenceMediaInvalid)
 }
@@ -117,10 +121,10 @@ func TestRequestEvidenceThumbnailHandler_NilPresignerRejected(t *testing.T) {
 // TEST-0085-APP-008: contract-store failures propagate unchanged.
 func TestRequestEvidenceThumbnailHandler_PropagatesStoreError(t *testing.T) {
 	handler := application.NewRequestEvidenceThumbnailHandler(
-		failingContractStore{}, &fakeEvidenceStore{})
+		failingContractStore{}, &fakeEvidenceStore{}, &fakeEvidenceStore{})
 
 	_, err := handler.Handle(testIdentity(t, "player-1", nil),
-		"contract-1", "evidence/contract-1/abc", "image/webp", 4096)
+		"contract-1", "evidence/contract-1/abc-123", "image/webp", 4096)
 
 	require.Error(t, err)
 }
@@ -128,12 +132,15 @@ func TestRequestEvidenceThumbnailHandler_PropagatesStoreError(t *testing.T) {
 // TEST-0085-APP-009: presigner failures propagate unchanged.
 func TestRequestEvidenceThumbnailHandler_PropagatesPresignError(t *testing.T) {
 	broken := errors.New("presign failed")
+	store, _ := storedEvidence("contract-1", "abc-123")
+	store.uploadErr = broken
 	handler := application.NewRequestEvidenceThumbnailHandler(
-		fixedContractStore{contract: newInProgressContract()},
-		&fakeEvidenceStore{uploadErr: broken})
+		fixedContractStore{contract: stagedMediaContract(t)}, store, store)
+	reviewer, err := domain.NewCallerIdentity("ops-1", []string{"moderator"}, nil)
+	require.NoError(t, err)
 
-	_, err := handler.Handle(testIdentity(t, "player-1", nil),
-		"contract-1", "evidence/contract-1/abc", "image/webp", 4096)
+	_, err = handler.Handle(reviewer, "contract-1",
+		"evidence/contract-1/abc-123", "image/webp", 4096)
 
 	require.ErrorIs(t, err, broken)
 }

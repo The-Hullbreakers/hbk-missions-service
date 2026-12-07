@@ -9,10 +9,11 @@ import (
 )
 
 // TEST-0085-HTTP-001: the thumbnail-url route issues a 201 grant bound to
-// the derived .thumb key under the contract prefix.
+// the derived .thumb key under the contract prefix — the member's parent
+// is attached contract evidence and stored.
 func TestThumbnailURLEndpoint_GrantIssued(t *testing.T) {
-	blobs := &evidenceBlobFake{}
-	server := newMediaTestServer(roleSessionFake{playerID: "player-1"}, inProgressContract(), blobs)
+	blobs := &evidenceBlobFake{exists: map[string]bool{"evidence/contract-1/abc": true}}
+	server := newMediaTestServer(roleSessionFake{playerID: "player-1"}, stagedMediaContract(t), blobs)
 	defer server.Close()
 
 	resp := postTo(t, server,
@@ -61,6 +62,50 @@ func TestThumbnailURLEndpoint_RejectsOversize(t *testing.T) {
 	_ = json.NewDecoder(resp.Body).Decode(&body)
 	require.Equal(t, "INVALID_REQUEST", body["code"])
 	require.False(t, blobs.presign)
+}
+
+// TEST-0085-HTTP-009: a member requesting a thumbnail for an unattached
+// reference is FORBIDDEN — the manifest gate fires before storage so
+// members cannot probe contract-prefix keys.
+func TestThumbnailURLEndpoint_MemberDeniedUnattached(t *testing.T) {
+	blobs := &evidenceBlobFake{exists: map[string]bool{"evidence/contract-1/abc": true}}
+	server := newMediaTestServer(roleSessionFake{playerID: "player-1"}, stagedMediaContract(t), blobs)
+	defer server.Close()
+
+	resp := postTo(t, server,
+		"/api/v1/missions/contracts/contract-1/evidence/thumbnail-url",
+		`{"media_uri":"evidence/contract-1/other","content_type":"image/webp","content_length":1024}`)
+	defer resp.Body.Close()
+
+	require.Equal(t, http.StatusForbidden, resp.StatusCode)
+	require.False(t, blobs.presign)
+}
+
+// TEST-0085-HTTP-010: attached media with no stored parent object and an
+// already-stored thumbnail both resolve EVIDENCE_MEDIA_INVALID — grants
+// never mint phantom targets and thumbnails are write-once.
+func TestThumbnailURLEndpoint_PhantomAndWriteOnce(t *testing.T) {
+	blobs := &evidenceBlobFake{}
+	server := newMediaTestServer(roleSessionFake{playerID: "player-1"}, stagedMediaContract(t), blobs)
+
+	resp := postTo(t, server,
+		"/api/v1/missions/contracts/contract-1/evidence/thumbnail-url",
+		`{"media_uri":"evidence/contract-1/abc","content_type":"image/webp","content_length":1024}`)
+	resp.Body.Close()
+	require.Equal(t, http.StatusUnprocessableEntity, resp.StatusCode)
+	server.Close()
+
+	taken := &evidenceBlobFake{exists: map[string]bool{
+		"evidence/contract-1/abc": true, "evidence/contract-1/abc.thumb": true}}
+	server = newMediaTestServer(roleSessionFake{playerID: "player-1"}, stagedMediaContract(t), taken)
+	defer server.Close()
+
+	resp = postTo(t, server,
+		"/api/v1/missions/contracts/contract-1/evidence/thumbnail-url",
+		`{"media_uri":"evidence/contract-1/abc","content_type":"image/webp","content_length":1024}`)
+	defer resp.Body.Close()
+	require.Equal(t, http.StatusUnprocessableEntity, resp.StatusCode)
+	require.False(t, taken.presign)
 }
 
 // TEST-0085-HTTP-004: a foreign-contract parent reference resolves

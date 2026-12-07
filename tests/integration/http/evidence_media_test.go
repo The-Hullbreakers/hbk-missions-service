@@ -76,7 +76,7 @@ func inProgressContract() *domain.MissionContract {
 
 func newMediaTestServer(session roleSessionFake, contract *domain.MissionContract, blobs *evidenceBlobFake) *httptest.Server {
 	upload := application.NewRequestEvidenceUploadHandler(fixedContractStore{contract: contract}, blobs, 50<<20)
-	thumbnail := application.NewRequestEvidenceThumbnailHandler(fixedContractStore{contract: contract}, blobs)
+	thumbnail := application.NewRequestEvidenceThumbnailHandler(fixedContractStore{contract: contract}, blobs, blobs)
 	read := application.NewRequestEvidenceReadHandler(fixedContractStore{contract: contract}, blobs)
 	auth := missionhttp.NewAuthMiddleware(session)
 

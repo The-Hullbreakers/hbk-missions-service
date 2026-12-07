@@ -32,7 +32,17 @@ func AllowedThumbnailType(contentType string) bool {
 }
 
 // thumbnailKeySuffix marks the derived thumbnail of an evidence object.
+// The suffix is reserved: a reference ending in it is a derived key, never
+// admissible as attachable evidence media — admitting one would let a
+// caller-named reference collide with a parent's derived thumbnail key.
 const thumbnailKeySuffix = ".thumb"
+
+// IsThumbnail reports whether this reference carries the reserved
+// derived-thumbnail suffix. Attach boundaries reject such references so no
+// legitimate evidence URI can equal a derived thumbnail key.
+func (u MediaURI) IsThumbnail() bool {
+	return strings.HasSuffix(string(u), thumbnailKeySuffix)
+}
 
 // Thumbnail returns the derived thumbnail reference for this media URI — the
 // same contract prefix and object id plus the thumbnail suffix. The suffix

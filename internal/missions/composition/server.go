@@ -39,7 +39,7 @@ func NewServer(cfg Config) (http.Handler, error) {
 	}
 	confirmApp := application.NewConfirmObjectiveHandlerWithEvidence(contractStore, contractStore, seasonStore, cfg.Evidence)
 	uploadApp := application.NewRequestEvidenceUploadHandler(contractStore, cfg.Evidence, maxBytes)
-	thumbnailApp := application.NewRequestEvidenceThumbnailHandler(contractStore, cfg.Evidence)
+	thumbnailApp := application.NewRequestEvidenceThumbnailHandler(contractStore, cfg.Evidence, cfg.Evidence)
 	readApp := application.NewRequestEvidenceReadHandler(contractStore, cfg.Evidence)
 	removeApp := application.NewRemoveEvidenceHandler(contractStore, contractStore, contractStore, cfg.Evidence).
 		WithDeleteFailureReporter(evidenceDeleteFailure)

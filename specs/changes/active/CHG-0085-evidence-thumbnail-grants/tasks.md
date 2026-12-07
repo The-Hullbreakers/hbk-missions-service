@@ -82,6 +82,33 @@ updated: 2026-12-07
         outside this session's registered owned scope — recorded for the
         final review / main-session follow-up.
       - Clean-up gate: no routed refactor remains.
+- [x] T-085-08 — Security repair (independent review FINDINGS: 1 Medium,
+      2 Low; 2026-12-07):
+      - RED recorded: domain tests failed to build —
+        `thumb.IsThumbnail undefined`; application tests failed to build —
+        `too many arguments in call to NewRequestEvidenceThumbnailHandler`.
+        Gate 3 (repair scope): pass — tests demand the new domain rule,
+        the focused port, and the new gate behavior.
+      - M1 GREEN: `RequestEvidenceThumbnailHandler` gained
+        `EvidenceObjectExistence`; member manifest gate
+        (`CanReadContractEvidence`) before storage probes, reviewer bypass
+        mirroring upload-url's `canAdjudicate`, retraction denial for all
+        callers, parent `Exists` requirement, write-once `.thumb` check;
+        `reloadContract` for manifest freshness; `.thumb` parents rejected.
+      - L1 GREEN: `.thumb` suffix reserved — `confirm`/`ReplaceEvidence`
+        reject with `ErrEvidenceMediaInvalid`; `attachEvidence`/
+        `RestoreEvidenceMedia` skip `.thumb` entries.
+      - L2 + Info: residual risks documented in design.md — presigned PUTs
+        rely on the declared bound like upload-url; no S3 POST policies.
+      - Boundary: `evidence_thumbnail_test.go` (member unattached 403,
+        phantom/write-once 422) + e2e journey reordered (attach → grant →
+        rejections → variant read → dual delete).
+      - Verification: `go test ./tests/unit/...` all ok;
+        `go test -p=1 ./tests/integration/...` all ok on chg-0085
+        containers (18085/14585); `tools/validate-sdd-change.sh` →
+        `SDD validation passed` (gofmt, vet, unit, integration, `-race`,
+        coverage: project 90.13%, domain 95.25%, application 92.31%);
+        all maintained files <150 lines.
 - [ ] Final review — registry → `ready-for-final-review` with head_sha;
       consolidation/archive/PR belong to the main session after human
       approval.
