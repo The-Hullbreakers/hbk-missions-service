@@ -28,6 +28,10 @@ The repository is in Gate 1. The active change is [CHG-0001 — Initialize missi
 - [Critical E2E plan](../specs/changes/active/CHG-0001-initialize-missions-platform/critical-e2e.md)
 - [Mutation testing plan](../specs/changes/active/CHG-0001-initialize-missions-platform/mutation-report.md)
 
+## Operations And Authoring
+
+- [AI Mission Catalog Authoring](AI-MISSION-CATALOG-AUTHORING.md)
+
 ## Quality
 
 - [Testing Strategy](TESTING.md)

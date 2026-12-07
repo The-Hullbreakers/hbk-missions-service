@@ -11,6 +11,11 @@ Los catálogos de carreras, PvP, competitivo y equipo anteriores fueron retirado
 No vuelven a entrar por la ruta predeterminada y no deben copiarse aquí salvo una
 nueva decisión de catálogo.
 
+Para generar nuevas misiones SOLO/TEAM con ayuda de IA, sigue la guía
+[AI Mission Catalog Authoring](../docs/AI-MISSION-CATALOG-AUTHORING.md).
+La misión introductoria First Blood se mantiene manualmente y está fuera del
+alcance de generación automática.
+
 ## Carga completa en la aplicación local
 
 ```sh
