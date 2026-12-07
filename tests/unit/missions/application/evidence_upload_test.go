@@ -10,56 +10,6 @@ import (
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
 )
 
-// fakeEvidenceStore is a hand-written double for the evidence blob ports.
-type fakeEvidenceStore struct {
-	exists     map[string]bool
-	existsErr  error
-	uploadErr  error
-	readErr    error
-	deleteErr  error
-	uploadKey  string
-	uploadCT   string
-	uploadMax  int64
-	readURI    domain.MediaURI
-	deletedURI domain.MediaURI
-}
-
-func (f *fakeEvidenceStore) PresignUpload(key, contentType string, maxBytes int64) (application.UploadGrant, error) {
-	f.uploadKey, f.uploadCT, f.uploadMax = key, contentType, maxBytes
-	return application.UploadGrant{URL: "https://signed.example/upload", MediaURI: domain.MediaURI(key)}, f.uploadErr
-}
-
-func (f *fakeEvidenceStore) Exists(uri domain.MediaURI) (bool, error) {
-	if f.existsErr != nil {
-		return false, f.existsErr
-	}
-	return f.exists[string(uri)], nil
-}
-
-// storedEvidence returns a fake evidence store where the given contract's
-// object keys are already uploaded, plus the matching media URIs.
-func storedEvidence(contractID string, objects ...string) (*fakeEvidenceStore, []string) {
-	store := &fakeEvidenceStore{exists: map[string]bool{}}
-	uris := make([]string, 0, len(objects))
-	for _, object := range objects {
-		uri := "evidence/" + contractID + "/" + object
-		store.exists[uri] = true
-		uris = append(uris, uri)
-	}
-	return store, uris
-}
-
-func (f *fakeEvidenceStore) PresignRead(uri domain.MediaURI) (application.ReadGrant, error) {
-	f.readURI = uri
-	return application.ReadGrant{URL: "https://signed.example/read"}, f.readErr
-}
-
-func (f *fakeEvidenceStore) Delete(uri domain.MediaURI) error {
-	f.deletedURI = uri
-	delete(f.exists, string(uri))
-	return f.deleteErr
-}
-
 func TestRequestEvidenceUploadHandler_MemberReceivesGrant(t *testing.T) {
 	contract := newInProgressContract()
 	store := &fakeEvidenceStore{}

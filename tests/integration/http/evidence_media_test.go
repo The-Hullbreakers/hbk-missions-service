@@ -12,10 +12,12 @@ import (
 	missionhttp "github.com/hbk/hbk-missions-service/internal/missions/interface/http"
 )
 
-// evidenceBlobFake implements both evidence blob ports for boundary tests.
+// evidenceBlobFake implements the evidence blob ports for boundary tests;
+// contentTypes supplies the stored object's media kind for Stat.
 type evidenceBlobFake struct {
-	exists  map[string]bool
-	presign bool
+	exists       map[string]bool
+	contentTypes map[string]string
+	presign      bool
 }
 
 func (f *evidenceBlobFake) PresignUpload(key, _ string, _ int64) (application.UploadGrant, error) {
@@ -29,6 +31,14 @@ func (f *evidenceBlobFake) Exists(uri domain.MediaURI) (bool, error) {
 
 func (f *evidenceBlobFake) PresignRead(uri domain.MediaURI) (application.ReadGrant, error) {
 	return application.ReadGrant{URL: "https://signed.example/read?key=" + string(uri)}, nil
+}
+
+// Stat reports the stored object's metadata for the media_kind response.
+func (f *evidenceBlobFake) Stat(uri domain.MediaURI) (application.ObjectStat, error) {
+	return application.ObjectStat{
+		Exists:      f.exists[string(uri)],
+		ContentType: f.contentTypes[string(uri)],
+	}, nil
 }
 
 // Delete drops the object from the fake backend, mirroring a real blob delete.
@@ -66,12 +76,15 @@ func inProgressContract() *domain.MissionContract {
 
 func newMediaTestServer(session roleSessionFake, contract *domain.MissionContract, blobs *evidenceBlobFake) *httptest.Server {
 	upload := application.NewRequestEvidenceUploadHandler(fixedContractStore{contract: contract}, blobs, 50<<20)
+	thumbnail := application.NewRequestEvidenceThumbnailHandler(fixedContractStore{contract: contract}, blobs)
 	read := application.NewRequestEvidenceReadHandler(fixedContractStore{contract: contract}, blobs)
 	auth := missionhttp.NewAuthMiddleware(session)
 
 	mux := http.NewServeMux()
 	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence/upload-url",
 		auth.Authenticate(missionhttp.RequestEvidenceUploadHandler(upload)))
+	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence/thumbnail-url",
+		auth.Authenticate(missionhttp.RequestEvidenceThumbnailHandler(thumbnail)))
 	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence/media-url",
 		auth.Authenticate(missionhttp.RequestEvidenceReadHandler(read)))
 	return httptest.NewServer(mux)

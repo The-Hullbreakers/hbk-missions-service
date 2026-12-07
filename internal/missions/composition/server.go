@@ -37,9 +37,9 @@ func NewServer(cfg Config) (http.Handler, error) {
 	if maxBytes <= 0 {
 		maxBytes = 50 << 20
 	}
-
 	confirmApp := application.NewConfirmObjectiveHandlerWithEvidence(contractStore, contractStore, seasonStore, cfg.Evidence)
 	uploadApp := application.NewRequestEvidenceUploadHandler(contractStore, cfg.Evidence, maxBytes)
+	thumbnailApp := application.NewRequestEvidenceThumbnailHandler(contractStore, cfg.Evidence)
 	readApp := application.NewRequestEvidenceReadHandler(contractStore, cfg.Evidence)
 	removeApp := application.NewRemoveEvidenceHandler(contractStore, contractStore, contractStore, cfg.Evidence).
 		WithDeleteFailureReporter(evidenceDeleteFailure)
@@ -104,6 +104,7 @@ func NewServer(cfg Config) (http.Handler, error) {
 	mux.HandleFunc("GET /readyz", handleReady(cfg.DynamoDB, cfg.TableName))
 	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence", auth.Authenticate(missionhttp.ConfirmEvidenceHandler(confirmApp)))
 	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence/upload-url", auth.Authenticate(missionhttp.RequestEvidenceUploadHandler(uploadApp)))
+	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence/thumbnail-url", auth.Authenticate(missionhttp.RequestEvidenceThumbnailHandler(thumbnailApp)))
 	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence/media-url", auth.Authenticate(missionhttp.RequestEvidenceReadHandler(readApp)))
 	mux.Handle("DELETE /api/v1/missions/contracts/{contract_id}/evidence/{object_id}", auth.Authenticate(missionhttp.RemoveEvidenceHandler(removeApp)))
 	mux.Handle("POST /api/v1/missions/contracts/{contract_id}/evidence/replace", auth.Authenticate(missionhttp.ReplaceEvidenceHandler(replaceApp)))

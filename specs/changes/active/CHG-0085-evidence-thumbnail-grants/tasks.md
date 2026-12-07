@@ -1,0 +1,87 @@
+---
+change_id: CHG-0085
+artifact: tasks
+status: implemented
+updated: 2026-12-07
+---
+
+# Tasks — Issue evidence thumbnail upload and read grants
+
+- [x] Gate 1 — portfolio plan + tests approved by user in main Devin
+      session 2026-12-07 (producer wave 2; approval reused, recorded in
+      change.md).
+- [x] Gate 2 — active delta artifacts (change.md, delta.md, design.md,
+      tasks.md); registry session `devin-chg-0085-thumbnails` active;
+      test infra reserved (chg-0085 compose project, 18085/14585).
+- [x] T-085-01 — Application RED: `tests/unit/missions/application/
+      evidence_thumbnail_test.go`, `evidence_read_variant_test.go`,
+      `evidence_read_variant_edges_test.go`,
+      `evidence_remove_thumbnail_test.go` + extended removal-doubles
+      expectations. RED output (2026-12-07): build failed —
+      `undefined: application.NewRequestEvidenceThumbnailHandler`,
+      `handler.HandleWithVariant undefined`,
+      `undefined: application.ObjectStat`,
+      `undefined: domain.ErrInvalidEvidenceVariant`,
+      `uri.Thumbnail undefined`, `undefined: domain.AllowedThumbnailType`.
+- [x] T-085-02 — Demanded Domain RED → GREEN/BLUE:
+      `tests/unit/missions/domain/media_uri_thumbnail_test.go`;
+      production `domain/media_uri.go` (`Thumbnail`, `AllowedThumbnailType`,
+      `.thumb` suffix rule) and `domain/errors.go`
+      (`ErrInvalidEvidenceVariant`). Domain tests green 2026-12-07.
+      LAYER-GATE-DOMAIN: pass.
+- [x] T-085-03 — Application GREEN: `request_evidence_thumbnail.go`
+      (new), `request_evidence_read.go` (`HandleWithVariant`, gate order
+      preserved on parent), `evidence_media_ports.go` (`ObjectStat`,
+      `EvidenceObjectStatter`, `ReadGrant.MediaKind`, `EvidenceBlobStore`
+      embed), `remove_evidence.go`/`remove_evidence_unstaged.go`
+      dual-key delete (thumb-first on the unstaged path).
+      `go test ./tests/unit/...` → all ok. LAYER-GATE-APPLICATION: pass.
+- [x] T-085-04 — Boundary RED:
+      `tests/integration/http/evidence_thumbnail_test.go` +
+      `evidence_media_variant_test.go`;
+      `tests/integration/infrastructure/s3/evidence_store_thumbnail_test.go`;
+      `tests/integration/composition/evidence_thumbnail_e2e_test.go`.
+      RED output (2026-12-07): vet failed —
+      `store.Stat undefined`, `undefined: missionhttp.RequestEvidenceThumbnailHandler`.
+      Gate 3-BOUNDARY: pass.
+- [x] T-085-05 — Boundary GREEN: `interface/http/evidence_thumbnail.go`
+      (new route, 201 `{upload_url, thumbnail_uri}`), `evidence_read.go`
+      (`variant` request, `media_kind` omitempty response,
+      `ErrInvalidEvidenceVariant`→400), `errors.go`
+      (`BAD_REQUEST` mapping), `s3.EvidenceStore.Stat` (HeadObject),
+      composition wiring + route, `template.yaml`
+      `MissionsEvidenceThumbnailRoute`. Boundary tests green on dedicated
+      containers (18085/14585).
+- [x] T-085-06 — BLUE: line inventory — every in-scope maintained file
+      < 150 lines (largest: composition/server.go 149,
+      s3/evidence_store.go 137, request_evidence_read.go 139);
+      `fakeEvidenceStore` split to `evidence_store_double_test.go`;
+      Clean Architecture preserved (domain rule in `MediaURI.Thumbnail`,
+      focused `EvidenceObjectStatter` port, thin adapters); gofmt/vet
+      clean.
+- [x] T-085-07 — Verification (2026-12-07, dedicated containers
+      `chg-0085-*` on 18085/14585):
+      - `go test ./tests/unit/...` → all ok.
+      - `go test -p=1 ./tests/integration/...` → all ok.
+      - `tools/validate-sdd-change.sh` → `SDD validation passed`
+        (gofmt, vet, unit, integration, `-race`, coverage:
+        project 90.12%, domain 95.24%, application 92.26%).
+      - Affected-scope coverage: `media_uri.go` 100%,
+        `request_evidence_thumbnail.go` 100%, `request_evidence_read.go`
+        ≥93% per function, `evidence_thumbnail.go` 76.9% (same shape as
+        existing upload handler), `s3.Stat` covered by real LocalStack
+        round-trip.
+      - `sam validate --template-file template.yaml` → valid SAM template.
+      - `tools/test-workflow-contract.sh` → `Workflow contract OK`.
+      - Security review: new public route behind the same auth middleware
+        and `canAdjudicate` + `IN_PROGRESS` guards as `upload-url`;
+        image-only, 512 KiB bound; private bucket; no identity/secret/
+        permission changes — no Critical/High findings.
+      - Documentation gate: `docs/API-CONTRACT.md` and
+        `docs/API-GUIDE-FRONTEND.md` document the evidence routes but sit
+        outside this session's registered owned scope — recorded for the
+        final review / main-session follow-up.
+      - Clean-up gate: no routed refactor remains.
+- [ ] Final review — registry → `ready-for-final-review` with head_sha;
+      consolidation/archive/PR belong to the main session after human
+      approval.

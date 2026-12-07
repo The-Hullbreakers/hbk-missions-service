@@ -45,6 +45,7 @@ var (
 	ErrEvidenceMediaInvalid           = errors.New("evidence media reference is invalid")
 	ErrMediaTypeNotAllowed            = errors.New("evidence media type is not allowed")
 	ErrEvidenceUploadTooLarge         = errors.New("evidence upload exceeds the size limit")
+	ErrInvalidEvidenceVariant         = errors.New("evidence media variant is invalid")
 	ErrInvalidOfferStatusFilter       = errors.New("invalid offer status filter")
 	ErrInvalidOfferModeFilter         = errors.New("invalid offer mode filter")
 	ErrInvalidOfferListFilter         = errors.New("invalid offer list filter")

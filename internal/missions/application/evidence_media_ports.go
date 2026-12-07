@@ -11,8 +11,18 @@ type UploadGrant struct {
 }
 
 // ReadGrant is a short-lived grant to retrieve one evidence object.
+// MediaKind optionally carries the parent object's content type — set only
+// when the grant serves a derived variant such as the thumbnail.
 type ReadGrant struct {
-	URL string
+	URL       string
+	MediaKind string
+}
+
+// ObjectStat describes a stored evidence object; a phantom key resolves
+// Exists=false rather than an error.
+type ObjectStat struct {
+	Exists      bool
+	ContentType string
 }
 
 // EvidenceUploadPresigner issues upload grants for evidence objects.
@@ -24,6 +34,12 @@ type EvidenceUploadPresigner interface {
 type EvidenceObjectReader interface {
 	Exists(uri domain.MediaURI) (bool, error)
 	PresignRead(uri domain.MediaURI) (ReadGrant, error)
+}
+
+// EvidenceObjectStatter reads stored-object metadata — used for the parent
+// object's content type when a derived-variant read grant is issued.
+type EvidenceObjectStatter interface {
+	Stat(uri domain.MediaURI) (ObjectStat, error)
 }
 
 // EvidenceObjectRemover deletes a stored evidence object.
@@ -59,5 +75,6 @@ type EvidenceRetractionMarker interface {
 type EvidenceBlobStore interface {
 	EvidenceUploadPresigner
 	EvidenceObjectReader
+	EvidenceObjectStatter
 	EvidenceObjectRemover
 }

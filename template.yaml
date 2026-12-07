@@ -235,6 +235,12 @@ Resources:
       <<: *RouteProps
       RouteKey: POST /api/v1/missions/contracts/{contract_id}/evidence/upload-url
 
+  MissionsEvidenceThumbnailRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      <<: *RouteProps
+      RouteKey: POST /api/v1/missions/contracts/{contract_id}/evidence/thumbnail-url
+
   MissionsEvidenceReadRoute:
     Type: AWS::ApiGatewayV2::Route
     Properties:

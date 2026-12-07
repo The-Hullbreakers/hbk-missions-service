@@ -13,6 +13,7 @@
 | Change | Canonical action | Risk | Status |
 | --- | --- | --- | --- |
 | [CHG-0043-racing-catalog-deployment](./changes/CHG-0043-racing-catalog-deployment/change.md) | Modify `mission-board` deployment catalog | L2 | locally verified; deployment pending |
+| [CHG-0085-evidence-thumbnail-grants](./changes/active/CHG-0085-evidence-thumbnail-grants/change.md) | Modify `mission-contract-fulfillment` | L2 | active |
 
 
 ## Archived Changes

@@ -87,6 +87,24 @@ func (s *EvidenceStore) Exists(uri domain.MediaURI) (bool, error) {
 	return false, fmt.Errorf("failed to check evidence object: %w", err)
 }
 
+// Stat reports the stored object's metadata — the content type carried on
+// derived-variant read grants. A phantom key resolves Exists=false, not an
+// error.
+func (s *EvidenceStore) Stat(uri domain.MediaURI) (application.ObjectStat, error) {
+	out, err := s.client.HeadObject(context.Background(), &awss3.HeadObjectInput{
+		Bucket: aws.String(s.bucket),
+		Key:    aws.String(string(uri)),
+	})
+	if err == nil {
+		return application.ObjectStat{Exists: true, ContentType: aws.ToString(out.ContentType)}, nil
+	}
+	var notFound *types.NotFound
+	if errors.As(err, &notFound) {
+		return application.ObjectStat{}, nil
+	}
+	return application.ObjectStat{}, fmt.Errorf("failed to stat evidence object: %w", err)
+}
+
 // Delete removes the referenced object from the bucket. S3 deletes are
 // idempotent — a missing key resolves as success.
 func (s *EvidenceStore) Delete(uri domain.MediaURI) error {

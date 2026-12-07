@@ -26,8 +26,11 @@ func TestRemoveEvidenceHandler_MemberRemovesStagedMedia(t *testing.T) {
 
 	// Assert
 	require.NoError(t, err)
-	require.Equal(t, []string{"save-removal", "delete"}, journal.events)
-	require.Equal(t, domain.MediaURI("evidence/contract-1/abc-123"), remover.deleted)
+	require.Equal(t, []string{"save-removal", "delete", "delete"}, journal.events)
+	require.Equal(t, []domain.MediaURI{
+		"evidence/contract-1/abc-123",
+		"evidence/contract-1/abc-123.thumb",
+	}, remover.deletes)
 	saved := writer.saved.PendingCredits()
 	require.Len(t, saved, 1)
 	require.True(t, saved[0].Removed)

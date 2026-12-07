@@ -25,6 +25,24 @@ func AllowedMediaType(contentType string) bool {
 	return strings.HasPrefix(contentType, "image/") || strings.HasPrefix(contentType, "video/")
 }
 
+// AllowedThumbnailType reports whether a content type may be uploaded as an
+// evidence thumbnail: images only — previews are never video containers.
+func AllowedThumbnailType(contentType string) bool {
+	return strings.HasPrefix(contentType, "image/")
+}
+
+// thumbnailKeySuffix marks the derived thumbnail of an evidence object.
+const thumbnailKeySuffix = ".thumb"
+
+// Thumbnail returns the derived thumbnail reference for this media URI — the
+// same contract prefix and object id plus the thumbnail suffix. The suffix
+// keeps the object id single-segment, so the derived reference still
+// validates under NewMediaURI for the same contract. Upload grants, read
+// grants, and removal share this one derivation rule.
+func (u MediaURI) Thumbnail() MediaURI {
+	return MediaURI(string(u) + thumbnailKeySuffix)
+}
+
 // MediaPrefix returns the storage prefix for this contract's evidence objects.
 func (c *MissionContract) MediaPrefix() string {
 	return mediaPrefix(c.ContractID)

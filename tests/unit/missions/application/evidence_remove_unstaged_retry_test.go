@@ -60,8 +60,11 @@ func TestRemoveEvidenceHandler_DeletesBlobWhenOnlyRemovedCreditsReference(t *tes
 	// Assert — marker withdrawn before the delete so a failed delete stays
 	// retryable and no credit-bearing write can wedge on the tombstone.
 	require.NoError(t, err)
-	require.Equal(t, []string{"mark", "withdraw", "delete"}, journal.events)
-	require.Equal(t, domain.MediaURI("evidence/contract-1/abc-123"), remover.deleted)
+	require.Equal(t, []string{"mark", "withdraw", "delete", "delete"}, journal.events)
+	require.Equal(t, []domain.MediaURI{
+		"evidence/contract-1/abc-123.thumb",
+		"evidence/contract-1/abc-123",
+	}, remover.deletes)
 	require.Nil(t, writer.saved, "no credit changed — nothing persists")
 }
 

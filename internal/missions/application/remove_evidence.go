@@ -100,11 +100,13 @@ func (h *RemoveEvidenceHandler) retryStaged(identity domain.CallerIdentity, cont
 	return nil
 }
 
-// deleteBestEffort removes the blob after the flag commits; a failure is
-// reported and still resolves as success because the persisted flag already
-// blocks every read path.
+// deleteBestEffort removes the blob and its derived thumbnail after the
+// flag commits; each failure is reported and still resolves as success
+// because the persisted flag already blocks every read path.
 func (h *RemoveEvidenceHandler) deleteBestEffort(uri domain.MediaURI) {
-	if err := h.objects.Delete(uri); err != nil && h.report != nil {
-		h.report(err)
+	for _, key := range []domain.MediaURI{uri, uri.Thumbnail()} {
+		if err := h.objects.Delete(key); err != nil && h.report != nil {
+			h.report(err)
+		}
 	}
 }

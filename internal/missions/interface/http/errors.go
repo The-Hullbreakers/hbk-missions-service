@@ -106,6 +106,8 @@ func PublicCode(err error) string {
 		return "DEFINITION_NOT_PUBLISHED"
 	case errors.Is(err, domain.ErrMissionDefinitionAlreadyActive):
 		return "MISSION_DEFINITION_ALREADY_ACTIVE"
+	case errors.Is(err, domain.ErrInvalidEvidenceVariant):
+		return "BAD_REQUEST"
 	case errors.Is(err, domain.ErrEvidenceMediaInvalid):
 		return "EVIDENCE_MEDIA_INVALID"
 	case errors.Is(err, domain.ErrContractEvidenceRequired):
