@@ -156,6 +156,7 @@ Limit rejection response:
 POST /api/v1/missions/contracts/{contract_id}/start
 POST /api/v1/missions/contracts/{contract_id}/evidence
 POST /api/v1/missions/contracts/{contract_id}/evidence/upload-url
+POST /api/v1/missions/contracts/{contract_id}/evidence/thumbnail-url
 POST /api/v1/missions/contracts/{contract_id}/evidence/media-url
 DELETE /api/v1/missions/contracts/{contract_id}/evidence/{object_id}
 POST /api/v1/missions/contracts/{contract_id}/submit
@@ -176,6 +177,19 @@ membership or `admin`/`moderator`; read grants
 attached to their contract's evidence — any attached `media_uri` not
 retracted, in any contract state. Unattached contract-prefix objects and
 retracted media resolve `403 FORBIDDEN` for members.
+
+Preview thumbnails derive from the media reference as
+`{media_uri}.thumb`. `POST .../evidence/thumbnail-url`
+(`{media_uri, content_type, content_length}` → `201 {upload_url,
+thumbnail_uri}`) issues an upload grant for the derived key: `image/*`
+only, declared size ≤ 512 KiB, write-once (an existing thumbnail rejects
+the grant), and the parent must exist, be unretracted, and — for
+non-reviewer members — be manifest-attached. Read grants accept an
+optional `variant` (`original` default, `thumbnail`); a thumbnail read
+authorizes on the parent reference with identical semantics and resolves
+`422 EVIDENCE_MEDIA_INVALID` when no thumbnail exists, and the response
+may carry `media_kind` (the parent's stored content type) so clients can
+label previews.
 
 While the contract is `IN_PROGRESS`, a roster member or adjudicator may
 retract a media object with `DELETE .../evidence/{object_id}` (`204`):
