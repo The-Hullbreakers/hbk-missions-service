@@ -71,6 +71,16 @@ def plan_load(existing, desired):
     return pending, stale
 
 
+def active_season_conflict(existing, desired):
+    """True when the load would activate a season beside a different ACTIVE one."""
+    def is_active_season(row):
+        return (row.get("PK", {}).get("S") == "SEASON"
+                and row.get("State", {}).get("S") == "ACTIVE")
+    wanted = {row["SK"]["S"] for row in desired if is_active_season(row)}
+    return bool(wanted) and any(
+        is_active_season(row) and row["SK"]["S"] not in wanted for row in existing)
+
+
 def build_scenario(scenario, definitions, usernames):
     if scenario not in PROFILES or not definitions:
         return None

@@ -173,6 +173,35 @@ class MidSeasonCalendarCliTest(unittest.TestCase):
         users = next(aws for aws in FakeAWS.instances if aws.table == "hbk-users-staging")
         self.assertNotIn("AWS_ENDPOINT_URL_DYNAMODB", users.kwargs["env"])
 
+    def test_apply_rejects_a_second_active_season_before_any_write(self):
+        # Arrange: the local bootstrap season is ACTIVE next to the preview season
+        foreign = {**key("SEASON", "local-training"), "State": av("ACTIVE"),
+                   "Official": {"BOOL": False}}
+        scans = [[self.definition, dict(SCHEDULED), foreign]]
+        # Act / Assert
+        with self.assertRaisesRegex(ValueError, "second active season"):
+            self._run(scans, apply=True)
+        for aws in FakeAWS.instances:
+            self.assertFalse(aws.calls)
+        self.create_table.assert_not_called()
+
+    def test_remote_roster_and_destination_share_endpoint_overrides(self):
+        # Arrange: an ambient endpoint override must reach both AWS transports
+        with mock.patch.dict(os.environ, {"AWS_ENDPOINT_URL_DYNAMODB":
+                                          "http://localhost:4566"}):
+            # Act: remote destination, local roster source (no --users-remote)
+            self._run([[self.definition, dict(SCHEDULED)]],
+                      extra_argv=["--table", "hbk-missions-stg", "--region", "us-east-2",
+                                  "--users-table", "hbk-users-staging"],
+                      dest_endswith="stg")
+        # Assert: both inherit the live environment, override included
+        users = next(aws for aws in FakeAWS.instances if aws.table == "hbk-users-staging")
+        destination = next(aws for aws in FakeAWS.instances if aws.table == "hbk-missions-stg")
+        self.assertIsNone(users.kwargs.get("env"))
+        self.assertIsNone(destination.kwargs.get("env"))
+        self.assertEqual(users.args, ("us-east-2", None))
+        self.assertEqual(destination.args, ("us-east-2", None))
+
     def test_users_table_outside_hbk_users_is_rejected_before_aws(self):
         # Arrange
         err = io.StringIO()

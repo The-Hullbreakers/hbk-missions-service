@@ -16,7 +16,8 @@ from season_scenario_calendar import plan_mid_season_load
 from season_scenario_local import (active_users, converge_rows, create_preview_table,
                                    scan_rows, table_exists, update_mid_season_calendar,
                                    validate_schema)
-from season_scenario_model import PROFILES, build_scenario, plan_load, validate_target
+from season_scenario_model import (PROFILES, active_season_conflict, build_scenario,
+                                   plan_load, validate_target)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,7 +64,7 @@ def main(argv=None):
                      "--table destination, are allowed")
     users_endpoint = None if args.users_remote else endpoint
     users_region = args.users_region or args.region
-    users_env = dict(os.environ) if users_endpoint is None else None
+    users_env = dict(os.environ) if args.users_remote else None
     if users_env is not None:
         for var in ("AWS_ENDPOINT_URL", "AWS_ENDPOINT_URL_DYNAMODB"):
             users_env.pop(var, None)
@@ -106,6 +107,9 @@ def main(argv=None):
             raise ValueError("Preview contains unexpected or divergent rows; no changes applied")
         pending, stale = plan
     if args.apply:
+        if active_season_conflict(existing, desired):
+            raise ValueError("Destination already has a different ACTIVE season; "
+                             "refusing to create a second active season")
         if not exists:
             if remote:
                 raise ValueError("Remote destination table does not exist; never created")
