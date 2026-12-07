@@ -7,7 +7,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"time"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	awss3 "github.com/aws/aws-sdk-go-v2/service/s3"
@@ -17,13 +16,8 @@ import (
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
 )
 
-const (
-	uploadGrantTTL = 5 * time.Minute
-	readGrantTTL   = 15 * time.Minute
-)
-
-// EvidenceStore implements EvidenceUploadPresigner and EvidenceObjectReader
-// against a private S3 bucket.
+// EvidenceStore implements the evidence blob ports against a private S3
+// bucket.
 type EvidenceStore struct {
 	bucket  string
 	client  *awss3.Client
@@ -40,10 +34,9 @@ func NewEvidenceStore(bucket string, client *awss3.Client) *EvidenceStore {
 }
 
 // NewEvidenceStoreForPresignEndpoint creates the adapter like
-// NewEvidenceStore, but signs presigned grants against endpointURL when it
-// is non-empty — for example a browser-reachable gateway in front of a
-// plain-HTTP S3 endpoint. Server-side operations always use the provided
-// client; an empty endpointURL preserves NewEvidenceStore behavior.
+// NewEvidenceStore, but signs grants against endpointURL when non-empty —
+// for example a browser-reachable gateway in front of a plain-HTTP S3
+// endpoint. Server-side operations always use the provided client.
 func NewEvidenceStoreForPresignEndpoint(bucket string, client *awss3.Client, endpointURL string) *EvidenceStore {
 	if endpointURL == "" {
 		return NewEvidenceStore(bucket, client)
@@ -57,52 +50,39 @@ func NewEvidenceStoreForPresignEndpoint(bucket string, client *awss3.Client, end
 	}
 }
 
-// PresignUpload returns a presigned PUT URL bound to the server-generated
-// key and the declared content type, valid for five minutes.
-func (s *EvidenceStore) PresignUpload(key, contentType string, _ int64) (application.UploadGrant, error) {
-	out, err := s.presign.PresignPutObject(context.Background(), &awss3.PutObjectInput{
-		Bucket:      aws.String(s.bucket),
-		Key:         aws.String(key),
-		ContentType: aws.String(contentType),
-	}, awss3.WithPresignExpires(uploadGrantTTL))
-	if err != nil {
-		return application.UploadGrant{}, fmt.Errorf("failed to presign evidence upload: %w", err)
-	}
-	return application.UploadGrant{URL: out.URL, MediaURI: domain.MediaURI(key)}, nil
-}
-
 // Exists reports whether the referenced object is stored in the bucket.
 func (s *EvidenceStore) Exists(uri domain.MediaURI) (bool, error) {
-	_, err := s.client.HeadObject(context.Background(), &awss3.HeadObjectInput{
-		Bucket: aws.String(s.bucket),
-		Key:    aws.String(string(uri)),
-	})
-	if err == nil {
-		return true, nil
+	out, err := s.headObject(uri)
+	if err != nil {
+		return false, err
 	}
-	var notFound *types.NotFound
-	if errors.As(err, &notFound) {
-		return false, nil
-	}
-	return false, fmt.Errorf("failed to check evidence object: %w", err)
+	return out != nil, nil
 }
 
-// Stat reports the stored object's metadata — the content type carried on
-// derived-variant read grants. A phantom key resolves Exists=false, not an
-// error.
+// Stat reports the stored object's metadata for derived-variant read
+// grants. A phantom key resolves Exists=false, not an error.
 func (s *EvidenceStore) Stat(uri domain.MediaURI) (application.ObjectStat, error) {
+	out, err := s.headObject(uri)
+	if err != nil || out == nil {
+		return application.ObjectStat{}, err
+	}
+	return application.ObjectStat{Exists: true, ContentType: aws.ToString(out.ContentType)}, nil
+}
+
+// headObject probes object metadata; a phantom key resolves (nil, nil).
+func (s *EvidenceStore) headObject(uri domain.MediaURI) (*awss3.HeadObjectOutput, error) {
 	out, err := s.client.HeadObject(context.Background(), &awss3.HeadObjectInput{
 		Bucket: aws.String(s.bucket),
 		Key:    aws.String(string(uri)),
 	})
 	if err == nil {
-		return application.ObjectStat{Exists: true, ContentType: aws.ToString(out.ContentType)}, nil
+		return out, nil
 	}
 	var notFound *types.NotFound
 	if errors.As(err, &notFound) {
-		return application.ObjectStat{}, nil
+		return nil, nil
 	}
-	return application.ObjectStat{}, fmt.Errorf("failed to stat evidence object: %w", err)
+	return nil, fmt.Errorf("failed to check evidence object: %w", err)
 }
 
 // Delete removes the referenced object from the bucket. S3 deletes are
@@ -121,17 +101,4 @@ func (s *EvidenceStore) Delete(uri domain.MediaURI) error {
 		return nil
 	}
 	return fmt.Errorf("failed to delete evidence object: %w", err)
-}
-
-// PresignRead returns a presigned GET URL for the stored object, valid for
-// fifteen minutes.
-func (s *EvidenceStore) PresignRead(uri domain.MediaURI) (application.ReadGrant, error) {
-	out, err := s.presign.PresignGetObject(context.Background(), &awss3.GetObjectInput{
-		Bucket: aws.String(s.bucket),
-		Key:    aws.String(string(uri)),
-	}, awss3.WithPresignExpires(readGrantTTL))
-	if err != nil {
-		return application.ReadGrant{}, fmt.Errorf("failed to presign evidence read: %w", err)
-	}
-	return application.ReadGrant{URL: out.URL}, nil
 }

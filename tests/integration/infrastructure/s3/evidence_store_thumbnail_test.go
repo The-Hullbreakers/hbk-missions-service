@@ -5,6 +5,7 @@ import (
 	"context"
 	"io"
 	"net/http"
+	"net/url"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -52,6 +53,35 @@ func TestEvidenceStore_ThumbnailRoundTrip(t *testing.T) {
 	getResp.Body.Close()
 	require.NoError(t, err)
 	require.Equal(t, payload, got)
+}
+
+// TEST-0085-INF-003: the write-once grant signs the S3 conditional-write
+// header If-None-Match — it appears in X-Amz-SignedHeaders, so real S3
+// requires the client to send it and rejects the PUT with 412 whenever
+// the key is already stored, even while the grant is still valid. The
+// signed PUT itself round-trips. LocalStack 3.0.2 neither enforces
+// signed-header presence nor conditional writes, so store-level
+// rejection is proven here by signature coverage, not a second PUT.
+func TestEvidenceStore_ThumbnailWriteOnce(t *testing.T) {
+	store, _ := newEvidenceStore(t, "hbk-evidence-writeonce")
+	key := "evidence/contract-t/obj-once.thumb"
+	payload := []byte("fake-webp-thumbnail")
+
+	grant, err := store.PresignUploadOnce(key, "image/webp", int64(len(payload)))
+	require.NoError(t, err)
+
+	parsed, err := url.Parse(grant.URL)
+	require.NoError(t, err)
+	require.Contains(t, parsed.Query().Get("X-Amz-SignedHeaders"), "if-none-match")
+
+	req, err := http.NewRequest(http.MethodPut, grant.URL, bytes.NewReader(payload))
+	require.NoError(t, err)
+	req.Header.Set("Content-Type", "image/webp")
+	req.Header.Set("If-None-Match", "*")
+	resp, err := http.DefaultClient.Do(req)
+	require.NoError(t, err)
+	resp.Body.Close()
+	require.Equal(t, http.StatusOK, resp.StatusCode)
 }
 
 // TEST-0085-INF-002: Stat reports the object's declared content type and

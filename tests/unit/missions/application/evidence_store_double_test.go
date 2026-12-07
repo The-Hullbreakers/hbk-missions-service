@@ -8,24 +8,32 @@ import (
 // fakeEvidenceStore is a hand-written double for the evidence blob ports.
 // contentTypes supplies the stored object's declared media kind for Stat.
 type fakeEvidenceStore struct {
-	exists       map[string]bool
-	contentTypes map[string]string
-	existsErr    error
-	statErr      error
-	uploadErr    error
-	readErr      error
-	deleteErr    error
-	uploadKey    string
-	uploadCT     string
-	uploadMax    int64
-	readURI      domain.MediaURI
-	statURI      domain.MediaURI
-	deletedURI   domain.MediaURI
+	exists        map[string]bool
+	contentTypes  map[string]string
+	existsErr     error
+	statErr       error
+	uploadErr     error
+	readErr       error
+	deleteErr     error
+	uploadKey     string
+	uploadCT      string
+	uploadMax     int64
+	presignedOnce bool
+	readURI       domain.MediaURI
+	statURI       domain.MediaURI
+	deletedURI    domain.MediaURI
 }
 
 func (f *fakeEvidenceStore) PresignUpload(key, contentType string, maxBytes int64) (application.UploadGrant, error) {
 	f.uploadKey, f.uploadCT, f.uploadMax = key, contentType, maxBytes
 	return application.UploadGrant{URL: "https://signed.example/upload", MediaURI: domain.MediaURI(key)}, f.uploadErr
+}
+
+// PresignUploadOnce records that the write-once grant path was used —
+// thumbnail grants must never fall back to an unconditional PUT grant.
+func (f *fakeEvidenceStore) PresignUploadOnce(key, contentType string, maxBytes int64) (application.UploadGrant, error) {
+	f.presignedOnce = true
+	return f.PresignUpload(key, contentType, maxBytes)
 }
 
 func (f *fakeEvidenceStore) Exists(uri domain.MediaURI) (bool, error) {

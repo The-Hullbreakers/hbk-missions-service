@@ -30,6 +30,14 @@ type EvidenceUploadPresigner interface {
 	PresignUpload(key, contentType string, maxBytes int64) (UploadGrant, error)
 }
 
+// EvidenceWriteOncePresigner issues upload grants whose PUT the store
+// enforces as write-once (S3 If-None-Match): a grant outliving the
+// application existence check still cannot overwrite a stored object.
+// Callers must send the signed conditional header with the PUT.
+type EvidenceWriteOncePresigner interface {
+	PresignUploadOnce(key, contentType string, maxBytes int64) (UploadGrant, error)
+}
+
 // EvidenceObjectExistence reports whether an evidence object is stored —
 // the minimal port a use case needs when existence alone gates a decision.
 type EvidenceObjectExistence interface {
@@ -80,6 +88,7 @@ type EvidenceRetractionMarker interface {
 // into the evidence use cases.
 type EvidenceBlobStore interface {
 	EvidenceUploadPresigner
+	EvidenceWriteOncePresigner
 	EvidenceObjectReader
 	EvidenceObjectStatter
 	EvidenceObjectRemover

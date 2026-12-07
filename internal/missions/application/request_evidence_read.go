@@ -84,6 +84,13 @@ func (h *RequestEvidenceReadHandler) HandleWithVariant(identity domain.CallerIde
 		return ReadGrant{}, domain.ErrEvidenceMediaInvalid
 	}
 
+	// A derived .thumb reference is never a readable media_uri: variant
+	// selection already derives it, and accepting it as the parent would
+	// run retraction and existence checks against the wrong key.
+	if uri.IsThumbnail() {
+		return ReadGrant{}, domain.ErrEvidenceMediaInvalid
+	}
+
 	if h.objects == nil {
 		return ReadGrant{}, domain.ErrEvidenceMediaInvalid
 	}
@@ -122,11 +129,9 @@ func (h *RequestEvidenceReadHandler) thumbnailGrant(uri domain.MediaURI) (ReadGr
 		return ReadGrant{}, err
 	}
 	if statter, ok := h.objects.(EvidenceObjectStatter); ok {
-		stat, err := statter.Stat(uri)
-		if err != nil {
-			return ReadGrant{}, err
-		}
-		if stat.Exists {
+		// media_kind is best-effort metadata: a failed parent stat omits
+		// the field rather than failing an already-authorized grant.
+		if stat, err := statter.Stat(uri); err == nil && stat.Exists {
 			grant.MediaKind = stat.ContentType
 		}
 	}

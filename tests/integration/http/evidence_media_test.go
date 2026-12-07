@@ -25,6 +25,10 @@ func (f *evidenceBlobFake) PresignUpload(key, _ string, _ int64) (application.Up
 	return application.UploadGrant{URL: "https://signed.example/upload?key=" + key, MediaURI: domain.MediaURI(key)}, nil
 }
 
+func (f *evidenceBlobFake) PresignUploadOnce(key, contentType string, maxBytes int64) (application.UploadGrant, error) {
+	return f.PresignUpload(key, contentType, maxBytes)
+}
+
 func (f *evidenceBlobFake) Exists(uri domain.MediaURI) (bool, error) {
 	return f.exists[string(uri)], nil
 }

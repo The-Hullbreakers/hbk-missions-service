@@ -183,13 +183,19 @@ Preview thumbnails derive from the media reference as
 (`{media_uri, content_type, content_length}` → `201 {upload_url,
 thumbnail_uri}`) issues an upload grant for the derived key: `image/*`
 only, declared size ≤ 512 KiB, write-once (an existing thumbnail rejects
-the grant), and the parent must exist, be unretracted, and — for
-non-reviewer members — be manifest-attached. Read grants accept an
-optional `variant` (`original` default, `thumbnail`); a thumbnail read
+the grant, and the issued PUT is signed with `If-None-Match: *` so S3
+itself refuses a second write with `412` even while the grant is still
+valid — clients must send that header), and the parent must exist, be
+unretracted, and — for non-reviewer members — be manifest-attached. Read
+grants accept an optional `variant` (`original` default only when the
+field is absent — explicit `null`, `""`, or non-string values resolve
+`400`; `thumbnail`); a `.thumb`-suffixed `media_uri` is never a valid
+reference — members resolve `403` via the manifest gate and reviewers
+`422 EVIDENCE_MEDIA_INVALID`. A thumbnail read
 authorizes on the parent reference with identical semantics and resolves
 `422 EVIDENCE_MEDIA_INVALID` when no thumbnail exists, and the response
-may carry `media_kind` (the parent's stored content type) so clients can
-label previews.
+may carry `media_kind` (the parent's stored content type, omitted whenever
+parent metadata cannot be read) so clients can label previews.
 
 While the contract is `IN_PROGRESS`, a roster member or adjudicator may
 retract a media object with `DELETE .../evidence/{object_id}` (`204`):

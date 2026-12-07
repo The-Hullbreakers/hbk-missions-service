@@ -13,12 +13,12 @@ const EvidenceThumbnailMaxBytes int64 = 512 * 1024
 type RequestEvidenceThumbnailHandler struct {
 	contracts ContractReader
 	objects   EvidenceObjectExistence
-	presigner EvidenceUploadPresigner
+	presigner EvidenceWriteOncePresigner
 }
 
 // NewRequestEvidenceThumbnailHandler creates a handler with the required
 // ports.
-func NewRequestEvidenceThumbnailHandler(contracts ContractReader, objects EvidenceObjectExistence, presigner EvidenceUploadPresigner) *RequestEvidenceThumbnailHandler {
+func NewRequestEvidenceThumbnailHandler(contracts ContractReader, objects EvidenceObjectExistence, presigner EvidenceWriteOncePresigner) *RequestEvidenceThumbnailHandler {
 	return &RequestEvidenceThumbnailHandler{contracts: contracts, objects: objects, presigner: presigner}
 }
 
@@ -90,7 +90,7 @@ func (h *RequestEvidenceThumbnailHandler) Handle(identity domain.CallerIdentity,
 		return UploadGrant{}, domain.ErrEvidenceMediaInvalid
 	}
 
-	return h.presigner.PresignUpload(string(uri.Thumbnail()), contentType, EvidenceThumbnailMaxBytes)
+	return h.presigner.PresignUploadOnce(string(uri.Thumbnail()), contentType, EvidenceThumbnailMaxBytes)
 }
 
 // requireWritableThumbnail verifies the parent object is stored and the

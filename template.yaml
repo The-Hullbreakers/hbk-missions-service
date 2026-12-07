@@ -185,6 +185,13 @@ Resources:
               Effect: Allow
               Action: ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"]
               Resource: !Sub "arn:aws:s3:::${EvidenceBucketName}/evidence/*"
+            # HeadObject on a missing key returns 404 only when the caller
+            # can list the bucket; without this the existence probe behind
+            # every upload/read grant fails closed as a storage error.
+            - Sid: EvidenceBucketList
+              Effect: Allow
+              Action: ["s3:ListBucket"]
+              Resource: !Sub "arn:aws:s3:::${EvidenceBucketName}"
             - Sid: SNSPublishPolicy
               Effect: Allow
               Action:

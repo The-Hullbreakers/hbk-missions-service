@@ -78,6 +78,25 @@ func TestMediaURLEndpoint_OriginalOmitsMediaKind(t *testing.T) {
 	require.False(t, strings.HasSuffix(body["download_url"].(string), ".thumb"))
 }
 
+// TEST-0085-HTTP-009: an explicit null, empty, or non-string variant is
+// rejected — only an absent field defaults to the original media.
+func TestMediaURLEndpoint_ExplicitEmptyVariantRejected(t *testing.T) {
+	blobs := &evidenceBlobFake{exists: map[string]bool{"evidence/contract-1/abc": true}}
+	server := newMediaTestServer(roleSessionFake{playerID: "player-1"}, stagedMediaContract(t), blobs)
+	defer server.Close()
+
+	for _, requestBody := range []string{
+		`{"media_uri":"evidence/contract-1/abc","variant":""}`,
+		`{"media_uri":"evidence/contract-1/abc","variant":null}`,
+		`{"media_uri":"evidence/contract-1/abc","variant":5}`,
+	} {
+		resp := postTo(t, server,
+			"/api/v1/missions/contracts/contract-1/evidence/media-url", requestBody)
+		resp.Body.Close()
+		require.Equal(t, http.StatusBadRequest, resp.StatusCode, "body %s", requestBody)
+	}
+}
+
 // TEST-0085-HTTP-008: a reviewer requesting the thumbnail of a retracted
 // parent keeps the retracted resolution — the variant never bypasses the
 // retraction check.

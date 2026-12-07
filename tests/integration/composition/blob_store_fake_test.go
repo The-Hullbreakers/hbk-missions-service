@@ -23,6 +23,10 @@ func (f *blobStoreFake) PresignUpload(key, _ string, _ int64) (application.Uploa
 	return application.UploadGrant{URL: "https://signed.example/upload?key=" + key, MediaURI: domain.MediaURI(key)}, nil
 }
 
+func (f *blobStoreFake) PresignUploadOnce(key, contentType string, maxBytes int64) (application.UploadGrant, error) {
+	return f.PresignUpload(key, contentType, maxBytes)
+}
+
 func (f *blobStoreFake) Exists(uri domain.MediaURI) (bool, error) {
 	return f.stored[string(uri)], nil
 }

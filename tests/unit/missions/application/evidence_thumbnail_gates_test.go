@@ -84,6 +84,22 @@ func TestRequestEvidenceThumbnailHandler_RejectsThumbnailParent(t *testing.T) {
 	require.Empty(t, store.uploadKey)
 }
 
+// TEST-0085-APP-010: the thumbnail grant is issued through the write-once
+// presign path — S3 itself rejects a second PUT even while the grant is
+// still valid, so the application existence check is not the only guard.
+func TestRequestEvidenceThumbnailHandler_GrantIsWriteOnce(t *testing.T) {
+	contract := stagedMediaContract(t)
+	store, _ := storedEvidence("contract-1", "abc-123")
+	handler := application.NewRequestEvidenceThumbnailHandler(
+		fixedContractStore{contract: contract}, store, store)
+
+	_, err := handler.Handle(testIdentity(t, "player-1", nil),
+		"contract-1", "evidence/contract-1/abc-123", "image/webp", 4096)
+
+	require.NoError(t, err)
+	require.True(t, store.presignedOnce)
+}
+
 // TEST-0085-APP-110: without an object reader the grant resolves
 // ErrEvidenceMediaInvalid — evidence storage is not configured.
 func TestRequestEvidenceThumbnailHandler_NilObjectsRejected(t *testing.T) {

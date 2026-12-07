@@ -378,7 +378,7 @@ Errores: `FORBIDDEN` (403), `CONTRACT_NOT_IN_PROGRESS` (422), `INVALID_REQUEST` 
 
 `POST /api/v1/missions/contracts/{contract_id}/evidence/thumbnail-url`
 
-Emite una URL firmada (PUT, ~5 min) para subir la miniatura derivada de un objeto de evidencia. La clave se deriva en servidor como `{media_uri}.thumb` — el cliente nunca la nombra. Solo `image/*`, tamaño declarado ≤ 512 KiB, y **write-once**: si la miniatura ya existe responde `422 EVIDENCE_MEDIA_INVALID`. Requiere roster member o `admin`/`moderator` y contrato `IN_PROGRESS`; además el `media_uri` padre debe existir en storage, no estar retractado, y para members no-reviewer debe estar adjunto al manifiesto de evidencia del contrato (los reviewers omiten solo ese gate de manifiesto — igual que en `upload-url`).
+Emite una URL firmada (PUT, ~5 min) para subir la miniatura derivada de un objeto de evidencia. La clave se deriva en servidor como `{media_uri}.thumb` — el cliente nunca la nombra. Solo `image/*`, tamaño declarado ≤ 512 KiB, y **write-once**: si la miniatura ya existe responde `422 EVIDENCE_MEDIA_INVALID`. La URL firma la cabecera condicional `If-None-Match: *` — el PUT debe enviarla (la firma la exige) y S3 rechaza la escritura con `412` cuando la clave ya existe, aunque la URL siga vigente. Requiere roster member o `admin`/`moderator` y contrato `IN_PROGRESS`; además el `media_uri` padre debe existir en storage, no estar retractado, y para members no-reviewer debe estar adjunto al manifiesto de evidencia del contrato (los reviewers omiten solo ese gate de manifiesto — igual que en `upload-url`).
 
 **Request**
 
@@ -417,7 +417,7 @@ Emite una URL firmada de descarga (GET, ~15 min). Requiere `admin`/`moderator` *
 | Campo | Tipo | Req | Descripción |
 | --- | --- | --- | --- |
 | `media_uri` | string | sí | Referencia del objeto a leer |
-| `variant` | string | no | `"original"` (default) o `"thumbnail"` — lee `{media_uri}.thumb` autorizando sobre el padre; miniatura inexistente → `422 EVIDENCE_MEDIA_INVALID` (mismo código que cualquier fallo, el cliente puede hacer fallback al original). Otro valor → `400 BAD_REQUEST` |
+| `variant` | string | no | `"original"` (default solo cuando el campo está ausente) o `"thumbnail"` — lee `{media_uri}.thumb` autorizando sobre el padre; miniatura inexistente → `422 EVIDENCE_MEDIA_INVALID` (mismo código que cualquier fallo, el cliente puede hacer fallback al original). `null`, `""`, no-string u otro valor → `400 BAD_REQUEST` |
 
 **Response `200 OK`**
 
