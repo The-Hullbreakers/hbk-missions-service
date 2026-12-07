@@ -24,6 +24,7 @@ type MissionContract struct {
 	currentPhase   int
 	disputes       map[string]Dispute
 	retracted      map[string]bool
+	evidenceMedia  map[string]EvidenceMedia
 	revision       uint64
 }
 
@@ -69,7 +70,7 @@ func NewMissionContractFromState(contractID string, offer MissionOffer, roster [
 	for _, credit := range pending {
 		pendingCredits[credit.ConfirmationID] = credit
 	}
-	return &MissionContract{
+	c := &MissionContract{
 		ContractID:     contractID,
 		Offer:          offer,
 		State:          state,
@@ -82,7 +83,10 @@ func NewMissionContractFromState(contractID string, offer MissionOffer, roster [
 		rejectedUnits:  map[string]bool{},
 		pendingCredits: pendingCredits,
 		retracted:      map[string]bool{},
+		evidenceMedia:  map[string]EvidenceMedia{},
 	}
+	c.deriveEvidenceMedia(pending)
+	return c
 }
 
 // Summary returns a lightweight, policy-ready value object for acceptance decisions.

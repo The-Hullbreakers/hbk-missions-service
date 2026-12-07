@@ -15,8 +15,8 @@ type mediaURLRequest struct {
 }
 
 // RequestEvidenceReadHandler returns an HTTP handler for issuing evidence
-// read grants: reviewers may read any contract media; members may read back
-// media staged under their own recipient.
+// read grants: reviewers may read any contract media; an active roster
+// member may read back any media attached to the contract's evidence.
 func RequestEvidenceReadHandler(app *application.RequestEvidenceReadHandler) nethttp.Handler {
 	mux := nethttp.NewServeMux()
 	mux.HandleFunc("POST /api/v1/missions/contracts/{contract_id}/evidence/media-url", func(w nethttp.ResponseWriter, r *nethttp.Request) {

@@ -38,6 +38,7 @@ func (c *MissionContract) RemoveEvidence(uri MediaURI) error {
 		return ErrEvidenceMediaInvalid
 	}
 	c.retract(uri)
+	c.detachEvidence(uri)
 	return nil
 }
 
@@ -75,9 +76,11 @@ func (c *MissionContract) ReplaceEvidence(objectiveID, unitID string, media Medi
 	// The outgoing reference is retracted media; preserve it in the durable
 	// set so a legacy credit whose only record was the flag stays denied.
 	c.retract(credit.MediaURI)
+	c.detachEvidence(credit.MediaURI)
 	credit.MediaURI = media
 	credit.Removed = false
 	c.pendingCredits[key] = credit
+	c.attachEvidence(credit)
 	return credit, nil
 }
 
@@ -101,22 +104,6 @@ func (c *MissionContract) EvidenceRemoved(uri MediaURI) bool {
 	return false
 }
 
-// CanReadOwnEvidence reports whether an active roster member may read back
-// the evidence media referenced by uri: the reference must be recorded on a
-// pending credit staged under the caller's own player recipient and must not
-// be removed. Member readback is solo-only — team credits accrue under the
-// team recipient and MeritCredit records no submitter, so no team member
-// qualifies. Terminal contracts have no pending work: credits already
-// adjudicated away never qualify. Privileged reviewer access is evaluated by
-// the application layer on top of this rule.
-func (c *MissionContract) CanReadOwnEvidence(identity CallerIdentity, uri MediaURI) bool {
-	if c == nil || c.State.IsTerminal() || !c.CanSubmitEvidence(identity) {
-		return false
-	}
-	for _, credit := range c.pendingCredits {
-		if credit.RecipientID == identity.PlayerID() && credit.MediaURI == uri && !credit.Removed {
-			return true
-		}
-	}
-	return false
-}
+// CanReadOwnEvidence was replaced by CanReadContractEvidence: member
+// readback is contract-scoped — any active roster member reads any
+// attached (non-retracted) evidence in any contract state.

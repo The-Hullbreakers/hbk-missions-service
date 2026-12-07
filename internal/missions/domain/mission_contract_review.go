@@ -99,10 +99,13 @@ func (c *MissionContract) applyVerdict(rejected []UnitRef) error {
 		keys = append(keys, key)
 	}
 	for _, key := range keys {
-		if credit, staged := c.pendingCredits[key]; staged && credit.Removed {
-			c.retract(credit.MediaURI)
+		if credit, staged := c.pendingCredits[key]; staged {
+			if credit.Removed {
+				c.retract(credit.MediaURI)
+			}
+			delete(c.pendingCredits, key)
+			c.detachEvidenceIfUnreferenced(credit.MediaURI)
 		}
-		delete(c.pendingCredits, key)
 		delete(c.confirmedUnits, key)
 		c.rejectedUnits[key] = true
 	}

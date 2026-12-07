@@ -4,18 +4,6 @@ import (
 	"github.com/hbk/hbk-missions-service/internal/missions/domain"
 )
 
-// detailCredit projects a staged credit for reviewer inspection — the
-// media_uri is a reference the reviewer opens via the read grant; removed
-// marks media retracted while the credit was staged.
-type detailCredit struct {
-	ObjectiveID string `json:"objective_id"`
-	UnitID      string `json:"unit_id"`
-	RecipientID string `json:"recipient_id"`
-	Amount      int    `json:"amount"`
-	MediaURI    string `json:"media_uri,omitempty"`
-	Removed     bool   `json:"removed,omitempty"`
-}
-
 // detailObjective exposes the frozen objective snapshot on the contract.
 type detailObjective struct {
 	ObjectiveID  string `json:"objective_id"`
@@ -28,24 +16,25 @@ type detailObjective struct {
 }
 
 type contractDetail struct {
-	ContractID       string            `json:"contract_id"`
-	OfferID          string            `json:"offer_id"`
-	DefinitionCode   string            `json:"definition_code"`
-	Title            string            `json:"title"`
-	ContentLanguage  string            `json:"content_language"`
-	CompletionReward int               `json:"completion_reward"`
-	State            string            `json:"state"`
-	Roster           []string          `json:"roster"`
-	Departures       []string          `json:"departures"`
-	SeasonID         string            `json:"season_id"`
-	TeamID           string            `json:"team_id"`
-	Terms            []detailObjective `json:"terms"`
-	Confirmations    []string          `json:"confirmations"`
-	PendingCredits   []detailCredit    `json:"pending_credits"`
-	RejectedUnits    []detailUnitRef   `json:"rejected_units"`
-	Invitations      map[string]string `json:"invitations,omitempty"`
-	Phases           []detailPhase     `json:"phases"`
-	CurrentPhase     int               `json:"current_phase"`
+	ContractID       string                `json:"contract_id"`
+	OfferID          string                `json:"offer_id"`
+	DefinitionCode   string                `json:"definition_code"`
+	Title            string                `json:"title"`
+	ContentLanguage  string                `json:"content_language"`
+	CompletionReward int                   `json:"completion_reward"`
+	State            string                `json:"state"`
+	Roster           []string              `json:"roster"`
+	Departures       []string              `json:"departures"`
+	SeasonID         string                `json:"season_id"`
+	TeamID           string                `json:"team_id"`
+	Terms            []detailObjective     `json:"terms"`
+	Confirmations    []string              `json:"confirmations"`
+	PendingCredits   []detailCredit        `json:"pending_credits"`
+	EvidenceMedia    []detailEvidenceMedia `json:"evidence_media,omitempty"`
+	RejectedUnits    []detailUnitRef       `json:"rejected_units"`
+	Invitations      map[string]string     `json:"invitations,omitempty"`
+	Phases           []detailPhase         `json:"phases"`
+	CurrentPhase     int                   `json:"current_phase"`
 }
 
 // detailPhase exposes one contract stage with mandatory/optional objectives.
@@ -88,6 +77,7 @@ func toContractDetail(c *domain.MissionContract) contractDetail {
 		Terms:            terms,
 		Confirmations:    c.Confirmations(),
 		PendingCredits:   credits,
+		EvidenceMedia:    evidenceMediaProjection(c.AttachedEvidence()),
 		RejectedUnits:    rejectedUnitsProjection(c.RejectedUnits()),
 		Invitations:      invitationProjection(c),
 		Phases:           phases,

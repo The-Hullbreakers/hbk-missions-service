@@ -172,7 +172,10 @@ EVIDENCE_MEDIA_INVALID` otherwise). Disallowed content types and
 declared oversize return `400 INVALID_REQUEST`. Grants require roster
 membership or `admin`/`moderator`; read grants
 (`{media_uri}` → `200 {download_url}`) are restricted to
-`admin`/`moderator` reviewers.
+`admin`/`moderator` reviewers and to active roster members reading media
+attached to their contract's evidence — any attached `media_uri` not
+retracted, in any contract state. Unattached contract-prefix objects and
+retracted media resolve `403 FORBIDDEN` for members.
 
 While the contract is `IN_PROGRESS`, a roster member or adjudicator may
 retract a media object with `DELETE .../evidence/{object_id}` (`204`):

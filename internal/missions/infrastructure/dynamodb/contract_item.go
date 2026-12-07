@@ -49,6 +49,9 @@ func contractItem(contract *domain.MissionContract) map[string]types.AttributeVa
 	if retracted := contract.RetractedEvidence(); len(retracted) > 0 {
 		item["RetractedEvidence"] = stringSliceToAttribute(retracted)
 	}
+	if manifest := contract.AttachedEvidence(); len(manifest) > 0 {
+		item["EvidenceMedia"] = evidenceMediaToAttribute(manifest)
+	}
 	if rejected := contract.RejectedUnits(); len(rejected) > 0 {
 		item["RejectedUnits"] = stringSliceToAttribute(rejected)
 	}

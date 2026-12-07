@@ -13,8 +13,9 @@ import (
 )
 
 // SaveEvidenceRemoval persists a flag-only evidence retraction through one
-// focused UpdateItem: pending credits, the durable retraction set, and the
-// revision advance — never lifecycle state, roster, terms, or any other
+// focused UpdateItem: pending credits, the durable retraction set, the
+// attached-evidence manifest (the retracted URI is dropped from it), and
+// the revision advance — never lifecycle state, roster, terms, or any other
 // attribute. The condition re-checks the in-progress state, the departed and
 // dispute sets the caller saw, and the contract revision, so a stale or
 // raced snapshot conflicts instead of overwriting. Because no merit or
@@ -28,6 +29,7 @@ func (s *ContractStore) SaveEvidenceRemoval(contract *domain.MissionContract) er
 		":in_progress":  &types.AttributeValueMemberS{Value: string(domain.ContractInProgress)},
 		":credits":      pendingCreditsToAttribute(contract.PendingCredits()),
 		":retracted":    stringSliceToAttribute(contract.RetractedEvidence()),
+		":evidence":     evidenceMediaToAttribute(contract.AttachedEvidence()),
 		":new_revision": &types.AttributeValueMemberN{Value: fmt.Sprintf("%d", contract.Revision()+1)},
 	}
 	condition := "attribute_exists(PK) AND #state = :in_progress AND " +
@@ -41,7 +43,7 @@ func (s *ContractStore) SaveEvidenceRemoval(contract *domain.MissionContract) er
 			"PK": &types.AttributeValueMemberS{Value: "CONTRACT"},
 			"SK": &types.AttributeValueMemberS{Value: contract.ContractID},
 		},
-		UpdateExpression:          aws.String("SET PendingCredits = :credits, RetractedEvidence = :retracted, #revision = :new_revision"),
+		UpdateExpression:          aws.String("SET PendingCredits = :credits, RetractedEvidence = :retracted, EvidenceMedia = :evidence, #revision = :new_revision"),
 		ConditionExpression:       aws.String(condition),
 		ExpressionAttributeNames:  names,
 		ExpressionAttributeValues: values,
