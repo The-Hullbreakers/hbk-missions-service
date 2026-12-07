@@ -5,7 +5,7 @@
 | Capability | Path | Last consolidated change | Status |
 | --- | --- | --- | --- |
 | Mission Board | [specs/capabilities/mission-board/spec.md](./capabilities/mission-board/spec.md) | [CHG-0055-local-season-preview-scenarios](./changes/archive/2026/CHG-0055-local-season-preview-scenarios/change.md) | current |
-| Mission Contract Fulfillment | [specs/capabilities/mission-contract-fulfillment/spec.md](./capabilities/mission-contract-fulfillment/spec.md) | [CHG-0083-contract-evidence-gallery](./changes/archive/2026/CHG-0083-contract-evidence-gallery/change.md) | current |
+| Mission Contract Fulfillment | [specs/capabilities/mission-contract-fulfillment/spec.md](./capabilities/mission-contract-fulfillment/spec.md) | [CHG-0085-evidence-thumbnail-grants](./changes/archive/2026/CHG-0085-evidence-thumbnail-grants/change.md) | current |
 | Seasonal Category Competition | [specs/capabilities/seasonal-category-competition/spec.md](./capabilities/seasonal-category-competition/spec.md) | [CHG-0072-recipient-standing-read](./changes/archive/2026/CHG-0072-recipient-standing-read/change.md) | current |
 
 ## Active Changes
@@ -13,13 +13,13 @@
 | Change | Canonical action | Risk | Status |
 | --- | --- | --- | --- |
 | [CHG-0043-racing-catalog-deployment](./changes/CHG-0043-racing-catalog-deployment/change.md) | Modify `mission-board` deployment catalog | L2 | locally verified; deployment pending |
-| [CHG-0085-evidence-thumbnail-grants](./changes/active/CHG-0085-evidence-thumbnail-grants/change.md) | Modify `mission-contract-fulfillment` | L2 | active |
 
 
 ## Archived Changes
 
 | Change | Canonical action | Risk | Archived |
 | --- | --- | --- | --- |
+| [CHG-0085-evidence-thumbnail-grants](./changes/archive/2026/CHG-0085-evidence-thumbnail-grants/change.md) | Modify `mission-contract-fulfillment` | L2 | 2026-12-07 |
 | [CHG-0084-preview-remote-users-roster](./changes/archive/2026/CHG-0084-preview-remote-users-roster/change.md) | No canonical change — remote users-table source and HandlerName rosters for the season preview loader | L2 | 2026-12-07 |
 | [CHG-0083-contract-evidence-gallery](./changes/archive/2026/CHG-0083-contract-evidence-gallery/change.md) | Modify `mission-contract-fulfillment` | L2 | 2026-12-06 |
 | [BUG-0082-evidence-verdict-marker-integrity](./changes/archive/2026/BUG-0082-evidence-verdict-marker-integrity/change.md) | Modify `mission-contract-fulfillment` | L2 | 2026-12-06 |

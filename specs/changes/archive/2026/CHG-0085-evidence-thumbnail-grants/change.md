@@ -2,15 +2,17 @@
 change_id: CHG-0085
 change_title: Issue evidence thumbnail upload and read grants
 title: Issue evidence thumbnail upload and read grants
-status: active
-validation_status: pending
-final_human_approval: pending
+status: archived
+validation_status: passed
+final_human_approval: approved
+verified_at: 2026-12-07
+source_revision: e06acac0 (feature head incl. docs commit)
 risk: L2
 canonical_action: modify
 change_action: create_delta
 canonical_paths:
   - specs/capabilities/mission-contract-fulfillment/spec.md
-change_path: specs/changes/active/CHG-0085-evidence-thumbnail-grants/
+change_path: specs/changes/archive/2026/CHG-0085-evidence-thumbnail-grants/
 archive_path: specs/changes/archive/2026/CHG-0085-evidence-thumbnail-grants/
 base_commit: 32e7477 (staging)
 feature_branch: feature/CHG-0085-evidence-thumbnail-grants
@@ -43,8 +45,9 @@ here; no further plan or RED approval is requested. Worktree
 `hbk-missions-service-chg-0085` on branch
 `feature/CHG-0085-evidence-thumbnail-grants` (base `staging` @ 32e7477).
 Session `devin-chg-0085-thumbnails` in the shared agent-coordination
-registry. No pushes, merges, deploys, or PRs — the main session owns
-delivery and consolidation/archive after the final human review.
+registry. The final human review was approved on 2026-12-07; delivery
+(consolidation, archive, push, PR) was executed under that approval —
+the PR is left open and unmerged for reviewer merge.
 
 Unrelated active change `CHG-0043-racing-catalog-deployment` (deployment
 catalog scope) is disjoint and untouched.

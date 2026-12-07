@@ -1,17 +1,19 @@
 ---
 change_id: CHG-0085
 artifact: delta
-status: active
+status: archived
 updated: 2026-12-07
 ---
 
 # Delta — Issue evidence thumbnail upload and read grants
 
 Canonical owner: `mission-contract-fulfillment`
-(`REQ-MCF-007`, `REQ-MCF-014`, `REQ-MCF-016`, `REQ-MCF-028`).
+(`REQ-MCF-007`, `REQ-MCF-014`, `REQ-MCF-015`, `REQ-MCF-016`,
+`REQ-MCF-028`, `REQ-MCF-029`).
 `canonical_action: modify`, `change_action: create_delta`. Additive
-contract only — no existing route, field, error code, or authorization
-rule changes.
+contract — existing routes, fields, and error codes keep their meaning;
+the only behavioral tightening is the reserved `.thumb` suffix and the
+hardened thumbnail-grant gates recorded in REQ-MCF-030.
 
 ## ADDED
 
@@ -24,19 +26,39 @@ PUT bound to the server-derived key `evidence/{contract_id}/{object_id}.thumb`
 — the thumbnail reference `MediaURI.Thumbnail()` derives from the parent
 media reference in one shared rule used by the upload grant, the read
 grant, and evidence removal. The declared `media_uri` must validate as a
-media reference owned by this contract (`422` `EVIDENCE_MEDIA_INVALID`
-otherwise); `content_type` must be `image/*` (`400` `INVALID_REQUEST`
-otherwise); a declared `content_length` above the thumbnail bound
+media reference owned by this contract and must not carry the reserved
+`.thumb` suffix (`422` `EVIDENCE_MEDIA_INVALID` otherwise);
+`content_type` must be `image/*` (`400` `INVALID_REQUEST` otherwise); a
+declared `content_length` above the thumbnail bound
 `EVIDENCE_THUMBNAIL_MAX_BYTES` (512 KiB) resolves `422` `INVALID_REQUEST`
 — the exact status/code mapping `upload-url` already applies. Authority
 matches `REQ-MCF-007` and the lifecycle guard matches `REQ-MCF-014`: a
 non-`IN_PROGRESS` contract resolves `422` `CONTRACT_NOT_IN_PROGRESS` and
 an outsider `403 FORBIDDEN`.
 
+Beyond the shared guards, the grant applies the same media gates the
+read grant enforces — the contract is re-read with strong consistency
+when the store supports it, then:
+
+- A **roster member** may only thumbnail media attached to the
+  contract's evidence manifest; unattached and retracted references
+  resolve the identical `403 FORBIDDEN` before object storage is
+  consulted, so members cannot probe contract-prefix keys. `admin`/
+  `moderator` callers bypass the manifest gate (mirroring upload-url's
+  `REQ-MCF-007` authority) but never the retraction and existence gates.
+- Retracted media resolves `422` `EVIDENCE_MEDIA_INVALID` for every
+  caller class.
+- The parent object must exist in storage — a missing parent resolves
+  `422` `EVIDENCE_MEDIA_INVALID`, so grants never mint phantom targets.
+- Thumbnails are **write-once**: a stored `.thumb` key rejects a second
+  grant with `422` `EVIDENCE_MEDIA_INVALID`, so a member cannot
+  overwrite a teammate's derived thumbnail for shared media.
+
 #### SCN-MCF-THUMB-GRANT — Member receives a bounded thumbnail grant
 
-Given `player-1` is a roster member of an `IN_PROGRESS` contract, when
-they request a thumbnail grant for `evidence/contract-1/abc` with
+Given `player-1` is a roster member of an `IN_PROGRESS` contract and
+`evidence/contract-1/abc` is attached evidence whose object is stored,
+when they request a thumbnail grant for it with
 `content_type: image/webp`, then the response is `201` with an
 `upload_url` bound to `evidence/contract-1/abc.thumb` and
 `thumbnail_uri` equal to that reference.
@@ -49,6 +71,17 @@ contract, or comes from an outsider, when it is evaluated, then the
 response is `422` `EVIDENCE_MEDIA_INVALID`, `400`/`422` `INVALID_REQUEST`,
 `422` `CONTRACT_NOT_IN_PROGRESS`, or `403 FORBIDDEN` respectively and no
 grant is issued.
+
+#### SCN-MCF-THUMB-GRANT-GATES — Manifest, existence, write-once
+
+Given a member requests a thumbnail for a contract-prefix `media_uri`
+that is unattached or retracted, when the request is evaluated, then the
+response is `403 FORBIDDEN` and storage is never consulted; given the
+parent is attached but the object is missing, or the `.thumb` key is
+already stored, then the response is `422` `EVIDENCE_MEDIA_INVALID`. A
+reviewer receives `422` `EVIDENCE_MEDIA_INVALID` on retracted, missing,
+or `.thumb`-suffixed parents but may mint a grant for any stored
+contract-owned object.
 
 ## MODIFIED
 
@@ -103,6 +136,16 @@ missing thumbnails resolve as success and retries stay safe.
 Given stored objects `evidence/contract-1/abc` and
 `evidence/contract-1/abc.thumb`, when authorized removal of `abc` runs —
 staged or unstaged — then both keys are deleted.
+
+### REQ-MCF-015 and REQ-MCF-029 — Reserved `.thumb` suffix
+
+The `.thumb` suffix marks a server-derived thumbnail key and is reserved
+at every evidence-attach boundary: `media_uri` values ending in `.thumb`
+resolve `422` `EVIDENCE_MEDIA_INVALID` on confirmation (`REQ-MCF-015`)
+and on replacement (`REQ-MCF-029`), and such references never enter the
+evidence manifest even through persistence rehydration — so no
+caller-named evidence reference can collide with a parent's derived
+thumbnail key.
 
 ## REMOVED
 

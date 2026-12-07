@@ -1,7 +1,7 @@
 ---
 change_id: CHG-0085
 artifact: design
-status: active
+status: archived
 updated: 2026-12-07
 ---
 

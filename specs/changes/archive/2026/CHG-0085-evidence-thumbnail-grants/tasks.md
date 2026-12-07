@@ -1,7 +1,7 @@
 ---
 change_id: CHG-0085
 artifact: tasks
-status: implemented
+status: archived
 updated: 2026-12-07
 ---
 
@@ -109,6 +109,9 @@ updated: 2026-12-07
         `SDD validation passed` (gofmt, vet, unit, integration, `-race`,
         coverage: project 90.13%, domain 95.25%, application 92.31%);
         all maintained files <150 lines.
-- [ ] Final review — registry → `ready-for-final-review` with head_sha;
-      consolidation/archive/PR belong to the main session after human
-      approval.
+- [x] Final review — approved by the user 2026-12-07; independent
+      security review FINDINGS repaired (M1, L1; L2/Info residual);
+      delta consolidated into `mission-contract-fulfillment` (REQ-MCF-030
+      added; REQ-MCF-015/016/028/029 modified), change archived under
+      `specs/changes/archive/2026/`, registry updated, PR opened against
+      `staging` (merge left to the reviewer).
